@@ -1,6 +1,6 @@
 # 가정 밖 청소년·강북구 정책 분석 자료 아카이브
 
-오경옥(OH Kyoungok) 소장의 정책 연구·자문 자료 보관용 **비공개 저장소**입니다.
+오경옥(OH Kyoungok) 소장의 정책 연구·자문 자료 보관용 저장소입니다.
 `dreamforten-renewal-preview`(홈페이지 리뉴얼 시안)에 함께 있던 분석 보고서 46개 파일과
 강북구 발표자료 2개를 2026-11-30에 이곳으로 분리했고,
 쉼터·가정 밖·거리청소년 관련 자료는 같은 날 `shelter/` 하위 폴더로 모았습니다.
@@ -15,6 +15,11 @@
 | `shelter/reports/` | 청소년쉼터·가정 밖·거리청소년 정책 분석 보고서 32개 파일 |
 | `shelter/forms/` | 실무 서식·문진표·인터뷰 질문지 8개 파일 (4종 × md/html) |
 | `shelter/papers/` | 국내·해외 가출·홈리스 청소년 논문 65편 목록 (`index.html` + CSV) |
+
+### 폰에서 열람하기
+
+`.html` 파일은 주소 앞에 `https://htmlpreview.github.io/?`를 붙이면 폰 브라우저에서 바로 열립니다.
+예: `https://htmlpreview.github.io/?https://github.com/hamun94/youth-policy-research/blob/main/shelter/reports/street-youth-health-policy-direction-draft.html`
 
 ### 파일 형식
 
