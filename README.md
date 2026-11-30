@@ -2,14 +2,19 @@
 
 오경옥(OH Kyoungok) 소장의 정책 연구·자문 자료 보관용 **비공개 저장소**입니다.
 `dreamforten-renewal-preview`(홈페이지 리뉴얼 시안)에 함께 있던 분석 보고서 46개 파일과
-강북구 발표자료 2개를 2026-11-30에 이곳으로 분리했습니다.
+강북구 발표자료 2개를 2026-11-30에 이곳으로 분리했고,
+쉼터·가정 밖·거리청소년 관련 자료는 같은 날 `shelter/` 하위 폴더로 모았습니다.
+강북구 자문 자료는 기존 안내한 링크를 그대로 쓰실 수 있도록 `reports/`에 그대로 두었습니다.
 
 ## 폴더 구성
 
 | 경로 | 내용 |
 |---|---|
-| `reports/` | 정책·지역 분석 보고서 46개 파일 (문서 26종 × md/html/pdf/csv) |
+| `reports/` | 강북구 자문·지역 분석 보고서 14개 파일 (문서 5종 × md/html/pdf/csv) |
 | `presentations/` | 강북구 지역자원 발표자료 (PPTX 14장 + 미리보기 PDF) |
+| `shelter/reports/` | 청소년쉼터·가정 밖·거리청소년 정책 분석 보고서 32개 파일 |
+| `shelter/forms/` | 실무 서식·문진표·인터뷰 질문지 8개 파일 (4종 × md/html) |
+| `shelter/papers/` | 국내·해외 가출·홈리스 청소년 논문 65편 목록 (`index.html` + CSV) |
 
 ### 파일 형식
 
@@ -20,48 +25,64 @@
 
 ## 목차
 
-### 1. 강북구 자문·지역 분석
+### 1. 강북구 자문·지역 분석 — `reports/`
 
 | 문서 | 설명 |
 |---|---|
-| `gangbuk-gu-community-welfare-plan-5th-6th-analysis` | 강북구 제5기·제6기 지역사회보장계획 비교 분석 및 강북구청장 자문 보고서 (2026-11 최신 보완: 학대피해아동쉼터 제도 구분·여자 보호 로드맵·도봉·민간 연계) |
-| `gangbuk-gu-resources-2023-vs-2026` | 강북구 지역자원 2023년 대비 2026년 최신화 비교 |
-| `gangbuk-gu-youth-school-dong-analysis-2026-11` | 강북구 청소년·학교·동 단위 분석 (2026-11) |
-| `gangbuk-gu-youth-school-dong-updated-2026-11` | 위 분석 보완판 |
-| `seoul-25gu-youth-infrastructure-2026-11` | 서울 25개 구 청소년 인프라 비교 |
+| `reports/gangbuk-gu-community-welfare-plan-5th-6th-analysis` | 강북구 제5기·제6기 지역사회보장계획 비교 분석 및 강북구청장 자문 보고서 (2026-11 최신 보완: 학대피해아동쉼터 제도 구분·여자 보호 로드맵·도봉·민간 연계) |
+| `reports/gangbuk-gu-resources-2023-vs-2026` | 강북구 지역자원 2023년 대비 2026년 최신화 비교 |
+| `reports/gangbuk-gu-youth-school-dong-analysis-2026-11` | 강북구 청소년·학교·동 단위 분석 (2026-11) |
+| `reports/gangbuk-gu-youth-school-dong-updated-2026-11` | 위 분석 보완판 |
 | `presentations/gangbuk-gu-youth-resources-2026-presentation.pptx` | 강북구 지역자원 발표자료 14장 (미리보기: `-preview.pdf`) |
 
-### 2. 청소년쉼터·정책 비교
+### 2. 청소년쉼터·정책 비교 — `shelter/reports/`
 
 | 문서 | 설명 |
 |---|---|
-| `kr-vs-overseas-shelter-situation-brief` | 한국·해외 청소년쉼터 실태 비교 브리프 |
-| `shelter-resistant-youth-policy-comparison` | 쉼터·위기청소년 정책 비교 |
-| `kr-youth-policy-situation-and-response-2026-11` | 국내 청소년정책 현황과 대응 (2026-11) |
-| `kyci-9-issues-alignment-1page` | 한국청소년정책연구원 9대 이슈 정렬 1장 요약 |
-| `gyeonggi-north-pilot-proposal-2026-11` | 경기북부 시범사업 제안서 (2026-11) |
+| `shelter/reports/kr-vs-overseas-shelter-situation-brief` | 한국·해외 청소년쉼터 실태 비교 브리프 |
+| `shelter/reports/shelter-resistant-youth-policy-comparison` | 쉼터·위기청소년 정책 비교 |
+| `shelter/reports/kr-youth-policy-situation-and-response-2026-11` | 국내 청소년정책 현황과 대응 (2026-11) |
+| `shelter/reports/kyci-9-issues-alignment-1page` | 한국청소년정책연구원 9대 이슈 정렬 1장 요약 |
+| `shelter/reports/gyeonggi-north-pilot-proposal-2026-11` | 경기북부 시범사업 제안서 (2026-11) |
 
-### 3. 가정 밖·거리 청소년 건강
+### 3. 가정 밖·거리 청소년 건강 — `shelter/reports/`
 
 | 문서 | 설명 |
 |---|---|
-| `street-youth-health-policy-direction-draft` | 거리청소년 건강지원 정책 방향 초안 |
-| `bridge-project-health-analysis` | 가정 밖 청소년 건강 지원 사업 분석 |
-| `health-service-trends-2000-2026` | 청소년 건강 서비스 동향 2000~2026 |
-| `outofhome-youth-mental-health-comparison-2000-2026` | 가정 밖 청소년 정신건강 국내·국외 비교 |
-| `mental-health-trends-2000-2026` | 아동·청소년·청년 정신건강 추이 |
-| `international-youth-support-systems-1980-2026` | 국외 청소년 지원체계 1980~2026 |
+| `shelter/reports/street-youth-health-policy-direction-draft` | 거리청소년 건강지원 정책 방향 초안 |
+| `shelter/reports/bridge-project-health-analysis` | 가정 밖 청소년 건강 지원 사업 분석 |
+| `shelter/reports/health-service-trends-2000-2026` | 청소년 건강 서비스 동향 2000~2026 |
+| `shelter/reports/outofhome-youth-mental-health-comparison-2000-2026` | 가정 밖 청소년 정신건강 국내·국외 비교 |
+| `shelter/reports/mental-health-trends-2000-2026` | 아동·청소년·청년 정신건강 추이 |
+| `shelter/reports/international-youth-support-systems-1980-2026` | 국외 청소년 지원체계 1980~2026 |
 
-### 4. 통계·원자료 (CSV)
+### 4. 통계·인프라 원자료 (CSV) — `shelter/reports/`
 
 | 파일 | 설명 |
 |---|---|
-| `kr-youth-shelters-2026-10.csv` | 전국 청소년쉼터 현황 (2026-10) |
-| `kr-sido-youth-pop-vs-shelter-2026-11.csv` | 시도별 청소년 인구 대비 쉼터 |
-| `kr-sigungu-youth-pop-vs-shelter-2026-11.csv` | 시군구별 청소년 인구 대비 쉼터 |
-| `kr-youth-pop-vs-shelter-capacity-analysis-2026-11` | 위 데이터 분석 보고서(md/html) |
-| `outofhome-youth-mental-health-studies-2000-2026.csv` | 가정 밖 청소년 정신건강 연구 목록 |
-| `international-youth-support-references-1980-2026.csv` | 국외 지원체계 참고문헌 목록 |
+| `shelter/reports/kr-youth-shelters-2026-10.csv` | 전국 청소년쉼터 현황 (2026-10) |
+| `shelter/reports/kr-sido-youth-pop-vs-shelter-2026-11.csv` | 시도별 청소년 인구 대비 쉼터 |
+| `shelter/reports/kr-sigungu-youth-pop-vs-shelter-2026-11.csv` | 시군구별 청소년 인구 대비 쉼터 |
+| `shelter/reports/kr-youth-pop-vs-shelter-capacity-analysis-2026-11` | 위 데이터 분석 보고서(md/html) |
+| `shelter/reports/seoul-25gu-youth-infrastructure-2026-11` | 서울 25개 구 청소년 인프라 비교 |
+| `shelter/reports/outofhome-youth-mental-health-studies-2000-2026.csv` | 가정 밖 청소년 정신건강 연구 목록 |
+| `shelter/reports/international-youth-support-references-1980-2026.csv` | 국외 지원체계 참고문헌 목록 |
+
+### 5. 실무 서식·문진표·인터뷰 — `shelter/forms/`
+
+| 문서 | 설명 |
+|---|---|
+| `shelter/forms/street-youth-health-screening-2026-draft` | 거리청소년 건강·위기 문진표 2026 개정판 초안 (의정부시일시청소년쉼터 이동형) |
+| `shelter/forms/street-youth-quick-health-check-easy-2026` | 쉬운 말 거리 건강 체크 (9~12세) |
+| `shelter/forms/youth-alumni-mental-health-survey-interview-draft` | 거리청소년 건강서비스 경험 당사자 조사 — 1차 웹 설문·2차 대면 인터뷰 질문지 (초안 v1.1) |
+| `shelter/forms/staff-expert-mental-health-interview-kit` | 종사자·전문가 FGI·IDI 인터뷰 자료 (초안 v1.0) |
+
+### 6. 논문 목록 — `shelter/papers/`
+
+| 파일 | 설명 |
+|---|---|
+| `shelter/papers/index.html` | 국내·해외 가출·홈리스 청소년 논문 65편 (2000–2026) 열람 페이지 |
+| `shelter/papers/youth-health-papers-domestic-international-2000-2026.csv` | 위 논문 목록 원자료(CSV, UTF-8 BOM) |
 
 ---
 문의·수정: 오경옥 소장 (의정부시일시청소년쉼터·사단법인 청소년문화공동체 십대지기)

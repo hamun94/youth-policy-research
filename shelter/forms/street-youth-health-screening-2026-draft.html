@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123a5c">
+<title>거리청소년 건강·위기 문진표 2026 개정판 초안 | 의정부시일시청소년쉼터(이동형)</title>
+<meta name="description" content="2018년 거리청소년 문진표에 KYCI 2024 위기스크리닝을 결합한 2026 개정판 초안. 1차 35문항·2차 131문항·위기등급 판정표·Red Flag 가이드.">
+<style>
+:root{--ink:#111a24;--sub:#5b6b7c;--line:#dbe3ec;--bg:#f4f7fb;--card:#fff;--brand:#1b4b73;--brand2:#2f7ab0;
+--rf:#b3261e;--rfbg:#fdecea;--new:#0f6b47;--newbg:#e7f6ef;--ky:#6b3fa0;--kybg:#f0eafa;--acc:#eef4fa;}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;font-size:16px;line-height:1.6;word-break:keep-all}
+header.top{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,#123a5c,#2f7ab0);color:#fff;padding:12px 16px 0;box-shadow:0 2px 10px rgba(12,35,60,.18)}
+header.top h1{margin:0;font-size:1rem;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+header.top .sub{font-size:.7rem;opacity:.85;margin-top:3px}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:0;background:rgba(255,255,255,.13);color:#eaf3fb;font:inherit;font-size:.78rem;font-weight:700;padding:9px 12px;border-radius:10px 10px 0 0;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--bg);color:var(--brand)}
+main{max-width:880px;margin:0 auto;padding:14px 12px 60px}
+section.panel{display:none}
+section.panel.on{display:block}
+h2.sec{font-size:1.14rem;font-weight:800;margin:6px 0 4px;letter-spacing:-.02em;color:var(--brand)}
+h4.sub4{margin:12px 0 2px;font-size:.86rem;color:#2a4c6b;font-weight:800}
+.lead{color:var(--sub);font-size:.85rem;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 1px 2px rgba(16,40,70,.04)}
+.card h3{margin:0 0 8px;font-size:.96rem;font-weight:800;color:var(--brand);display:flex;align-items:center;gap:7px}
+.card h3 .num{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:7px;background:var(--acc);color:var(--brand);font-size:.76rem;font-weight:800;white-space:nowrap;flex:0 0 auto}
+.card p{margin:.35em 0;font-size:.9rem}
+.card ul,.card ol{margin:.4em 0 .4em 1.1em;padding:0;font-size:.9rem}
+.card li{margin:.24em 0}
+.tiny{font-size:.77rem;color:var(--sub)}
+.note-box{background:#f0f6fc;border-left:4px solid var(--brand2);border-radius:8px;padding:10px 12px;font-size:.85rem;margin:8px 0;color:#22405a}
+.warn-box{background:#fff7e8;border-left:4px solid #c98a00;border-radius:8px;padding:10px 12px;font-size:.85rem;margin:8px 0;color:#5c4300}
+.gate{background:#eef7f1;border:1px dashed #5c9c78;border-radius:10px;padding:9px 12px;font-size:.84rem;color:#1d5b3c;margin:6px 0 8px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:.85rem}
+.field{border-bottom:1px solid var(--line);padding:5px 2px;display:flex;justify-content:space-between;gap:6px}
+.field b{font-weight:700;color:#33465c;white-space:nowrap}
+.field .v{color:var(--sub);text-align:right}
+.grp{margin:0 0 14px}
+.grp-h{display:flex;align-items:center;gap:8px;padding:8px 2px 6px;border-bottom:2px solid var(--brand);margin-bottom:2px}
+.grp-l{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:7px;background:var(--brand);color:#fff;font-weight:800;font-size:.78rem;padding:0 5px}
+.grp-t{font-weight:800;font-size:.94rem;color:var(--brand)}
+.grp-s{font-size:.71rem;color:var(--sub);margin-left:auto}
+.grp-c{display:none}
+.item{display:grid;grid-template-columns:2.8em 1fr auto;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid #edf1f6}
+.item .n{font-size:.72rem;font-weight:800;color:var(--brand2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item .t{font-size:.89rem;line-height:1.45}
+.item .t .note{font-size:.74rem;color:var(--sub);margin-top:2px}
+.opts{display:flex;gap:4px}
+.opt{border:1px solid #b9c7d6;background:#fff;color:#5b6b7c;border-radius:999px;font:inherit;font-size:.72rem;font-weight:700;padding:6px 9px;min-width:42px;cursor:pointer}
+.opt[data-v="y"].on{background:var(--brand);border-color:var(--brand);color:#fff}
+.opt[data-v="n"].on{background:#7a8a9a;border-color:#7a8a9a;color:#fff}
+.tag{display:inline-block;font-size:.6rem;font-weight:800;line-height:1;padding:2px 4px;border-radius:4px;margin-right:4px;vertical-align:1px}
+.tag.rf{background:var(--rfbg);color:var(--rf)}
+.tag.new{background:var(--newbg);color:var(--new)}
+.tag.ky{background:var(--kybg);color:var(--ky)}
+.extra{margin-top:6px}
+.choices{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chip{border:1px solid #c6d3e0;background:#fbfdff;color:#3a4d61;border-radius:8px;font:inherit;font-size:.77rem;padding:6px 9px;cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip.sm{font-size:.72rem;padding:5px 8px}
+.mini{font-size:.75rem;color:var(--sub);align-self:center;margin-right:2px}
+.blank{display:inline-block;min-width:52px;border-bottom:1px dotted #9fb0c2;height:1.05em;vertical-align:-2px}
+.blank.long{min-width:110px}
+.blank.full{display:block;min-width:auto;width:100%;border-bottom:1px solid #c9d5e2;height:1.5em}
+.blank-inline{font-size:.79rem;color:var(--sub)}
+.paper{display:none}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.81rem;min-width:520px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid #eef2f7;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#eef4fa;color:#294a68;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+.pill{display:inline-block;font-size:.7rem;font-weight:800;border-radius:999px;padding:2px 8px}
+.pill.g1{background:#fdecea;color:#b3261e}
+.pill.g2{background:#fff3dc;color:#9a6100}
+.pill.g3{background:#e8f2e8;color:#2f6b34}
+.steps{counter-reset:st;list-style:none;margin:0;padding:0}
+.steps li{position:relative;padding-left:34px;margin:9px 0;font-size:.89rem}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:var(--brand);color:#fff;font-size:.74rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.toolbar button{border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:.79rem;font-weight:700;color:var(--brand);padding:8px 12px;cursor:pointer}
+.toolbar .hint{font-size:.73rem;color:var(--sub);align-self:center}
+footer.end{color:var(--sub);font-size:.74rem;text-align:center;padding:18px 8px 0;line-height:1.7}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+.badge{font-size:.71rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#e9f0f7;color:#2a4c6b}
+.result-box{margin-top:10px;padding:11px 13px;border-radius:10px;background:#f7f9fc;border:1px solid var(--line);font-size:.86rem;line-height:1.7}
+.result-box b.big{font-size:1.02rem}
+@media (min-width:720px){body{font-size:17px}main{padding:20px 20px 70px}}
+@media print{
+ @page{size:A4;margin:9mm 9mm 10mm}
+ body{background:#fff;font-size:9pt;color:#000}
+ header.top,nav.tabs,.toolbar,.no-print{display:none!important}
+ main{max-width:none;padding:0;margin:0}
+ section.panel{display:none!important;page-break-before:always}
+ section.panel.on{display:block!important}
+ #overview{page-break-before:auto}
+ .card{box-shadow:none;border:1px solid #bbb;border-radius:0;padding:2.6mm 3mm;margin:0 0 2.4mm;break-inside:avoid}
+ .card.brk{break-inside:auto}
+ .card h3{font-size:9.4pt;margin:0 0 1.4mm;break-after:avoid}
+ h2.sec{break-after:avoid;font-size:12pt;margin:0 0 1.4mm}
+ .grp-h{break-after:avoid}
+ h4.sub4{font-size:8.6pt;margin:1.6mm 0 .6mm;break-after:avoid}
+ .card p,.card ul,.card ol,.lead{font-size:8.3pt}
+ .grp-h{border-bottom:1.2pt solid #000;padding:1.2mm 0 .8mm;gap:0 2mm}
+ .grp-t{font-size:9pt}
+ .grp-l{background:#000}
+ .grp-c{display:inline-block;width:9mm;text-align:center;font-size:6.4pt;color:#444}
+ .item{grid-template-columns:8mm 1fr 9mm 9mm;gap:0 2mm;padding:.55mm 0;border-bottom:.4pt solid #ccc;break-inside:avoid}
+ #form2 .item{padding:.42mm 0}
+ #form2 .item .t{font-size:8.15pt;line-height:1.24}
+ .item .t{font-size:8.3pt;line-height:1.28}
+ .item .n{font-size:6.8pt}
+ .opts{display:contents}
+ .opt{font-size:0;width:3.4mm;height:3.4mm;min-width:0;padding:0;border:.6pt solid #555;border-radius:0;background:#fff;justify-self:center}
+ .opt[data-v="n"]{grid-column:4}
+ .opt[data-v="y"]{grid-column:3}
+ .opt.on{background:#fff;border-color:#000}
+ .opt.on::after{content:"✓";font-size:8pt;line-height:1;color:#000;display:block;margin-top:-1.1mm}
+ .item.grade{grid-template-columns:8mm 1fr}
+ .item.grade .extra{display:inline;margin:0 0 0 1.5mm}
+ .item.grade .choices{display:none}
+ .item.grade .paper{display:inline;font-size:7.2pt;letter-spacing:0}
+ .tag{font-size:5.8pt;padding:.3mm .9mm;border:.4pt solid #666;background:#fff;color:#000}
+ .extra{margin-top:.7mm}
+ .blank{border-bottom:.5pt solid #555}
+ .choices{gap:1.2mm;margin-top:.8mm}
+ .chip{font-size:7.2pt;padding:.7mm 1.6mm;border:.4pt solid #777;background:#fff}
+ .paper{display:none}
+ table{min-width:0;font-size:7.5pt}
+ th,td{padding:1.1mm 1.4mm}
+ th{background:#eee;position:static}
+ .table-wrap{overflow:visible;border:.4pt solid #999;break-inside:auto}
+ tr{break-inside:avoid}
+ .gate{font-size:7.6pt;padding:1.2mm 2mm;border:.5pt dashed #555;background:#fff}
+ #form1 .lead{display:none}
+ #form1 h2.sec{font-size:11.5pt;margin:0 0 1.4mm}
+ #form1 .card{padding:1.1mm 1.8mm;margin-bottom:1.2mm}
+ #form1 .meta-grid{font-size:7.2pt;gap:0 4mm}
+ #form1 .field{padding:.7mm 0}
+ #form1 .note-box{font-size:7pt;padding:1.1mm 1.8mm;line-height:1.32;margin:0}
+ #form1 .grp{margin-bottom:1mm}
+ #form1 .grp-h{padding:.6mm 0 .4mm;margin-bottom:0}
+ #form1 .grp-t{font-size:8.2pt}
+ #form1 .grp-l{min-width:4.6mm;height:4.2mm;font-size:7pt}
+ #form1 .item{padding:.12mm 0}
+ #form1 .item .t{font-size:7.35pt;line-height:1.18}
+ #form1 .item .n{font-size:6.4pt}
+ #form1 .extra{margin-top:.3mm}
+ #form1 .blank-inline{font-size:7pt}
+ #form1 .tag{font-size:5.4pt}
+ #form1 .gate{font-size:6.8pt;padding:.7mm 1.4mm;margin:.5mm 0}
+ #form1 .result .chip{font-size:6.2pt;padding:.35mm 1mm}
+ #form1 .result{padding:.9mm 1.6mm}
+ #form1 .result h3{font-size:8pt;margin:0 0 .6mm}
+ #form1 .result .tiny{margin-top:.8mm!important}
+ #form1 .result .choices .chip{font-size:6.6pt;padding:.4mm 1.1mm}
+ #form1 .result p{margin:.3mm 0}
+ .print-only{display:block!important}
+ footer.end{font-size:7pt}
+}
+.print-only{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>거리청소년 건강·위기 문진표 — 2026 개정판 초안</h1>
+  <div class="sub">의정부시일시청소년쉼터(이동형) · 기관장 OH Kyoungok · v1.0 / 2026-11-27</div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-target="overview" aria-selected="true">개요</button>
+    <button role="tab" data-target="form1" aria-selected="false">1차 문진표</button>
+    <button role="tab" data-target="form2" aria-selected="false">2차 문진표</button>
+    <button role="tab" data-target="appendix" aria-selected="false">부록(종사자용)</button>
+    <button role="tab" data-target="review" aria-selected="false">검토·근거</button>
+  </nav>
+</header>
+<main>
+<div class="toolbar no-print">
+  <button type="button" id="printAll">전체 인쇄 (A4)</button>
+  <button type="button" id="resetAll">표시 지우기</button>
+  <span class="hint">예/아니오·보기를 눌러 표시 · 1차는 A4 1쪽 · 부록에 참고 등급 계산기</span>
+</div>
+<section class="panel on" id="overview">
+<h2 class="sec">개요 · 개정 요약</h2>
+<p class="lead">2018년 「거리청소년 1차·2차 문진표」에 <b>2024년 개정 청소년 위기스크리닝 척도(KYCI)</b>의 판정 방식을 결합한 초안입니다. 1차(1쪽·35문항)는 거리 현장의 신속 확인, 2차는 심층 사정과 위기 선별, 부록은 종사자용 등급 판정·연계 기준입니다.</p>
+<div class="tag-row"><span class="badge">1차 35문항 · 1쪽</span><span class="badge">2차 131문항</span><span class="badge">위기등급 일반·위험·고위험</span><span class="badge">Red Flag 3단계</span><span class="badge">초안 v1.0 · 2026-11-27</span></div>
+
+<div class="card"><h3><span class="num">✓</span>이번 개정의 핵심 7가지</h3>
+<ol>
+<li><b>거부감 없는 시작</b> — ‘오늘 먹은 끼니·잠·불편한 곳’ 3문항으로 시작하고, “답하기 싫으면 건너뛰어도 됩니다”를 표제부에 넣었습니다. 중간에 <b>“여기서 멈춰도 됩니다”</b> 지점을 두었습니다.</li>
+<li><b>익명성·거부권</b> — 이름 대신 별명·가명, 건너뛰기·중단 권리, 불이익 없음.</li>
+<li><b>만 나이</b>와 <b>1·2차 기준 통일</b>(무월경 2개월), 조증 문항 보완, 오탈자·번호 중복 수정.</li>
+<li><b>2026년 위험요인</b> — 액상형·궐련형 전자담배, 약물 오남용, 고카페인, 스마트폰 과의존, 사이버 폭력, 디지털 성범죄.</li>
+<li><b>트라우마 인폼드 배치</b> — 성·폭력 문항을 ‘안전 및 성건강’으로 분리하고 건너뛰기 안내.</li>
+<li><b>위기 스크리닝 결합</b> — 1차 5문항·2차 14문항은 <b>‘예/아니오’가 아니라 빈도·기간</b>으로 묻습니다. 한 문항 ‘예’만으로 고위험 판정하지 않습니다.</li>
+<li><b>즉시 등급 판정</b> — 1·2차 응답만으로 <b>일반 / 위험 / 고위험 + Red Flag</b>를 산출하는 판정표(부록 A-2)와 참고용 자동 계산기를 넣었습니다.</li>
+</ol></div>
+
+<div class="card"><h3><span class="num">!</span>사용 방법</h3>
+<ul>
+<li>화면 위 <b>탭</b>으로 1차·2차·부록을 오갑니다. <b>예 / 아니오</b> 또는 보기를 눌러 표시하면 인쇄에 ✓로 나옵니다.</li>
+<li><b>[전체 인쇄]</b>는 1차·2차·부록을 A4로 차례로 인쇄합니다. 1차는 1쪽에 맞췄습니다.</li>
+<li><b>부록</b> 맨 위의 <b>참고 등급 계산기</b>가 현재 표시된 응답으로 위험요인 점수와 위기등급을 계산합니다. 최종 판단은 종사자가 합니다.</li>
+</ul></div>
+
+<div class="card"><h3><span class="num">↔</span>2018 원본 → 2026 개정 대조표</h3>
+<div class="table-wrap"><table class=""><thead><tr><th>#</th><th>구분</th><th>2018 원본</th><th>2026 개정</th><th>이유</th></tr></thead><tbody><tr><td>1</td><td>표제부</td><td>상단 ‘이름’ 칸만</td><td><b>이름(또는 별명·가명)</b> + 만 나이·출생연도·성별·작성일·장소·작성 방식</td><td>익명성·라포, 만 나이 통일</td></tr><tr><td>2</td><td>안내문</td><td>“한 문항도 빠짐없이 성실하고 솔직하게”</td><td>비밀보장 + 별명·가명, <b>건너뛰기·중단 권리</b>, 불이익 없음, <b>“여기서 멈춰도 됩니다”</b></td><td>‘빠짐없이’ 요구는 민감 문항에서 방어적 응답을 유발</td></tr><tr><td>3</td><td>나이</td><td>한국 나이</td><td><b>만 나이 / 출생연도</b></td><td>2023년부터 만 나이 통일</td></tr><tr><td>4</td><td>무월경</td><td>1차 3개월 / 2차 2개월(불일치)</td><td>1·2차 모두 <b>2개월 이상</b></td><td>임신 조기 포착 기준 일원화</td></tr><tr><td>5</td><td>조증</td><td>1차에만(11번)</td><td>2차 <b>2-13~2-15</b> 보완</td><td>1·2차 일관성, 조증 조기 포착</td></tr><tr><td>6</td><td>인지·집중</td><td>“이해력이 부족한 것 같다”</td><td><b>“글을 읽고 이해하거나 안내를 따라가기 어렵다”</b></td><td>자기비하·낙인 표현 제거(KYCI 개정 원칙)</td></tr><tr><td>7</td><td>오탈자</td><td>‘원인모를’, ‘잠기 힘든’, ‘눈꼽’, ‘빰’</td><td>‘원인 모를’, ‘참기 힘든’, ‘눈곱’, ‘볼’</td><td>맞춤법·가독성</td></tr><tr><td>8</td><td>번호</td><td>6-3번 ⑦ 중복</td><td><b>⑦ 청소년쉼터 ⑧ 24시간 사우나·찜질방·만화카페 ⑨ 기타</b></td><td>코딩 오류 방지</td></tr><tr><td>9</td><td>담배</td><td>“현재 흡연을 하고 있습니까?”</td><td><b>일반담배 / 액상형 / 궐련형</b> + 처음 피운 나이</td><td>2026년 흡연 형태 변화</td></tr><tr><td>10</td><td>약물</td><td>없음</td><td>식욕억제제·수면제·진정제 오남용, <b>누가 준/모르는 약</b>, 의존·중단 실패</td><td>신종 약물 위험</td></tr><tr><td>11</td><td>카페인</td><td>없음</td><td><b>에너지드링크·고카페인</b> 섭취량·각성 목적 사용</td><td>수면·심혈관·불안 문제</td></tr><tr><td>12</td><td>디지털</td><td>2-8(피해망상 성격)만</td><td><b>디지털 소단원</b>: 과의존, 사이버 괴롭힘, <b>성적 사진 요구</b>, <b>유포 협박</b>, 온라인 만남 후 금품</td><td>사이버 폭력·디지털 성범죄</td></tr><tr><td>13</td><td>민감 문항</td><td>생활습관 바로 뒤에 성관계·성매매·성폭력·낙태</td><td><b>‘마. 안전 및 성건강’</b> 별도 소단원 + “불편하면 건너뛰거나 상담사와 이야기해도 됩니다”</td><td>트라우마 인폼드 배치</td></tr><tr><td>14</td><td>안전 확인</td><td>피해 ‘경험’만</td><td><b>지금 안전하지 않은 사람</b>, <b>성관계 강요</b>, <b>그 상황에서 벗어나고 싶은지</b></td><td>과거 피해 → 현재 위험</td></tr><tr><td>15</td><td>신체 증상</td><td>2차 29문항</td><td>3문항 추가(상처 감염·5kg 이상 체중감소·다음)</td><td>결핵·당뇨·감염 포착</td></tr><tr><td>16</td><td>상담 연결</td><td>5문항</td><td><b>치료 중단 경험·끊긴 약·예방접종·동행 희망</b></td><td>치료 단절 확인</td></tr><tr><td>17</td><td>배경 정보</td><td>한국 나이, 학업 9구분</td><td>만 나이, <b>검정고시</b>, <b>신분증·건강보험</b>, <b>학교 중단 기간</b>(6-11)</td><td>행정 장벽·학교중단 준거</td></tr><tr><td>18</td><td>위기 스크리닝</td><td>없음</td><td>1차 <b>‘마음이 많이 힘들 때’ 5문항</b>(빈도형), 2차 <b>7번 위기 선별 14문항</b>+<b>위험요인 15문항</b></td><td>거리에서 즉시 위기 선별</td></tr><tr><td>19</td><td>판정</td><td>없음</td><td>부록 <b>A-2 문진 기반 위기등급 판정표</b>: 일반/위험/고위험 + Red Flag</td><td>한 문항 ‘예’=고위험 과잉 선별 보완</td></tr><tr><td>20</td><td>부록</td><td>없음</td><td>종사자용 위기 선별·상담·연계 가이드 신설</td><td>문진→개입→연계 기준</td></tr><tr><td>21</td><td>근거</td><td>명시 없음</td><td>백혜정(2022) 성차 연구, <b>KYCI 2024 위기스크리닝 척도 개정</b>, 청소년복지 지원법, CRC GC15</td><td>표준 가이드라인 부재 속 정당성</td></tr></tbody></table></div>
+</div>
+<footer class="end">의정부시일시청소년쉼터(이동형) · 거리청소년 건강·위기 문진표 2026 개정판 초안 v1.0 (2026-11-27)<br>원본 2018. 10. 17. · 위기 선별 준거: KYCI 「청소년 위기스크리닝 척도 개정」(2024)</footer>
+</section>
+<section class="panel" id="form1">
+<h2 class="sec">1차 문진표 (2026) — 1쪽 · 35문항 · 약 4~5분</h2>
+<p class="lead">거리·이동형 버스에서 바로 하는 신속 확인. 가벼운 질문으로 시작해 마음·위기 순서로 이어집니다.</p>
+
+<div class="card">
+  <h3><span class="num">1</span>기본 정보</h3>
+  <div class="meta-grid">
+    <div class="field"><b>이름(또는 별명·가명)</b><span class="v"><span class="blank"></span></span></div>
+    <div class="field"><b>만 나이 / 출생연도</b><span class="v">만 <span class="blank"></span>세 / <span class="blank"></span>년생</span></div>
+    <div class="field"><b>성별</b><span class="v">☐ 남&nbsp; ☐ 여&nbsp; ☐ 응답하지 않음</span></div>
+    <div class="field"><b>작성일</b><span class="v">20<span class="blank"></span>. <span class="blank"></span>. <span class="blank"></span>.</span></div>
+    <div class="field"><b>작성 장소</b><span class="v">☐ 이동형 버스 ☐ 거리 ☐ 쉼터 ☐ 기타</span></div>
+    <div class="field"><b>작성 방식</b><span class="v">☐ 본인 ☐ 종사자가 읽어줌 ☐ 함께</span></div>
+  </div>
+</div>
+<div class="card" style="padding-top:10px">
+  <div class="note-box"><b>안내</b> 이 문진표는 여러분의 몸과 마음 상태를 알고 <b>필요한 도움을 함께 찾기 위한</b> 것입니다. 이름 대신 <b>별명·가명을 써도 되고</b>, 답하기 싫은 문항은 <b>건너뛰어도 됩니다</b>. 언제든 <b>멈출 수 있고</b>, 어떤 불이익도 없습니다. <span style="color:#b3261e">❗</span> 표시는 먼저 확인하고 싶은 문항입니다.</div>
+</div>
+
+<div class="grp"><div class="grp-h"><span class="grp-l">A</span><span class="grp-t">먼저, 오늘 하루</span><span class="grp-s">가볍게 시작해요</span></div><div class="item grade" data-q="A1"><span class="n">A1</span><span class="t">오늘 먹은 끼니가 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">2끼 이상</button><button type="button" class="chip">1끼</button><button type="button" class="chip">아직 못 먹음</button></div><span class="paper">☐ 2끼 이상 ☐ 1끼 ☐ 아직 못 먹음</span></div></span></div><div class="item grade" data-q="A2"><span class="n">A2</span><span class="t">어젯밤 잠은 어땠나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">6시간 이상</button><button type="button" class="chip">4~6시간</button><button type="button" class="chip">4시간 미만</button></div><span class="paper">☐ 6시간 이상 ☐ 4~6시간 ☐ 4시간 미만</span></div></span></div><div class="item grade" data-q="A3"><span class="n">A3</span><span class="t">지금 몸에서 불편한 곳이 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">없다</button><button type="button" class="chip">있다</button></div><span class="paper">☐ 없다 ☐ 있다</span><span class="blank-inline">→ 있다면 어디: <span class="blank"></span></span></div></span></div></div>
+<div class="grp"><div class="grp-h"><span class="grp-l">B</span><span class="grp-t">지난 한 주 몸 상태</span><span class="grp-s">해당되면 모두 ✓</span><span class="grp-c">예</span><span class="grp-c">아니오</span></div><div class="item" data-q="1"><span class="n">1</span><span class="t">현재 감기에 걸렸다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2"><span class="n">2</span><span class="t">지난 한 주 속쓰림이나 복통이 있었다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="3"><span class="n">3</span><span class="t">지난 한 주 잇몸에 염증이나 치통이 있었다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4"><span class="n">4</span><span class="t">지난 한 주 피부 염증으로 가려움이나 통증이 있었다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="5"><span class="n">5</span><span class="t">지난 한 주 눈에 눈곱이 자주 끼거나 빨갛게 충혈된 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="6"><span class="n">6</span><span class="t">지난 한 주 귀에 통증이 있거나 고름이 나온 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="7"><span class="n">7</span><span class="t"><span class="tag rf">❗</span>지금 현재 다치거나 찢어진 부위가 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="8"><span class="n">8</span><span class="t">지난 한 주 소변을 볼 때 따끔거리거나 통증이 있었다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="9"><span class="n">9</span><span class="t">지난 한 주 성기 주변에 사마귀가 있거나 고름이 나온 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="10"><span class="n">10</span><span class="t"><span class="tag rf">❗</span><span class="tag new">신규</span>지난 한 주 숨이 차거나 가슴이 답답한 적이 있었다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div></div>
+<div class="grp"><div class="grp-h"><span class="grp-l">C</span><span class="grp-t">지난 한 달 마음 상태</span><span class="grp-s">해당되면 모두 ✓</span><span class="grp-c">예</span><span class="grp-c">아니오</span></div><div class="item" data-q="11"><span class="n">11</span><span class="t">지난 한 달 특별한 이유 없이 슬프고 우울한 적이 많았다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="12"><span class="n">12</span><span class="t">지난 1년간 특별한 이유 없이 과도하게 좋은 기분이 일주일 이상 지속된 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="13"><span class="n">13</span><span class="t">지난 한 달 특별한 이유 없이 불안해지거나, 숨이 막혀 질식할 것 같은 공포를 느낀 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="14"><span class="n">14</span><span class="t">지난 한 달 잠들기가 어렵거나 자다가 깨는 때가 자주 있었다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="15"><span class="n">15</span><span class="t"><span class="tag rf">❗</span>지난 한 달 주변에 사람이 없는데도 어떤 소리가 들리거나 헛것을 본 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="16"><span class="n">16</span><span class="t"><span class="tag rf">❗</span>지난 한 달 누군가가 나를 해치려 하거나, 사람들이 나에 대해 수군대는 것 같은 느낌이 든 때가 있었다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="17"><span class="n">17</span><span class="t">지난 한 주 참기 힘든 두통이 있었다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div></div>
+<div class="grp"><div class="grp-h"><span class="grp-l">D</span><span class="grp-t">요즘 생활</span><span class="grp-s">해당되면 ✓ (2026 신규)</span><span class="grp-c">예</span><span class="grp-c">아니오</span></div><div class="item" data-q="18"><span class="n">18</span><span class="t"><span class="tag new">신규</span>지난 한 달 담배(일반담배·액상형 전자담배·궐련형 전자담배 포함)를 피운 적이 있다.<div class="extra"><span class="blank-inline">→ 피운다면 하루 <span class="blank"></span> 개비/스틱</span></div></span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="19"><span class="n">19</span><span class="t"><span class="tag rf">❗</span><span class="tag new">신규</span>지난 한 달 처방전 없이 식욕억제제·수면제·진정제를 먹었거나, 누가 준 약·무엇인지 모르는 약을 먹은 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="20"><span class="n">20</span><span class="t"><span class="tag new">신규</span>지난 한 달 에너지드링크·고카페인 음료를 하루 2캔(잔) 이상 마신 날이 주 3일 이상 있었다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="21"><span class="n">21</span><span class="t"><span class="tag new">신규</span>스마트폰·SNS·게임을 줄이려 해도 조절이 안 되거나, 밤새 하느라 밥·잠을 거른 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="22"><span class="n">22</span><span class="t"><span class="tag rf">❗</span><span class="tag new">신규</span>지난 1년 동안 온라인(메신저·SNS·게임·DM)에서 괴롭힘·욕설·협박을 당하거나, 내 사진·영상이 허락 없이 퍼진 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="23"><span class="n">23</span><span class="t"><span class="tag rf">❗</span><span class="tag new">신규</span>온라인에서 만난 사람에게 성적인 사진·영상을 보내 달라는 요구를 받거나, 만나자는 제안을 받은 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div></div>
+<div class="gate"><b>여기까지가 기본이에요.</b> 지금 마음이 어떤지 5문항만 더 여쭤볼게요. <b>이야기하고 싶지 않으면 여기서 멈춰도 됩니다.</b> (그래도 불이익은 없어요)</div>
+<div class="grp"><div class="grp-h"><span class="grp-l">E</span><span class="grp-t">마음이 많이 힘들 때</span><span class="grp-s">얼마나 자주였는지 골라 주세요</span></div><div class="item grade" data-q="24"><span class="n">24</span><span class="t"><span class="tag rf">❗</span><span class="tag ky">개정척도</span>지난 6개월 동안 ‘죽고 싶다’는 생각이 든 적이 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">1번</button><button type="button" class="chip">2번 이상</button></div><span class="paper">☐ 없음 ☐ 1번 ☐ 2번 이상</span></div></span></div><div class="item grade" data-q="25"><span class="n">25</span><span class="t"><span class="tag rf">❗</span><span class="tag ky">개정척도</span>지난 6개월 동안 자살하고 싶은 충동이 들거나, 방법·시기를 구체적으로 생각한 적이 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">가끔 생각남</button><button type="button" class="chip">자주·계획 있음</button></div><span class="paper">☐ 없음 ☐ 가끔 생각남 ☐ 자주·계획 있음</span></div></span></div><div class="item grade" data-q="26"><span class="n">26</span><span class="t"><span class="tag rf">❗</span><span class="tag ky">개정척도</span>지난 3개월 동안 일부러 몸에 상처를 낸 적이 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">1~2회</button><button type="button" class="chip">3회 이상</button></div><span class="paper">☐ 없음 ☐ 1~2회 ☐ 3회 이상</span></div></span></div><div class="item grade" data-q="27"><span class="n">27</span><span class="t"><span class="tag ky">개정척도</span>지난 1개월 동안 밖에 나가는 게 두렵거나, 방 안에만 지낸 날이 있었나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">거의 없음</button><button type="button" class="chip">1~2주</button><button type="button" class="chip">2주 이상</button></div><span class="paper">☐ 거의 없음 ☐ 1~2주 ☐ 2주 이상</span></div></span></div><div class="item grade" data-q="28"><span class="n">28</span><span class="t"><span class="tag rf">❗</span><span class="tag ky">개정척도</span>지난 6개월 동안 누군가 나를 때리거나, 협박하거나, 심하게 괴롭힌 적이 있나요?(온라인 포함)<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">1번</button><button type="button" class="chip">2번 이상</button></div><span class="paper">☐ 없음 ☐ 1번 ☐ 2번 이상</span></div></span></div></div>
+<div class="grp"><div class="grp-h"><span class="grp-l">F</span><span class="grp-t">여자 청소년만 작성</span><span class="grp-s">해당되면 ✓</span><span class="grp-c">예</span><span class="grp-c">아니오</span></div><div class="item" data-q="29"><span class="n">29</span><span class="t"><span class="tag rf">❗</span>최근 2개월 이상 생리가 없다.(임신 가능성 확인)</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="30"><span class="n">30</span><span class="t">항상 생리통이 심해 약을 먹지 않으면 견디기 힘들다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="31"><span class="n">31</span><span class="t">지난 한 달 팬티에 냄새나는 분비물이 있고 생식기가 가려워 괴로운 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="32"><span class="n">32</span><span class="t">지난 한 달 배변과 상관없이 아랫배가 아프거나 허리통증이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div></div>
+<div class="card result" style="margin-top:10px">
+  <h3><span class="num">✓</span>1차 결과 확인 (종사자 기입)</h3>
+  <div class="choices">
+    <button type="button" class="chip">☐ 위험 신호 없음</button>
+    <button type="button" class="chip">☐ 3단계 (1주 내)</button>
+    <button type="button" class="chip">☐ 2단계 (당일~48시간)</button>
+    <button type="button" class="chip">☐ 1단계 (즉시)</button>
+  </div>
+  <p class="tiny" style="margin-top:8px">2차 실시 ☐ 예 &nbsp; ☐ 아니오 (사유: ______________) &nbsp;|&nbsp; 작성자 ______________</p>
+</div>
+</section>
+<section class="panel" id="form2">
+<h2 class="sec">2차 문진표 (2026) — 131문항 + 배경정보 16항목</h2>
+<p class="lead">쉼터 입소·의료 연계·사례관리용 심층 사정. 7번 위기 선별은 <b>종사자와 함께</b> 답하고, 그 결과가 부록 A-2의 위기등급으로 이어집니다.</p>
+
+<div class="card">
+  <h3><span class="num">1</span>기본 정보 (2차)</h3>
+  <div class="meta-grid">
+    <div class="field"><b>이름(또는 별명·가명)</b><span class="v"><span class="blank"></span></span></div>
+    <div class="field"><b>만 나이 / 출생연도</b><span class="v">만 <span class="blank"></span>세 / <span class="blank"></span>년생</span></div>
+    <div class="field"><b>성별</b><span class="v">☐ 남 ☐ 여 ☐ 응답하지 않음</span></div>
+    <div class="field"><b>작성일 / 1차 실시일</b><span class="v"><span class="blank"></span>월 <span class="blank"></span>일 / <span class="blank"></span>월 <span class="blank"></span>일</span></div>
+    <div class="field"><b>현재 머무는 곳</b><span class="v">☐ 쉼터 ☐ 친구 집 ☐ 모텔·여관 ☐ 길거리 ☐ 기타</span></div>
+    <div class="field"><b>작성 방식</b><span class="v">☐ 본인 ☐ 종사자가 읽어줌 ☐ 함께</span></div>
+  </div>
+  <div class="note-box" style="margin-bottom:0">1차 문진 이후 <b>더 자세히</b> 알아보는 문진표입니다. 비밀은 지켜지고, <b>건너뛰거나 중단해도 됩니다</b>. 7번은 <b>종사자와 함께</b> 답합니다.</div>
+</div>
+
+<div class="grp"><div class="grp-h"><span class="grp-l">1</span><span class="grp-t">지난 한 주 몸 상태</span><span class="grp-s">해당되면 모두 ✓</span><span class="grp-c">예</span><span class="grp-c">아니오</span></div><div class="item" data-q="1-1"><span class="n">1-1</span><span class="t">콧물, 코막힘이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-2"><span class="n">1-2</span><span class="t">목 안에 염증이 있고 부어 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-3"><span class="n">1-3</span><span class="t">몸에 열이 나고 오슬오슬 춥다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-4"><span class="n">1-4</span><span class="t"><span class="tag rf">❗</span>기침이 2주 이상 지속적으로 나온다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-5"><span class="n">1-5</span><span class="t"><span class="tag rf">❗</span>조금만 운동해도 숨이 차거나 가슴이 아프다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-6"><span class="n">1-6</span><span class="t">귀가 아프거나 고름이 난다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-7"><span class="n">1-7</span><span class="t">위에 가스가 차 있고 소화가 잘 되지 않는다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-8"><span class="n">1-8</span><span class="t">속이 쓰리고 아프다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-9"><span class="n">1-9</span><span class="t">아랫배가 아프고 며칠 동안 설사를 계속하고 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-10"><span class="n">1-10</span><span class="t">배변 시 굵은 변을 보거나 배변 횟수가 일주일에 2회 미만이다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-11"><span class="n">1-11</span><span class="t">충치가 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-12"><span class="n">1-12</span><span class="t">차갑거나 뜨거운 음식을 먹을 때 치아가 쑤시고 욱신거린다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-13"><span class="n">1-13</span><span class="t">치아가 깨졌거나 빠져 없는 부분이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-14"><span class="n">1-14</span><span class="t">잇몸이 아프거나 피가 나오고 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-15"><span class="n">1-15</span><span class="t">혀 또는 입 안쪽 볼에 상처가 있어 욱신거리며 아프다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-16"><span class="n">1-16</span><span class="t">음식물을 씹을 때 턱 관절이 아프거나 입이 잘 벌어지지 않는다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-17"><span class="n">1-17</span><span class="t">습진이나 무좀이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-18"><span class="n">1-18</span><span class="t">피부가 심하게 가렵다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-19"><span class="n">1-19</span><span class="t">두드러기가 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-20"><span class="n">1-20</span><span class="t">소변을 볼 때 통증이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-21"><span class="n">1-21</span><span class="t">소변을 보아도 오줌이 남아 있는 느낌이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-22"><span class="n">1-22</span><span class="t">(남자 청소년만 응답) 성기 주변에 사마귀 같은 것이 생겼다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-23"><span class="n">1-23</span><span class="t">(남자 청소년만 응답) 성기에서 노란색 고름 같은 분비물이 나온다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-24"><span class="n">1-24</span><span class="t"><span class="tag rf">❗</span>뼈나 관절 등 다친 부위의 통증이 심하고 많이 부어 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-25"><span class="n">1-25</span><span class="t"><span class="tag rf">❗</span>움직일 때 뼈나 관절 등 다친 부위가 흔들리는 느낌이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-26"><span class="n">1-26</span><span class="t">눈에 뭐가 들어간 느낌이 계속해서 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-27"><span class="n">1-27</span><span class="t">눈이 가렵고 충혈되어 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-28"><span class="n">1-28</span><span class="t">어지럽고 가끔 현기증이 난다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-29"><span class="n">1-29</span><span class="t">두통이나 편두통이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-30"><span class="n">1-30</span><span class="t"><span class="tag rf">❗</span><span class="tag new">신규</span>상처 부위에서 고름이 나거나 썩는 냄새가 나고, 열이 난다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-31"><span class="n">1-31</span><span class="t"><span class="tag rf">❗</span><span class="tag new">신규</span>최근 한 달 동안 먹는 양이 그대로인데 체중이 5kg 이상 줄었다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="1-32"><span class="n">1-32</span><span class="t"><span class="tag new">신규</span>물을 많이 마시고 소변을 자주 보는데, 마셔도 갈증이 계속된다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div></div>
+<div class="grp"><div class="grp-h"><span class="grp-l">2</span><span class="grp-t">지난 한 달 마음 상태</span><span class="grp-s">해당되면 ✓ (자살·자해는 7번에서)</span><span class="grp-c">예</span><span class="grp-c">아니오</span></div><div class="item" data-q="2-1"><span class="n">2-1</span><span class="t">매사에 의욕이 없거나 기운이 없다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-2"><span class="n">2-2</span><span class="t">다른 사람과 함께 있어도 혼자 있는 기분이 든다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-3"><span class="n">2-3</span><span class="t">가끔씩 초조하고 안절부절못한다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-4"><span class="n">2-4</span><span class="t">심장이 빨리 뛰거나 숨이 차서 죽을 것 같은 경험을 한 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-5"><span class="n">2-5</span><span class="t">잠이 잘 안 오거나 자다가 자주 깬다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-6"><span class="n">2-6</span><span class="t">소화불량, 복통이 자주 있고 심할 때도 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-7"><span class="n">2-7</span><span class="t">원인 모를 두통이 자주 있고 심할 때도 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-8"><span class="n">2-8</span><span class="t">스마트폰이나 인터넷에서 내 이야기가 돌아다니는 것 같다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-9"><span class="n">2-9</span><span class="t"><span class="tag rf">❗</span>누군가 나를 감시하고 해칠 것 같은 느낌이 들 때가 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-10"><span class="n">2-10</span><span class="t"><span class="tag rf">❗</span>남들한테 들리지 않는 소리가 들릴 때가 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-11"><span class="n">2-11</span><span class="t"><span class="tag new">신규</span>글을 읽고 이해하거나 안내를 따라가기 어려울 때가 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-12"><span class="n">2-12</span><span class="t"><span class="tag new">신규</span>한 가지 일에 집중하거나 차례를 기다리기 어려울 때가 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-13"><span class="n">2-13</span><span class="t"><span class="tag new">신규</span>기분이 비정상적으로 좋고 들떠서, 잠을 거의 자지 않아도 힘이 넘친 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-14"><span class="n">2-14</span><span class="t"><span class="tag new">신규</span>말이 많아지거나 생각이 빨라져서, 주변 사람이 나를 제지한 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="2-15"><span class="n">2-15</span><span class="t"><span class="tag new">신규</span>내가 다른 사람보다 특별하거나 큰일을 해낼 수 있다고 느낀 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div></div>
+<div class="grp"><div class="grp-h"><span class="grp-l">3</span><span class="grp-t">여자 청소년만 작성</span><span class="grp-s">지난 한 달</span><span class="grp-c">예</span><span class="grp-c">아니오</span></div><div class="item" data-q="3-1"><span class="n">3-1</span><span class="t"><span class="tag rf">❗</span>최근 2개월 이상 생리가 없다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="3-2"><span class="n">3-2</span><span class="t">감기에 걸린 것처럼 열이 난다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="3-3"><span class="n">3-3</span><span class="t">음식 냄새가 싫고 속이 답답하다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="3-4"><span class="n">3-4</span><span class="t">생리통이 심하여 약을 먹지 않으면 견디기 힘들다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="3-5"><span class="n">3-5</span><span class="t">생식기(외음부 및 질)가 가려워 손으로 만지거나 긁는 경우가 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="3-6"><span class="n">3-6</span><span class="t">팬티에 묻어 나오는 분비물이 많거나 이상한 냄새가 난다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="3-7"><span class="n">3-7</span><span class="t"><span class="tag rf">❗</span>배변과 상관없이 아랫배가 아프거나 허리통증이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="3-8"><span class="n">3-8</span><span class="t">갑자기 생리양이 많아지면서 생리 기간이 길어졌다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="3-9"><span class="n">3-9</span><span class="t">변비는 없는데 아랫배가 부어오른 것처럼 불룩하거나, 만져보면 덩어리가 만져진다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="3-10"><span class="n">3-10</span><span class="t">생식기 주변에 좁쌀 여드름과 같은 물집 또는 사마귀 등이 생겼다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div></div>
+<div class="grp"><div class="grp-h"><span class="grp-l">4</span><span class="grp-t">건강생활행동</span><span class="grp-s">가~마</span></div><h4 class="sub4">가. 먹고 자고 씻기</h4><div class="item" data-q="4-1"><span class="n">4-1</span><span class="t">하루 세 끼 중 두 끼 이상 못 먹을 때가 많다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-2"><span class="n">4-2</span><span class="t">주로 인스턴트 음식(라면, 햄버거 등)이나 과자로 끼니를 해결한다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-3"><span class="n">4-3</span><span class="t">콘택트렌즈(컬러, 서클)를 장시간 착용할 때가 많다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-4"><span class="n">4-4</span><span class="t">샤워를 하고 싶어도 씻지 못해 불편하다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-5"><span class="n">4-5</span><span class="t">옷을 세탁하지 못해 찝찝하다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-6"><span class="n">4-6</span><span class="t">개인용품(칫솔, 속옷, 수저, 면도기 등)을 친구들과 함께 사용한다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-7"><span class="n">4-7</span><span class="t"><span class="tag rf">❗</span>최근 한 달 잠 잘 곳이 마땅치 않아 노숙을 할 때가 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><h4 class="sub4">나. 술·담배</h4><div class="item" data-q="4-8"><span class="n">4-8</span><span class="t">최근 일주일 동안 술을 1잔 이상 마신 날은 며칠입니까?<div class="extra"><span class="blank-inline">→ <span class="blank"></span> 일</span></div></span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-9"><span class="n">4-9</span><span class="t">최근 한 달 음주 후 혼난 적이 있거나 술병이 난 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-10"><span class="n">4-10</span><span class="t"><span class="tag new">신규</span>현재 흡연을 하고 있습니까?<div class="extra"><div class="choices"><button type="button" class="chip">일반담배</button><button type="button" class="chip">액상형 전자담배</button><button type="button" class="chip">궐련형 전자담배</button><button type="button" class="chip">피우지 않음</button></div></div></span></div><div class="item" data-q="4-11"><span class="n">4-11</span><span class="t">(피우는 경우) 하루에 피는 담배 양은 얼마나 됩니까?<div class="extra"><div class="choices single"><button type="button" class="chip">① 1~10개비</button><button type="button" class="chip">② 11~19개비</button><button type="button" class="chip">③ 한 갑~2갑 정도</button><button type="button" class="chip">④ 2갑 이상</button></div></div></span></div><div class="item" data-q="4-11-1"><span class="n">4-11-1</span><span class="t"><span class="tag new">신규</span>(전자담배를 피우는 경우) 하루 사용량<div class="extra"><span class="blank-inline">액상형 <span class="blank"></span> mL / 궐련형 <span class="blank"></span> 개비</span></div></span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-12"><span class="n">4-12</span><span class="t">최근 1년 동안 담배를 끊으려고 시도한 적이 있습니까?</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-13"><span class="n">4-13</span><span class="t"><span class="tag new">신규</span>처음 담배를 피운 나이<div class="extra"><span class="blank-inline">만 <span class="blank"></span> 세 / ☐ 기억나지 않음</span></div></span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><h4 class="sub4">다. 약물·카페인 <span class="tag new">2026 신규</span></h4><div class="item" data-q="4-14"><span class="n">4-14</span><span class="t"><span class="tag rf">❗</span><span class="tag new">신규</span>최근 1년 동안 처방전 없이 식욕억제제·수면제·진정제를 먹은 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-15"><span class="n">4-15</span><span class="t"><span class="tag rf">❗</span><span class="tag new">신규</span>누가 준 약이거나 무엇인지 모르는 약(가스·물·주사·합성대마 등)을 먹어 본 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-16"><span class="n">4-16</span><span class="t"><span class="tag rf">❗</span><span class="tag new">신규</span>최근 1년 동안 약에 의존한다고 느끼거나, 약을 끊으려다 실패한 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-17"><span class="n">4-17</span><span class="t"><span class="tag new">신규</span>에너지드링크·고카페인 음료(카페인 150mg 이상)를 마시는 편입니까?<div class="extra"><div class="choices single"><button type="button" class="chip">하루 1잔 이하</button><button type="button" class="chip">하루 2~3잔</button><button type="button" class="chip">하루 4잔 이상</button><button type="button" class="chip">마시지 않음</button></div></div></span></div><div class="item" data-q="4-18"><span class="n">4-18</span><span class="t"><span class="tag new">신규</span>잠을 쫓거나 기운을 내려고 고카페인 음료나 각성 목적의 약을 쓴 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><h4 class="sub4">라. 디지털 생활 <span class="tag new">2026 신규</span></h4><div class="item" data-q="4-19"><span class="n">4-19</span><span class="t"><span class="tag new">신규</span>스마트폰·SNS·게임 사용 시간을 줄이려 해도 조절이 안 된다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-20"><span class="n">4-20</span><span class="t"><span class="tag new">신규</span>밤새 스마트폰·게임을 하느라 잠이나 식사를 거른 적이 자주 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-21"><span class="n">4-21</span><span class="t"><span class="tag rf">❗</span><span class="tag new">신규</span>지난 1년 동안 온라인·메신저·SNS에서 괴롭힘·욕설·협박·따돌림을 당한 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-22"><span class="n">4-22</span><span class="t"><span class="tag rf">❗</span><span class="tag new">신규</span>온라인에서 알게 된 사람에게 성적인 사진·영상을 요구받거나 보내 달라는 요청을 받은 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-23"><span class="n">4-23</span><span class="t"><span class="tag rf">❗</span><span class="tag new">신규</span>내 사진·영상이 허락 없이 유포되었거나, 유포하겠다는 협박을 받은 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="4-24"><span class="n">4-24</span><span class="t"><span class="tag rf">❗</span><span class="tag new">신규</span>온라인에서 만난 사람을 오프라인에서 만나 돈이나 선물을 받은 적이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div></div><div class="grp"><div class="grp-h"><span class="grp-l">마</span><span class="grp-t">안전 및 성건강</span><span class="grp-s">건너뛰어도 됩니다</span></div><div class="warn-box">이 부분은 이야기하기 불편할 수 있는 질문입니다. <b>답하고 싶지 않으면 ‘건너뜀’에 표시하거나 상담사와 이야기해도 됩니다.</b> 답하지 않아도 불이익은 없습니다.</div><div class="item" data-q="4-25"><span class="n">4-25</span><span class="t">성관계 시 임신을 예방하기 위해 피임을 하였습니까?<div class="extra"><div class="choices"><button type="button" class="chip">예</button><button type="button" class="chip">아니오</button><button type="button" class="chip">해당 없음</button><button type="button" class="chip">건너뜀</button></div></div></span></div><div class="item" data-q="4-26"><span class="n">4-26</span><span class="t"><span class="tag rf">❗</span>최근 1년 동안 본인 혹은 성관계를 한 상대가 임신한 경험이 있습니까?<div class="extra"><div class="choices"><button type="button" class="chip">예</button><button type="button" class="chip">아니오</button><button type="button" class="chip">건너뜀</button></div></div></span></div><div class="item" data-q="4-27"><span class="n">4-27</span><span class="t">최근 1년 동안 성관계로 인한 성기 부위 가려움, 통증 등을 느낀 적이 있습니까?<div class="extra"><div class="choices"><button type="button" class="chip">예</button><button type="button" class="chip">아니오</button><button type="button" class="chip">건너뜀</button></div></div></span></div><div class="item" data-q="4-27-1"><span class="n">4-27-1</span><span class="t">(있다면) 어떻게 치료하였습니까?<div class="extra"><div class="choices"><button type="button" class="chip">① 병원</button><button type="button" class="chip">② 보건소</button><button type="button" class="chip">③ 약국</button><button type="button" class="chip">④ 그냥 두었다</button><button type="button" class="chip">⑤ 기타</button></div></div></span></div><div class="item" data-q="4-28"><span class="n">4-28</span><span class="t"><span class="tag rf">❗</span>최근 1년 동안 돈, 물건, 잠자리를 받고 성관계를 한 적이 있습니까?(조건만남 포함)<div class="extra"><div class="choices"><button type="button" class="chip">예</button><button type="button" class="chip">아니오</button><button type="button" class="chip">건너뜀</button></div></div></span></div><div class="item" data-q="4-29"><span class="n">4-29</span><span class="t"><span class="tag rf">❗</span>성적(성폭력) 피해를 받은 경험이 있습니까?(가족·지인·만난 사람 포함)<div class="extra"><div class="choices"><button type="button" class="chip">예</button><button type="button" class="chip">아니오</button><button type="button" class="chip">건너뜀</button></div></div></span></div><div class="item" data-q="4-29-1"><span class="n">4-29-1</span><span class="t"><span class="tag rf">❗</span>(있다면) 지금도 안전하지 않다고 느끼는 사람이 있습니까?<div class="extra"><div class="choices"><button type="button" class="chip">예</button><button type="button" class="chip">아니오</button><button type="button" class="chip">건너뜀</button></div></div></span></div><div class="item" data-q="4-30"><span class="n">4-30</span><span class="t"><span class="tag rf">❗</span>누군가 성관계를 강요하거나, 거절했는데도 계속 요구한 적이 있습니까?(교제 상대 포함)<div class="extra"><div class="choices"><button type="button" class="chip">예</button><button type="button" class="chip">아니오</button><button type="button" class="chip">건너뜀</button></div></div></span></div><div class="item" data-q="4-31"><span class="n">4-31</span><span class="t"><span class="tag rf">❗</span>(여자 청소년만 응답) 최근 1년 동안 인공임신중절수술(낙태)을 해 본 적이 있습니까?<div class="extra"><div class="choices"><button type="button" class="chip">예</button><button type="button" class="chip">아니오</button><button type="button" class="chip">건너뜀</button></div></div></span></div><div class="item" data-q="4-32"><span class="n">4-32</span><span class="t">성병 검사나 산부인과·비뇨기과 진료를 받고 싶습니까?<div class="extra"><div class="choices"><button type="button" class="chip">예</button><button type="button" class="chip">아니오</button><button type="button" class="chip">나중에</button></div></div></span></div><div class="item" data-q="4-33"><span class="n">4-33</span><span class="t"><span class="tag rf">❗</span>지금의 상황(조건만남·성매매 등)에서 벗어나고 싶습니까?<div class="extra"><div class="choices"><button type="button" class="chip">예</button><button type="button" class="chip">아니오</button><button type="button" class="chip">지금은 말하고 싶지 않음</button></div></div></span></div></div>
+<div class="grp"><div class="grp-h"><span class="grp-l">5</span><span class="grp-t">건강 상담을 위한 추가 질문</span><span class="grp-s">9문항</span><span class="grp-c">예</span><span class="grp-c">아니오</span></div><div class="item" data-q="5-1"><span class="n">5-1</span><span class="t">가출 전 병원에서 진단받고 치료 중이던 질병이 있습니까?<div class="extra"><div class="choices"><button type="button" class="chip">있다</button><button type="button" class="chip">없다</button></div><span class="blank-inline">질병 이름 <span class="blank long"></span></span></div></span></div><div class="item" data-q="5-2"><span class="n">5-2</span><span class="t">현재 병원에서 진단받고 치료 중인 질병이 있습니까?<div class="extra"><div class="choices"><button type="button" class="chip">있다</button><button type="button" class="chip">없다</button></div><span class="blank-inline">질병 이름 <span class="blank long"></span></span></div></span></div><div class="item" data-q="5-3"><span class="n">5-3</span><span class="t"><span class="tag new">신규</span>병원 진료나 약 복용을 중단한 적이 있습니까?<div class="extra"><div class="choices"><button type="button" class="chip">없다</button><button type="button" class="chip">있다</button></div><div class="choices"><span class="mini">이유:</span><button type="button" class="chip sm">☐ 돈</button><button type="button" class="chip sm">☐ 보호자 동의</button><button type="button" class="chip sm">☐ 보험·신분증</button><button type="button" class="chip sm">☐ 시간·거리</button><button type="button" class="chip sm">☐ 기타</button></div></div></span></div><div class="item" data-q="5-4"><span class="n">5-4</span><span class="t"><span class="tag new">신규</span>정기적으로 먹어야 하는데 끊긴 약이 있습니까?<div class="extra"><div class="choices"><button type="button" class="chip">없다</button><button type="button" class="chip">있다</button></div><span class="blank-inline">약 이름 <span class="blank long"></span></span></div></span></div><div class="item" data-q="5-5"><span class="n">5-5</span><span class="t">건강에 대해 걱정되거나 궁금한 것이 있습니까?<div class="extra"><div class="choices"><button type="button" class="chip">있다</button><button type="button" class="chip">없다</button></div><span class="blank-inline">내용 <span class="blank long"></span></span></div></span></div><div class="item" data-q="5-6"><span class="n">5-6</span><span class="t">현재 자신의 몸 상태 중 가장 안 좋은 곳이나 치료가 필요한 곳을 적어 주세요.<div class="extra"><span class="blank full"></span></div></span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="5-7"><span class="n">5-7</span><span class="t"><span class="tag new">신규</span>최근 1년 안에 예방접종(예: 독감·B형간염·일본뇌염)을 받은 적이 있습니까?<div class="extra"><div class="choices"><button type="button" class="chip">있다</button><button type="button" class="chip">없다</button><button type="button" class="chip">모름</button></div></div></span></div><div class="item" data-q="5-8"><span class="n">5-8</span><span class="t">설문지 작성 후 건강과 관련해 상담 받고 싶으십니까?<div class="extra"><div class="choices"><button type="button" class="chip">예</button><button type="button" class="chip">아니오</button></div></div></span></div><div class="item" data-q="5-9"><span class="n">5-9</span><span class="t"><span class="tag new">신규</span>진료를 받으러 갈 때 종사자가 함께 가 주기를 원하십니까?<div class="extra"><div class="choices"><button type="button" class="chip">예</button><button type="button" class="chip">아니오</button></div></div></span></div></div>
+<div class="grp"><div class="grp-h"><span class="grp-l">6</span><span class="grp-t">일반사항·가출 이력</span><span class="grp-s">배경정보</span><span class="grp-c">예</span><span class="grp-c">아니오</span></div><div class="item" data-q="6-1"><span class="n">6-1</span><span class="t">성별<div class="extra"><div class="choices"><button type="button" class="chip">남자</button><button type="button" class="chip">여자</button><button type="button" class="chip">응답하지 않음</button></div></div></span></div><div class="item" data-q="6-2"><span class="n">6-2</span><span class="t">만 나이 / 출생연도<div class="extra"><span class="blank-inline">만 <span class="blank"></span> 세 / <span class="blank"></span> 년생</span></div></span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="6-3"><span class="n">6-3</span><span class="t">가출 전 동거가족 (중복체크 가능)<div class="extra"><div class="choices"><button type="button" class="chip">① 친부모님 모두</button><button type="button" class="chip">② 친아버지(만)</button><button type="button" class="chip">③ 친어머니(만)</button><button type="button" class="chip">④ 할머니/할아버지</button><button type="button" class="chip">⑤ 친척</button><button type="button" class="chip">⑥ 형제(혹은 자매)</button><button type="button" class="chip">⑦ 본인 혼자 삶</button><button type="button" class="chip">⑧ 복지시설 거주</button><button type="button" class="chip">⑨ 친아버지, 새어머니</button><button type="button" class="chip">⑩ 친어머니, 새아버지</button><button type="button" class="chip">⑪ 기타</button></div></div></span></div><div class="item" data-q="6-4"><span class="n">6-4</span><span class="t">가족 경제 상황<div class="extra"><div class="choices single"><button type="button" class="chip">상</button><button type="button" class="chip">중</button><button type="button" class="chip">하</button><button type="button" class="chip">기초생활보장 수급자</button><button type="button" class="chip">모름</button></div></div></span></div><div class="item" data-q="6-5"><span class="n">6-5</span><span class="t">학업 상태<div class="extra"><div class="choices"><button type="button" class="chip">① 초1~3 재학</button><button type="button" class="chip">② 초4~6 재학</button><button type="button" class="chip">③ 중학교 재학</button><button type="button" class="chip">④ 중학교 유예</button><button type="button" class="chip">⑤ 중학교 졸업</button><button type="button" class="chip">⑥ 고등학교 재학</button><button type="button" class="chip">⑦ 고등학교 중퇴</button><button type="button" class="chip">⑧ 고등학교 졸업</button><button type="button" class="chip">⑨ 검정고시 준비</button><button type="button" class="chip">⑩ 기타</button></div></div></span></div><div class="item" data-q="6-6"><span class="n">6-6</span><span class="t">가출 경험<div class="extra"><div class="choices single"><button type="button" class="chip">있다</button><button type="button" class="chip">없다 (→ 6-9번으로)</button></div></div></span></div><div class="item" data-q="6-6-1"><span class="n">6-6-1</span><span class="t">총 가출 횟수<div class="extra"><span class="blank-inline"><span class="blank"></span> 회</span></div></span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="6-6-2"><span class="n">6-6-2</span><span class="t">총 가출 기간<div class="extra"><span class="blank-inline"><span class="blank"></span> 년 <span class="blank"></span> 개월 <span class="blank"></span> 일</span></div></span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="6-6-3"><span class="n">6-6-3</span><span class="t">첫 가출 나이<div class="extra"><span class="blank-inline">만 <span class="blank"></span> 세</span></div></span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="6-7"><span class="n">6-7</span><span class="t">현재 가출 여부<div class="extra"><div class="choices single"><button type="button" class="chip">가출한 상태이다</button><button type="button" class="chip">가출하지 않은 상태이다 (→ 6-8번으로)</button></div></div></span></div><div class="item" data-q="6-7-1"><span class="n">6-7-1</span><span class="t">현재 가출 기간<div class="extra"><span class="blank-inline"><span class="blank"></span> 년 <span class="blank"></span> 개월 <span class="blank"></span> 일</span></div></span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="6-7-2"><span class="n">6-7-2</span><span class="t">현재 가출한 친구들과<div class="extra"><div class="choices single"><button type="button" class="chip">함께 생활하고 있다</button><button type="button" class="chip">함께 생활하고 있지 않다</button></div></div></span></div><div class="item" data-q="6-8"><span class="n">6-8</span><span class="t">가출 후 주로 거주한 곳 (중복체크 가능)<div class="extra"><div class="choices"><button type="button" class="chip">① 길거리(노숙)</button><button type="button" class="chip">② 모텔·여관</button><button type="button" class="chip">③ 부모와 함께 사는 친구 집</button><button type="button" class="chip">④ 원룸(친구들과 함께)</button><button type="button" class="chip">⑤ 아르바이트 장소 내 거주</button><button type="button" class="chip">⑥ PC방</button><button type="button" class="chip">⑦ 청소년쉼터</button><button type="button" class="chip">⑧ 24시간 사우나·찜질방·만화카페</button><button type="button" class="chip">⑨ 기타</button></div></div></span></div><div class="item" data-q="6-9"><span class="n">6-9</span><span class="t"><span class="tag new">신규</span>신분증(주민등록증·청소년증·여권)을 가지고 있습니까?<div class="extra"><div class="choices"><button type="button" class="chip">있다</button><button type="button" class="chip">없다</button><button type="button" class="chip">잃어버렸다</button></div></div></span></div><div class="item" data-q="6-10"><span class="n">6-10</span><span class="t"><span class="tag new">신규</span>건강보험(의료급여 포함)에 가입되어 있습니까?<div class="extra"><div class="choices"><button type="button" class="chip">되어 있다</button><button type="button" class="chip">안 되어 있다</button><button type="button" class="chip">모른다</button></div></div></span></div><div class="item" data-q="6-11"><span class="n">6-11</span><span class="t"><span class="tag new">신규</span><span class="tag ky">개정척도</span>학교를 그만두었다면 얼마나 됐습니까?<div class="extra"><div class="choices single"><button type="button" class="chip">재학 중/해당 없음</button><button type="button" class="chip">3개월 미만</button><button type="button" class="chip">3~6개월 미만</button><button type="button" class="chip">6개월 이상</button></div></div></span></div></div>
+<div class="grp"><div class="grp-h"><span class="grp-l">7</span><span class="grp-t">위기 선별</span><span class="grp-s">종사자와 함께 · 2024 개정 척도</span></div><div class="note-box">‘예/아니오’가 아니라 <b>얼마나 자주, 얼마나 오래</b>였는지 묻습니다. 답이 없으면 <b>‘건너뜀’으로 두고</b> 다음 만남에서 확인합니다. 이 응답이 부록 A-2의 <b>일반·위험·고위험</b> 등급으로 이어집니다.</div><div class="item grade" data-q="7-1"><span class="n">7-1</span><span class="t"><span class="tag rf">❗</span><span class="tag ky">개정척도</span>지난 6개월 동안 ‘죽고 싶다’는 생각이 든 적이 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">1번</button><button type="button" class="chip">2번 이상</button></div><span class="paper">☐ 없음 ☐ 1번 ☐ 2번 이상</span></div></span></div><div class="item grade" data-q="7-2"><span class="n">7-2</span><span class="t"><span class="tag rf">❗</span><span class="tag ky">개정척도</span>지난 6개월 동안 자살하고 싶은 충동이 들거나, 방법·시기를 구체적으로 생각한 적이 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">가끔 생각남</button><button type="button" class="chip">자주·계획 있음</button></div><span class="paper">☐ 없음 ☐ 가끔 생각남 ☐ 자주·계획 있음</span></div></span></div><div class="item grade" data-q="7-3"><span class="n">7-3</span><span class="t"><span class="tag rf">❗</span><span class="tag ky">개정척도</span>지난 3개월 동안 일부러 몸에 상처를 낸 적(자해)이 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">1~2회</button><button type="button" class="chip">3회 이상</button></div><span class="paper">☐ 없음 ☐ 1~2회 ☐ 3회 이상</span></div></span></div><div class="item grade" data-q="7-4"><span class="n">7-4</span><span class="t"><span class="tag ky">개정척도</span>최근 6개월 동안 정신건강 문제로 진료를 받거나 약을 먹은 적이 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">약 복용(외래)</button><button type="button" class="chip">진단 또는 입원</button></div><span class="paper">☐ 없음 ☐ 약 복용(외래) ☐ 진단 또는 입원</span></div></span></div><div class="item grade" data-q="7-5"><span class="n">7-5</span><span class="t"><span class="tag rf">❗</span><span class="tag ky">개정척도</span>지난 1년 동안 마약·가스·본드·락카 같은 유해약물을 쓴 적이 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">1~2회</button><button type="button" class="chip">3회 이상</button></div><span class="paper">☐ 없음 ☐ 1~2회 ☐ 3회 이상</span></div></span></div><div class="item grade" data-q="7-6"><span class="n">7-6</span><span class="t"><span class="tag ky">개정척도</span>스마트폰·게임·SNS 사용은 어떤가요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">문제없음</button><button type="button" class="chip">조절이 어려움</button><button type="button" class="chip">일상생활에 심각한 지장</button></div><span class="paper">☐ 문제없음 ☐ 조절이 어려움 ☐ 일상생활에 심각한 지장</span></div></span></div><div class="item grade" data-q="7-7"><span class="n">7-7</span><span class="t"><span class="tag ky">개정척도</span>요즘 밖에 나가는 게 두렵거나 방 안에만 지내는 편인가요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">아니다</button><button type="button" class="chip">1개월~3개월 미만</button><button type="button" class="chip">3개월 이상</button></div><span class="paper">☐ 아니다 ☐ 1개월~3개월 미만 ☐ 3개월 이상</span></div></span></div><div class="item grade" data-q="7-8"><span class="n">7-8</span><span class="t"><span class="tag ky">개정척도</span>학교를 그만두었다면, 앞으로 뭘 하며 살지 계획이 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">재학 중/해당 없음</button><button type="button" class="chip">3~6개월 미만·계획 없음</button><button type="button" class="chip">6개월 이상·계획 없음</button></div><span class="paper">☐ 재학 중/해당 없음 ☐ 3~6개월 미만·계획 없음 ☐ 6개월 이상·계획 없음</span></div></span></div><div class="item grade" data-q="7-9"><span class="n">7-9</span><span class="t"><span class="tag rf">❗</span><span class="tag ky">개정척도</span>지난 6개월 동안 가족에게서 폭행이나 심한 폭언을 들은 적이 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">1회</button><button type="button" class="chip">2회 이상</button></div><span class="paper">☐ 없음 ☐ 1회 ☐ 2회 이상</span></div></span></div><div class="item grade" data-q="7-10"><span class="n">7-10</span><span class="t"><span class="tag rf">❗</span><span class="tag ky">개정척도</span>가정에서 끼니·병원·옷·보호를 제대로 받지 못한 적이 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">6개월 미만</button><button type="button" class="chip">6개월 이상</button></div><span class="paper">☐ 없음 ☐ 6개월 미만 ☐ 6개월 이상</span></div></span></div><div class="item grade" data-q="7-11"><span class="n">7-11</span><span class="t"><span class="tag rf">❗</span><span class="tag ky">개정척도</span>지난 6개월 동안 누군가 나에게 폭력이나 위협을 가한 적이 있나요?(온라인 포함)<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">위협 1회</button><button type="button" class="chip">실제 피해</button></div><span class="paper">☐ 없음 ☐ 위협 1회 ☐ 실제 피해</span></div></span></div><div class="item grade" data-q="7-12"><span class="n">7-12</span><span class="t"><span class="tag rf">❗</span><span class="tag ky">개정척도</span>지난 6개월 동안 내가 누군가에게 폭력이나 위협을 가한 적이 있나요?(온라인 포함)<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">위협 1회</button><button type="button" class="chip">실제 가해</button></div><span class="paper">☐ 없음 ☐ 위협 1회 ☐ 실제 가해</span></div></span></div><div class="item grade" data-q="7-13"><span class="n">7-13</span><span class="t"><span class="tag rf">❗</span><span class="tag ky">개정척도</span>성적인 폭력(사이버 포함)을 당하거나, 성매매·조건만남을 하거나 강요받은 적이 있나요?<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">강요받은 적 있음</button><button type="button" class="chip">피해 경험 있음</button></div><span class="paper">☐ 없음 ☐ 강요받은 적 있음 ☐ 피해 경험 있음</span></div></span></div><div class="item grade" data-q="7-14"><span class="n">7-14</span><span class="t"><span class="tag ky">개정척도</span>성과 관련해 걱정되는 일이 있나요?(임신, 성적 대화 등)<div class="extra"><div class="choices single graded"><button type="button" class="chip">없음</button><button type="button" class="chip">온라인 성적 대화 지속</button><button type="button" class="chip">임신 경험(본인/상대)</button></div><span class="paper">☐ 없음 ☐ 온라인 성적 대화 지속 ☐ 임신 경험(본인/상대)</span></div></span></div></div><div class="grp"><div class="grp-h"><span class="grp-l">위</span><span class="grp-t">위험요인 (종사자 평정)</span><span class="grp-s">해당하면 예 · 위1~위15</span><span class="grp-c">예</span><span class="grp-c">아니오</span></div><div class="note-box">청소년과 이야기하면서 종사자가 평정합니다. <b>가족의 사실(이혼·형 집행 등)만으로는 점수를 주지 않습니다.</b> ‘예’ 개수 0~2 일반 / 3~4 위험 / 5 이상 고위험.</div><h4 class="sub4">개인</h4><div class="p1"><div class="item" data-q="위1"><span class="n">위1</span><span class="t"><span class="tag ky">개정척도</span>스스로가 초라하게 느껴지거나 자존감이 낮다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="위2"><span class="n">위2</span><span class="t"><span class="tag ky">개정척도</span>하고 싶은 일이나 목표가 없고 무기력하다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="위3"><span class="n">위3</span><span class="t"><span class="tag ky">개정척도</span>불안하거나 두려운 마음이 자주 든다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="위4"><span class="n">위4</span><span class="t"><span class="tag ky">개정척도</span>스마트폰·게임·SNS 사용을 스스로 조절하기 어렵다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="위5"><span class="n">위5</span><span class="t"><span class="tag ky">개정척도</span>화가 나면 참지 못하고 물건을 부수거나 사람에게 소리를 지른다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="위6"><span class="n">위6</span><span class="t"><span class="tag ky">개정척도</span>글을 읽고 이해하거나 안내를 따라가는 일이 어렵다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div></div><h4 class="sub4">가정</h4><div class="p1"><div class="item" data-q="위7"><span class="n">위7</span><span class="t"><span class="tag ky">개정척도</span>가족끼리 말다툼·고함·폭력이 자주 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="위8"><span class="n">위8</span><span class="t"><span class="tag ky">개정척도</span>나에게 심한 말이나 폭력을 쓰는 어른이 집에 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="위9"><span class="n">위9</span><span class="t"><span class="tag ky">개정척도</span>나를 챙겨 주는 어른이 없다고 느낀다(밥·병원·옷).</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="위10"><span class="n">위10</span><span class="t"><span class="tag ky">개정척도</span>집에 돈·생활 문제로 힘든 일이 있다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div></div><h4 class="sub4">또래·학교</h4><div class="p1"><div class="item" data-q="위11"><span class="n">위11</span><span class="t"><span class="tag ky">개정척도</span>함께 어울릴 친구가 없거나 따돌림을 당한다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="위12"><span class="n">위12</span><span class="t"><span class="tag ky">개정척도</span>학교를 그만두었거나 다니지 않는다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="위13"><span class="n">위13</span><span class="t"><span class="tag ky">개정척도</span>앞으로 뭘 하며 살지 계획이 없고 준비할 마음도 없다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div></div><h4 class="sub4">지역·생활</h4><div class="p1"><div class="item" data-q="위14"><span class="n">위14</span><span class="t"><span class="tag ky">개정척도</span>지금 잘 곳이 불안정하거나 위험하다.</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div><div class="item" data-q="위15"><span class="n">위15</span><span class="t"><span class="tag ky">개정척도</span>사는 곳 주변이 안전하지 않다고 느낀다(폭력·욕설·위험한 환경).</span><span class="opts"><button type="button" class="opt" data-v="y">예</button><button type="button" class="opt" data-v="n">아니오</button></span></div></div></div>
+</section>
+<section class="panel" id="appendix">
+<h2 class="sec">부록 · 종사자용 위기 선별 · 등급 판정 · 연계</h2>
+<p class="lead">청소년에게 배포하지 않습니다. 법령·제도 서술은 2026-11-27 확인 가능한 범위이며, 배포 전 기관 법률 검토를 거쳐 확정해야 합니다.</p>
+
+<div class="card"><h3><span class="num">계산</span>참고 등급 계산기 <span class="tiny">(현재 표시된 응답 기준)</span></h3>
+<p class="tiny">1·2차에서 표시한 응답을 읽어 위험요인 점수와 위기·문제행동 등급을 계산합니다. <b>현장 판단을 대체하지 않습니다.</b></p>
+<div id="gradeOut" class="result-box">아직 표시된 응답이 없습니다.</div>
+</div>
+
+<div class="card brk"><h3><span class="num">A-1</span>Red Flag 3단계 등급표</h3>
+<p class="tiny"><span class="pill g1">1단계</span> 지금 바로 119·응급실 &nbsp; <span class="pill g2">2단계</span> 당일~48시간 &nbsp; <span class="pill g3">3단계</span> 1주 내</p>
+<div class="table-wrap"><table class=""><thead><tr><th>등급</th><th>판단 기준</th><th>문항</th><th>조치</th><th>연계처</th></tr></thead><tbody><tr><td><b>1단계<br>즉시</b></td><td>의식 저하·경련·호흡곤란·심한 가슴통증</td><td>1차 10 / 2차 1-5</td><td>즉시 119, 현장 응급처치, 이송 동행</td><td>119 · 응급실</td></tr><tr><td></td><td>심한 출혈·찢어진 상처·개방성 골절·뼈 변형</td><td>1차 7 / 2차 1-24·1-25</td><td>이송·고정 후 응급실</td><td>119 · 응급실</td></tr><tr><td></td><td>상처 감염(고름·썩는 냄새 + 발열)</td><td>2차 1-30</td><td>당일 응급실 또는 외과</td><td>응급실</td></tr><tr><td></td><td>과다복용·중독 의심(의식·호흡 변화)</td><td>1차 19 / 2차 4-14~4-16·7-5</td><td>119, 약 봉투·남은 약 지참</td><td>119 · 응급실</td></tr><tr><td></td><td><b>자살 계획 + 수단 확보 또는 시도 직후</b></td><td>1차 24·25 / 2차 7-1·7-2</td><td>119, 혼자 두지 않기, 수단 분리</td><td>119 · 응급실</td></tr><tr><td></td><td>타해 위험(해치겠다는 말·흉기 소지)</td><td>2차 7-12</td><td>112 + 119, 안전 확보</td><td>112</td></tr><tr><td></td><td><b>현재 진행 중인 폭력·성폭력</b>(신체 손상 동반)</td><td>2차 4-29·4-29-1·4-30·7-11·7-13</td><td>112·119, 증거 보존, 진술 동행</td><td>112 · 해바라기센터</td></tr><tr><td><b>2단계<br>당일~48시간</b></td><td>자살 <b>사고</b>는 있으나 계획·수단 없음</td><td>1차 24 / 2차 7-1</td><td>안전계획 작성, 24~48시간 관찰</td><td>1388 · 109</td></tr><tr><td></td><td>자해 반복·최근 자해</td><td>1차 26 / 2차 7-3</td><td>상처 처치는 3단계, 정신건강 연계는 2단계</td><td>정신건강복지센터</td></tr><tr><td></td><td>정신증 의심(환청·피해·감시)</td><td>1차 15·16 / 2차 2-9·2-10</td><td>전문의 평가 예약(당일 전화)</td><td>정신건강복지센터 · 정신과</td></tr><tr><td></td><td>조증·과대기분 의심</td><td>1차 12 / 2차 2-13~2-15</td><td>수면·지출·위험행동 확인 후 평가</td><td>정신과</td></tr><tr><td></td><td>임신 의심(2개월 무월경 + 열감·냄새 거부 등)</td><td>1차 29 / 2차 3-1~3-3·4-26</td><td>48시간 내 임신 확인, 선택지 안내</td><td>보건소 · 산부인과</td></tr><tr><td></td><td>임신 의심 + 복통·출혈</td><td>1차 29 / 2차 3-7</td><td><b>1단계로 격상</b>(자궁외임신 가능)</td><td>응급실</td></tr><tr><td></td><td>성병 의심(분비물·통증·사마귀)</td><td>1차 9 / 2차 1-22·1-23·4-27·3-6·3-10</td><td>무료·익명 검사 안내</td><td>보건소</td></tr><tr><td></td><td>성폭력·성매매 피해(현재 위험 없음)</td><td>2차 4-28·4-29·4-33·7-13</td><td>수사·보호 절차는 청소년 선택 존중, 서면 동의</td><td>해바라기센터 · 1366</td></tr><tr><td></td><td>디지털 성범죄(유포·협박)</td><td>1차 22·23 / 2차 4-22~4-24</td><td>삭제 지원, 증거 캡처 보관, 신고 안내</td><td>1366 · 경찰 사이버수사</td></tr><tr><td></td><td>약물 오남용 지속·의존</td><td>2차 4-14~4-16·7-5</td><td>중독 상담, 금단 위험 확인</td><td>중독관리통합지원센터</td></tr><tr><td></td><td>고열 3일 이상·기침 2주 이상</td><td>2차 1-3·1-4</td><td>결핵·폐렴 감별(흉부 X-ray)</td><td>보건소 · 호흡기내과</td></tr><tr><td></td><td>5kg 이상 체중 감소</td><td>2차 1-31</td><td>결핵·당뇨·갑상선 검사</td><td>병원</td></tr><tr><td><b>3단계<br>1주 내</b></td><td>치과 문제(충치·치아손상·잇몸)</td><td>1차 3 / 2차 1-11~1-16</td><td>무료 치과 진료 의뢰</td><td>보건소 · 협약 치과</td></tr><tr><td></td><td>피부·안과·이비인후·소화기·비뇨기 단순 증상</td><td>1차 2·4·5·6·8 / 2차 1-1·1-2·1-6~1-10·1-17~1-21·1-26~1-29</td><td>일반 진료 예약·동행</td><td>협약병원 · 보건소</td></tr><tr><td></td><td>생리통·생식기 증상(임신·성병 아님)</td><td>1차 30·31 / 2차 3-4~3-10</td><td>산부인과 상담</td><td>산부인과</td></tr><tr><td></td><td>위생·식사·수면·세탁</td><td>1차 A1·A2 / 2차 4-1~4-7</td><td>생필품·위생키트, 세탁·샤워 지원</td><td>쉼터 자체</td></tr><tr><td></td><td>신분증·건강보험 없음</td><td>2차 6-9·6-10</td><td>청소년증·주민등록 발급, 의료급여 상담</td><td>주민센터 · 129</td></tr><tr><td></td><td>예방접종 누락</td><td>2차 5-7</td><td>접종 이력 확인 후 접종</td><td>보건소</td></tr><tr><td></td><td>스마트폰 과의존</td><td>2차 7-6·4-19·4-20</td><td>사용 조절 상담(금지 아닌 대체활동)</td><td>청소년상담복지센터</td></tr></tbody></table></div>
+</div>
+
+<div class="card brk"><h3><span class="num">A-2</span>문진 기반 위기등급 판정표 <span class="tiny">(KYCI 2024 개정 준거)</span></h3>
+<p class="tiny">‘예/아니오’가 아니라 <b>얼마나 자주·얼마나 오래</b>인지로 등급을 나눕니다. 아래 표에서 해당 문항의 응답을 찾아 <b>가장 높은 등급</b>을 고릅니다.</p>
+<div class="table-wrap"><table class=""><thead><tr><th>영역</th><th>문진 문항</th><th>일반군</th><th>위험군</th><th>고위험군</th></tr></thead><tbody><tr><td>스마트폰 과의존</td><td>7-6 · 4-19~4-21</td><td>사용 시간 조절이 어려움</td><td>금지된 상황에서도 자주 사용</td><td>일상생활에 심각한 지장</td></tr><tr><td>학교 중단</td><td>6-11 · 7-8</td><td>재학 중이거나 3개월 미만</td><td>3개월~6개월 미만, 미래 준비 관심 없음</td><td>6개월 이상, 미래 준비 관심 없음</td></tr><tr><td>고립·은둔</td><td>7-7</td><td>거의 없음(1개월 미만)</td><td>1개월~3개월 미만 대면 접촉 회피</td><td>3개월 이상 방 안에만 지냄</td></tr><tr><td>폭력 가해<br>(사이버 포함)</td><td>7-12</td><td>없음</td><td>최근 6개월 위협 1회</td><td>최근 6개월 실제 가해</td></tr><tr><td>폭력 피해<br>(사이버 포함)</td><td>7-11 · 1차 28</td><td>없음</td><td>최근 6개월 위협 1회</td><td>최근 6개월 실제 피해</td></tr><tr><td>가정폭력</td><td>7-9</td><td>없음</td><td>최근 6개월 1회</td><td>최근 6개월 2회 이상</td></tr><tr><td>방임</td><td>7-10</td><td>없음</td><td>6개월 미만</td><td>6개월 이상</td></tr><tr><td>성폭력 가해<br>(사이버 포함)</td><td>7-13(가해 진술)</td><td>—</td><td>—</td><td>가해 또는 성매매·조건만남 강요</td></tr><tr><td>성폭력 피해<br>(사이버 포함)·성매매</td><td>7-13 · 4-28 · 4-29</td><td>—</td><td>—</td><td>피해 경험 또는 강요받음</td></tr><tr><td>성문제</td><td>7-14 · 4-26 · 4-31</td><td>없음</td><td>온라인 성적 대화 지속</td><td>임신 경험(본인/상대)</td></tr><tr><td>가출</td><td>6-6 · 6-7</td><td>가출 경험 없음</td><td>현재 가출, 최근 1년 내 다른 가출 없음</td><td>현재 가출 + 최근 1년 2회 이상</td></tr><tr><td>유해약물 오·남용</td><td>7-5 · 4-14~4-16</td><td>없음</td><td>최근 1년 1~2회</td><td>최근 1년 3회 이상</td></tr><tr><td>정신건강</td><td>7-4 · 2-9 · 2-10</td><td>없음</td><td>최근 6개월 약 복용(외래)</td><td>최근 6개월 진단 또는 입원</td></tr><tr><td>비자살적 자해</td><td>7-3 · 1차 26</td><td>없음</td><td>최근 3개월 1~2회</td><td>최근 3개월 3회 이상</td></tr><tr><td>자살</td><td>7-1 · 7-2 · 1차 24·25</td><td>없음</td><td>최근 6개월 자살 생각 2번 이상</td><td>최근 6개월 충동 또는 계획</td></tr></tbody></table></div>
+<div class="note-box"><b>① 위험요인 점수(위1~위15 중 ‘예’ 개수)</b> — 0~2점 <b>일반</b> / 3~4점 <b>위험</b> / 5점 이상 <b>고위험</b>.<br>
+<span class="tiny">KYCI 27문항 기준(0~4 / 5~9 / 10점 이상)을 문항 수에 비례해 조정한 <b>잠정 준거</b>입니다. 정식 위기스크리닝은 27문항 척도로 재확인합니다.</span></div>
+<div class="warn-box"><b>② 최종 등급 = 셋 중 가장 높은 것</b><br>
+1) 위험요인 점수 등급 &nbsp; 2) 7번 영역 중 가장 높은 등급 &nbsp; 3) <b>Red Flag(❗) 해당 시 → 최소 ‘고위험’ + 즉시 조치</b><br>
+<span class="tiny">건너뜀·미확인 문항은 <b>추정하지 않고</b> ‘미확인’으로 두고 다음 만남에서 확인합니다.</span></div>
+<p class="tiny"><b>예시 1</b> 7-1 ‘2번 이상’(위험) + 7-3 ‘1~2회’(위험) + 위험요인 4점(위험) → <b>위험군</b> → 48시간 내 정신건강복지센터 연계, 안전계획 작성.<br>
+<b>예시 2</b> 7-2 ‘자주·계획 있음’(고위험) → <b>고위험군</b> → 수단 확인·119 판단, 24시간 관찰.<br>
+<b>예시 3</b> 1차 24 ‘1번’(위험) + 7-1 ‘1번’(일반) → <b>위험군</b> (1차에서 ‘예’였다는 이유만으로 고위험으로 올리지 않습니다).</p>
+<p class="tiny">※ 기존 척도는 Part 2에서 <b>한 문항만 ‘예’여도 고위험</b>으로 분류해 과잉 선별이 있었습니다. 2024년 개정은 빈도·강도·지속기간 준거로 위험/고위험을 나눕니다. 이 문진표도 같은 방식을 따릅니다.</p>
+</div>
+
+<div class="card"><h3><span class="num">A-3</span>낙인·편견을 만들지 않는 원칙</h3>
+<ul>
+<li><b>가족의 ‘사실’을 낙인으로 쓰지 않는다</b> — 부모의 형 집행, 이혼·별거 자체는 위험요인 점수로 계산하지 않습니다. 실제로 청소년에게 영향을 주는 <b>관계와 돌봄의 상태</b>를 봅니다(KYCI 2024 개정에서 삭제).</li>
+<li><b>능력 대신 상황을 묻는다</b> — “이해력이 부족하다” 대신 “안내를 따라가기 어렵다”, “집중이 어렵다”.</li>
+<li><b>행위를 낙인 없이 부른다</b> — “성매매” 대신 “돈이나 잠자리를 받고 성관계”, “비행” 대신 “학교·생활에서의 어려움”.</li>
+<li><b>가출 프레임을 완화한다</b> — “집 밖에서 지내는 상황”으로 묻고, 주거의 안정 여부를 함께 봅니다.</li>
+<li><b>결과는 청소년과 함께 연다</b> — 등급·점수를 청소년 앞에서 읽지 않고, “우리가 같이 볼 내용”으로 설명합니다. 가명·건너뛰기·중단권은 끝까지 유지됩니다.</li>
+</ul></div>
+
+<div class="card"><h3><span class="num">A-4</span>문항 → 등급 대응 요약</h3>
+<ul>
+<li><b>1단계 후보</b>: 1차 7·10·24·25·26·28 / 2차 1-5·1-24·1-25·1-30·7-1·7-2·7-3·7-9~7-13·4-28~4-30</li>
+<li><b>2단계 후보</b>: 1차 9·12·15·16·19·24~28 / 2차 1-3·1-4·1-22·1-23·1-31·2-9·2-10·2-13~2-15·3-1~3-3·3-7·4-14~4-16·4-22~4-24·7-4~7-8·7-14</li>
+<li><b>3단계 후보</b>: 그 밖의 신체 증상·생활행동 문항</li>
+<li>❗ 문항이 하나라도 ‘예’면 <b>7번 위기 선별(빈도 확인)</b>로 넘겨 등급을 확정합니다. 1차와 2차가 다르면 <b>높은 쪽</b>을 따릅니다.</li>
+</ul></div>
+
+<div class="card"><h3><span class="num">A-5</span>응급 대응 6단계 (현장)</h3>
+<ol class="steps">
+<li><b>안전 확보</b> — 2인 1조, 이동형 버스 문 닫고 주변 정리, 흉기·약·날카로운 물건 분리.</li>
+<li><b>119 신고</b> — 위치(도로명·건물·차량번호), 의식·호흡·출혈·복용 약, 나이·성별.</li>
+<li><b>응급처치</b> — 출혈은 직접 압박, 골절 의심은 고정 후 이동, 의식 있으면 눕히고 체온 유지. <b>먹거나 마시게 하지 않기</b>.</li>
+<li><b>동행</b> — 응급실 이동 시 종사자 1명 동행, 신분·보험 정보·복용 약 지참.</li>
+<li><b>기록</b> — 발견 시각, 상태, 조치, 이송 병원, 담당 의료진 이름을 <b>당일</b> 기록.</li>
+<li><b>보고·사후</b> — 쉼터장 즉시 보고, 48시간 내 사례회의, 퇴원 후 1주·1개월 추적.</li>
+</ol></div>
+
+<div class="card"><h3><span class="num">A-6</span>위험 신호를 만났을 때의 대화</h3>
+<p class="tiny">원칙: <b>확인 → 안심 → 선택 → 연결</b>. 청소년이 말의 속도와 범위를 정합니다.</p>
+<div class="table-wrap"><table class=""><thead><tr><th>상황</th><th>하면 좋은 말</th><th>피해야 할 말</th></tr></thead><tbody><tr><td>자살 사고 (7-1)</td><td>“그런 생각이 들었다니 마음이 무거워. 지금 얼마나 자주 드는지 물어봐도 될까?” “네가 원하면 오늘 같이 이야기할 사람을 연결해 줄게.”</td><td>“그런 말 하면 안 돼” · “힘든 사람은 너뿐이야” · “왜 그런 생각을 해?”</td></tr><tr><td>자살 충동·계획 (7-2)</td><td>“지금 바로 너를 혼자 두지 않을게. 어디서 도와줄 수 있는지 같이 알아보자.”</td><td>“약속만 하면 돼” · 비밀 유지 약속</td></tr><tr><td>자해 (7-3)</td><td>“상처 났구나. 언제부터 그랬는지 말해줄 수 있어? 네가 원하면 치료도 같이 갈게.”</td><td>“관심 끌려고 그러지” · “그러지 마”</td></tr><tr><td>성폭력 피해 (7-13)</td><td>“네 잘못이 아니야. 말해줘서 고마워. 지금은 어떻게 하고 싶어? 병원·상담·신고 중에 네가 정할 수 있어.”</td><td>“왜 그런 데 갔어?” · “증거 있어?” · 세부 진술 강요</td></tr><tr><td>임신 의심 (3-1)</td><td>“확인해 보면 좋겠어. 결과와 상관없이 네가 선택할 수 있도록 같이 알아볼게.”</td><td>“책임질 사람 데려와” · 보호자에게 먼저 알리기</td></tr><tr><td>약물 (7-5)</td><td>“어떤 걸 얼마나 쓰는지 알려주면, 안전하게 끊는 방법을 같이 찾을 수 있어.”</td><td>“그건 범죄야” · 훈계·낙인</td></tr><tr><td>디지털 성범죄 (4-23)</td><td>“협박당하면 네 잘못이 아니야. 대화·계정 캡처를 남기고, 삭제 지원과 신고를 도와줄게.”</td><td>“왜 그런 사진을 보냈어?”</td></tr></tbody></table></div>
+<p class="note-box"><b>비밀보장의 한계는 시작에 알립니다.</b> “네가 말한 건 함부로 알리지 않아. 다만 <b>네가 다칠 것 같거나 다른 사람을 다치게 할 것 같을 때</b>는 살리기 위해 꼭 필요한 사람에게만, 네게 먼저 말하고 알릴 거야.”</p>
+</div>
+
+<div class="card"><h3><span class="num">A-7</span>친권자 미동의·연락 두절 시 유의점</h3>
+<ul>
+<li><b>기본 원칙</b> — 미성년자 진료·검사·수술·정신과 입원은 실무상 <b>법정대리인(친권자) 동의</b>가 전제입니다. 지연 가능성을 청소년에게 미리 설명합니다.</li>
+<li><b>생명이 위급한 응급상황</b> — 응급환자 진료는 동의 여부와 무관하게 우선합니다(응급의료에 관한 법률). 사후 보호자 연락 시도 기록을 남깁니다.</li>
+<li><b>친권자 연락 두절</b> — 시·군·구 청소년 담당 부서와 경찰의 협조를 요청하고, 아동복지법상 응급조치·보호 절차를 검토합니다. 쉼터장 명의 사실 확인서·경위서를 준비합니다.</li>
+<li><b>정신과 입원이 필요할 때</b> — 자·타해 위험이 있으면 <b>행정입원 절차</b>(정신건강복지법)를 검토합니다. 시·군·구 정신건강 담당 공무원·정신건강전문요원의 협조가 필요하며, 종사자가 임의로 진행하지 않습니다.</li>
+<li><b>성폭력·성매매 피해 청소년</b> — 해바라기센터·1366과 동의 범위를 확인하고, <b>보호자에게 알리는 시점과 범위는 청소년과 상의</b>합니다.</li>
+<li><b>기록</b> — 동의 요청·거절·연락 시도(시각·상대·결과)를 모두 남깁니다.</li>
+</ul>
+<p class="warn-box">법령 조문 번호와 최신 개정은 배포 전 반드시 확인하십시오.</p>
+</div>
+
+<div class="card"><h3><span class="num">A-8</span>성차 기반 상담 포인트 — 백혜정(2022) 근거</h3>
+<p class="tiny"><b>근거</b>: 위기청소년 1,994명 분석에서 <b>여자 청소년이 신체적 건강문제를 더 많이 호소</b>했고(1.30 vs 1.21), 건강행동의 설명력도 여자(15~18%)가 남자(약 4%)보다 컸습니다. 남자는 <b>자기돌봄·식습관·씻기</b>, 여자는 <b>자기돌봄·식습관·신체활동·씻기·음주·흡연</b>이 유의하게 관련됐습니다.</p>
+<div class="table-wrap"><table class=""><thead><tr><th>구분</th><th>문진에서 우선 확인</th><th>상담에서 물을 것</th><th>연결</th></tr></thead><tbody><tr><td><b>여자 청소년</b></td><td>복합 건강행동을 <b>한 묶음으로</b>: 식사(4-1·4-2) + 씻기(4-4·4-5) + 신체활동 + 음주·흡연(4-8~4-13) + 생식건강(3-1~3-10)</td><td>“요즘 밥·잠·씻는 건 어때?” “아픈 데가 한 군데가 아니지?” — <b>신체 증상이 여러 개 겹쳐 있으면</b> 그것 자체를 사정의 출발점으로</td><td>산부인과 · 정신건강복지센터 · 영양·위생 지원</td></tr><tr><td><b>남자 청소년</b></td><td><b>기본 위생·식습관·자기돌봄·치과</b>에 집중(4-1·4-2·4-4·4-6, 1-11~1-16), 예방접종(5-7)</td><td>“씻기·양치·끼니 중에 제일 안 되는 건 뭐야?” — 남자는 건강행동 설명력이 낮으므로 <b>행동 습관만으로 안심하지 말고 증상 문항을 직접 확인</b></td><td>치과 · 보건소 예방접종 · 생필품 지원</td></tr><tr><td>공통</td><td>자기돌봄이 남녀 모두에서 설명력이 가장 큰 변수 → <b>“아프면 병원 가기·몸이 안 좋으면 쉬기”</b>를 5-8·5-9로 직접 확인</td><td>성별 고정관념으로 단정하지 않는다(남자도 성폭력·정서 피해, 여자도 음주·흡연 위험)</td><td>—</td></tr></tbody></table></div>
+</div>
+
+<div class="card"><h3><span class="num">A-9</span>법적·규범적 근거 (현장 설명용)</h3>
+<ul>
+<li><b>「청소년복지 지원법」 제5조</b> — 국가·지방자치단체는 <b>성별 특성을 고려하여</b> 청소년의 건강 증진·질병 예방·건강 교육 시책을 수립해야 합니다. → 성차를 반영한 문진 설계는 이 조항의 직접적 이행.</li>
+<li><b>같은 법 제6조</b> — 청소년의 <b>체력검사와 건강진단을 실시할 수 있고, 결과를 청소년 본인에게 알려주어야 하며</b>, 전문기관·단체에 위탁할 수 있습니다. → 이동형 쉼터의 문진·검진 연계와 결과 통보 의무.</li>
+<li><b>같은 법 제7조·제8조</b> — 건강진단 결과를 분석해 시책에 반영하고, <b>결과를 공개해서는 안 됩니다</b>. → 보관·비밀보장 원칙.</li>
+<li><b>UN 아동권리위원회 일반논평 제15호(2013)</b> — 아동이 도달 가능한 최고 수준의 건강을 누릴 권리: <b>비차별, 청소년 친화적 서비스, 비밀보장, 발달하는 동의 능력 존중</b>.</li>
+<li><b>KYCI(2024) 청소년 위기스크리닝 척도 개정</b> — 위험요인(Part 1) 점수 합계와 위기·문제행동(Part 2) 행동차원 준거로 일반·위험·고위험을 판정. 낙인 문항 삭제, 고립·은둔·비자살적 자해·정신건강·사이버 폭력 신규 반영.</li>
+</ul>
+<p class="note-box">현장 설명 예: “2018년 이 기관이 만든 문진표를 국가 연구(백혜정, 2022)가 수정·보완해 1,994명에게 적용했고, 2024년에는 국가 위기스크리닝 척도가 <b>빈도·기간 기준</b>으로 개정됐습니다. 그래서 같은 문항이라도 <b>얼마나 자주인지</b>를 함께 묻고, 그 답으로 <b>일반·위험·고위험</b>을 나눕니다.”</p>
+</div>
+
+<div class="card"><h3><span class="num">A-10</span>사후 추적 체크리스트</h3>
+<div class="table-wrap"><table class=""><thead><tr><th>시점</th><th>확인</th></tr></thead><tbody><tr><td>당일</td><td>위기등급 확정, Red Flag 조치, 2차 문진, 쉼터장 보고</td></tr><tr><td>48시간</td><td>연계 기관 예약 확인, 약·치료 시작 여부, 안전계획 재확인, 잠자리 확보</td></tr><tr><td>1주</td><td>진료 결과 접수, 복약 여부, 통증·상처 경과, 학교·행정 서류 진행</td></tr><tr><td>1개월</td><td>만성질환·치과 치료 지속, 정신건강 상담 유지, 재이탈 여부, 주거 안정</td></tr><tr><td>이동·퇴소 시</td><td><b>청소년 동의 기반 최소 건강 요약지</b> 전달(진단명·복용 약·최근 진료일·알레르기만)</td></tr></tbody></table></div>
+</div>
+
+<div class="card"><h3><span class="num">A-11</span>비밀보장·기록 원칙</h3>
+<ul>
+<li>문진 원본은 <b>잠금 보관</b>, 열람은 담당 종사자·기관장으로 제한, 목적 외 사용 금지.</li>
+<li>다른 기관에 넘길 때는 <b>전체 문진표가 아니라 최소 요약지</b>를, 청소년 동의를 받아 전달.</li>
+<li>사진·영상은 원칙적으로 촬영하지 않음. 상처 기록은 설명·동의 후 <b>상처 부위만</b>, 기관 내부 보관.</li>
+<li>보존 기간·파기 방법을 기관 규정으로 정하고, 문진표 표지에 보존 연도를 기재.</li>
+</ul></div>
+
+<div class="card"><h3><span class="num">A-12</span>연계처 목록 (기관에서 채워 사용)</h3>
+<div class="table-wrap"><table class=""><thead><tr><th>기관</th><th>연락처</th><th>비고</th></tr></thead><tbody><tr><td>119 구급 / 112 경찰</td><td>119 / 112</td><td>응급·범죄 진행 중</td></tr><tr><td>청소년상담복지센터</td><td>1388</td><td>위기청소년 통합지원, 동행·연계</td></tr><tr><td>자살예방 상담</td><td>109</td><td>24시간(구 1393 통합)</td></tr><tr><td>여성긴급전화</td><td>1366</td><td>성폭력·가정폭력·디지털 성범죄</td></tr><tr><td>학교폭력 신고</td><td>117</td><td>학교·사이버 폭력</td></tr><tr><td>보건복지상담</td><td>129</td><td>의료급여·긴급복지</td></tr><tr><td>관할 보건소</td><td> </td><td>성병 익명검사, 예방접종, 치과</td></tr><tr><td>정신건강복지센터</td><td> </td><td>정신증·자살 고위험</td></tr><tr><td>해바라기센터</td><td> </td><td>성폭력 의료·수사·상담 원스톱</td></tr><tr><td>중독관리통합지원센터</td><td> </td><td>약물·알코올</td></tr><tr><td>협약병원(내과·정형외과)</td><td> </td><td>외상·일반 진료</td></tr><tr><td>협약 치과</td><td> </td><td>충치·발치·스케일링</td></tr><tr><td>시·군·구 청소년 담당부서</td><td> </td><td>친권자 부재·행정 지원</td></tr></tbody></table></div>
+<p class="tiny">전화번호는 변경될 수 있으므로 분기별로 갱신하고, 이동형 버스 내부에 최신 목록을 부착합니다.</p>
+</div>
+</section>
+<section class="panel" id="review">
+<h2 class="sec">배포 전 검토 · 근거</h2>
+<p class="lead">초안을 기관 확정본으로 만들기 전에 확인해야 할 항목과 근거 문헌입니다.</p>
+<div class="card"><h3><span class="num">1</span>검토·확정 필요 사항</h3><ol>
+<li><b>위기등급 준거 검증</b> — 이 초안의 <b>위험요인 15문항</b>은 KYCI 27문항을 거리 현장용으로 줄인 단축형입니다. 점수 구간(0~2 / 3~4 / 5+)은 문항 수에 비례해 조정한 잠정치이므로, <b>청소년상담복지센터와 협의해 타당화</b>하거나 정식 27문항 척도로 교차 확인해야 합니다.</li>
+<li><b>법령 조문 확인</b> — 응급의료·정신건강복지법(행정입원)·아동복지법(응급조치)·청소년복지 지원법 조문 번호와 최신 개정을 기관 법률 검토 또는 관할청 확인으로 확정.</li>
+<li><b>연계처 확정</b> — A-12 표를 의정부 지역 실제 담당자·직통번호로 채우고 협약병원·치과·해바라기센터 협약 범위 확인.</li>
+<li><b>문항 검토</b> — 신규·개정 문항을 청소년 자문 3~5명과 실무자 회의에서 검토. 특히 1차 24~28, 7-13·7-14, 4-33의 표현 수위.</li>
+<li><b>개인정보·IRB</b> — 문진 결과를 연구·통계로 활용할 경우 기관 IRB 또는 개인정보 영향 검토. 백혜정(2022) 연구도 법정대리인 동의 면제를 IRB 승인으로 처리한 선례가 있음.</li>
+<li><b>인쇄·배포 형태</b> — 1차 1쪽 유지 여부(현장에서 2쪽 허용 가능), 청소년이 직접 읽는 경우 10pt 이상, 점자·큰글씨·쉬운 글 버전 필요 여부.</li>
+<li><b>표준 가이드라인 연계</b> — 건강특화형 이동일시쉼터 3곳 공통 적용을 목표로 문진표·판정표·연계 절차를 묶어 <b>운영 지침(안)</b>으로 확장.</li>
+</ol></div>
+<div class="card"><h3><span class="num">2</span>설계 근거</h3>
+<ul>
+<li><b>백혜정(2022)</b>, 「위기청소년들의 건강행동과 신체적 건강문제: 성차를 중심으로」, 『한국청소년연구』 33(4), 5-32. DOI 10.14816/sky.2022.33.4.5 — 위기청소년 1,994명(남 893·여 1,101) 분석. <b>신체적 건강문제 문항을 2018년 거리청소년문진표를 수정·보완해 구성</b>해, 본 문진표가 국가 수준 연구에서 검증된 도구임을 보여줍니다.</li>
+<li><b>차주환·김동민·채민정·김찬미·이윤서(2024)</b>, 『청소년 위기스크리닝 척도 개정』(2024 청소년상담연구 251), 한국청소년상담복지개발원 — 위험요인 27문항(개인 10·가정 7·또래 및 학교 7·지역사회 3), 위기·문제행동 15개 영역, <b>행동차원(빈도·강도·지속기간) 준거</b>. 낙인 문항(부모 형 집행 등) 삭제, 고립·은둔·비자살적 자해·정신건강·사이버 폭력 신규 반영, 자살 판정 기간 6개월로 단축.</li>
+<li><b>「청소년복지 지원법」</b>(법률 제21629호, 2026. 5. 12. 일부개정, 2026. 11. 13. 시행) 제5조(성별 특성 고려한 건강 증진), 제6조(체력검사·건강진단, 결과의 본인 통보, 위탁), 제7조(결과 분석), 제8조(결과 공개 금지).</li>
+<li><b>UN 아동권리위원회 일반논평 제15호(2013)</b> — 아동이 도달 가능한 최고 수준의 건강을 누릴 권리: 비차별, 청소년 친화적 서비스, 비밀보장, 발달하는 동의 능력 존중.</li>
+<li><b>2018년 원본</b>과 이동형 일시청소년쉼터의 건강특화 기능(2012년 지정) 운영 경험.</li>
+</ul></div>
+<div class="card"><h3><span class="num">3</span>개정 이력</h3>
+<div class="table-wrap"><table><thead><tr><th>판</th><th>일자</th><th>내용</th></tr></thead><tbody>
+<tr><td>1.0</td><td>2018. 10. 17.</td><td>거리청소년 1차·2차 문진표 초판 배포(아름다운재단 지원, 의정부시일시청소년쉼터(이동형))</td></tr>
+<tr><td>0.9</td><td>2026. 11. 27.</td><td>익명성·거부권, 만 나이, 1·2차 기준 통일, 2026 신종 위험요인, 트라우마 인폼드 배치, 종사자용 Red Flag 부록</td></tr>
+<tr><td>1.0 (초안)</td><td>2026. 11. 27.</td><td>KYCI 2024 위기스크리닝 결합(1차 5문항·2차 14문항 빈도형), 위험요인 15문항, 위기등급 판정표(A-2), 낙인 배제 원칙, 참고 등급 계산기</td></tr>
+</tbody></table></div>
+<p class="tiny">발행(안): 의정부시일시청소년쉼터(이동형) · 기관장 OH Kyoungok · Street Youth Health &amp; Crisis Screening Form, 2026 Revision Draft (v1.0)</p>
+</div>
+</section>
+</main>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('nav.tabs button'));
+  var panels=[].slice.call(document.querySelectorAll('section.panel'));
+  function show(id){
+    panels.forEach(function(p){p.classList.toggle('on',p.id===id)});
+    tabs.forEach(function(t){t.setAttribute('aria-selected', t.dataset.target===id?'true':'false')});
+    window.scrollTo({top:0,behavior:'instant'});
+    try{history.replaceState(null,'','#'+id)}catch(e){}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.target)})});
+  var h=(location.hash||'').replace('#','');
+  if(h && document.getElementById(h)) show(h);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.opt,.chip'); if(!b) return;
+    var box=b.parentElement;
+    if(b.classList.contains('opt')){
+      var on=b.classList.contains('on');
+      box.querySelectorAll('.opt').forEach(function(o){o.classList.remove('on')});
+      if(!on) b.classList.add('on');
+    } else {
+      if(box.classList.contains('single')){
+        box.querySelectorAll('.chip').forEach(function(o){o.classList.remove('on')});
+        if(!b.classList.contains('on')) b.classList.add('on');
+      } else b.classList.toggle('on');
+    }
+    if(document.getElementById('gradeOut')) calc();
+  });
+  var btn=document.getElementById('resetAll');
+  if(btn) btn.addEventListener('click',function(){
+    if(!confirm('표시한 응답을 모두 지웁니다. 계속할까요?')) return;
+    document.querySelectorAll('.opt.on,.chip.on').forEach(function(o){o.classList.remove('on')});
+    if(document.getElementById('gradeOut')) calc();
+  });
+  var pr=document.getElementById('printAll');
+  if(pr) pr.addEventListener('click',function(){
+    panels.forEach(function(p){p.classList.add('on')});
+    window.print();
+  });
+  window.addEventListener('afterprint',function(){
+    var h=(location.hash||'').replace('#','')||'overview';
+    if(document.getElementById(h)) show(h); else show('overview');
+  });
+
+  // ---- 참고용 위기등급 계산 (종사자 판단 보조) ----
+  var RF1=['7','10','15','16','19','22','23','24','25','26','28'];
+  var RF2=['1-4','1-5','1-24','1-25','1-30','2-9','2-10','4-14','4-15','4-16','4-21','4-22','4-23','4-24',
+           '4-26','4-28','4-29','4-29-1','4-30','4-33','7-1','7-2','7-3','7-5','7-9','7-10','7-11','7-12','7-13'];
+  var P2={'7-1':[0,1,2],'7-2':[0,2,2],'7-3':[0,1,2],'7-4':[0,1,2],'7-5':[0,1,2],'7-6':[0,1,2],
+          '7-7':[0,1,2],'7-8':[0,1,2],'7-9':[0,1,2],'7-10':[0,1,2],'7-11':[0,1,2],'7-12':[0,1,2],
+          '7-13':[0,2,2],'7-14':[0,1,2],
+          '24':[0,1,2],'25':[0,2,2],'26':[0,1,2],'27':[0,1,2],'28':[0,1,2]};
+  var NAME={'2':'고위험','1':'위험','0':'일반'};
+  function gradeOf(q){
+    var row=document.querySelector('.item[data-q="'+q+'"]'); if(!row) return -1;
+    var cs=[].slice.call(row.querySelectorAll('.chip'));
+    for(var i=0;i<cs.length;i++){ if(cs[i].classList.contains('on')) return i; }
+    return -1;
+  }
+  function calc(){
+    var out=document.getElementById('gradeOut'); if(!out) return;
+    var p1=0,miss1=0;
+    for(var i=1;i<=15;i++){
+      var row=document.querySelector('.item[data-q="위'+i+'"]'); if(!row) continue;
+      var y=row.querySelector('.opt[data-v="y"]');
+      if(y&&y.classList.contains('on')) p1++; else if(!(y&&y.classList.contains('on'))) {
+        var n=row.querySelector('.opt[data-v="n"]'); if(!(n&&n.classList.contains('on'))) miss1++;
+      }
+    }
+    var lvl1 = p1>=5?2:(p1>=3?1:0);
+    var top=-1, hits=[], skipped=0;
+    Object.keys(P2).forEach(function(q){
+      var g=gradeOf(q);
+      if(g<0){skipped++;return;}
+      var v=P2[q][Math.min(g,2)];
+      if(v>0) hits.push(q+'('+NAME[v]+')');
+      if(v>top) top=v;
+    });
+    var rf=false;
+    RF1.concat(RF2).forEach(function(q){
+      var row=document.querySelector('.item[data-q="'+q+'"]'); if(!row) return;
+      var y=row.querySelector('.opt[data-v="y"]');
+      if(y&&y.classList.contains('on')) rf=true;
+      var g=gradeOf(q); if(g===2) rf=true;
+    });
+    if(p1===0 && hits.length===0 && miss1>=15 && skipped>=19){
+      out.innerHTML='아직 표시된 응답이 없습니다. 1차·2차 문진에서 응답을 표시하면 여기에 등급이 계산됩니다.';
+      return;
+    }
+    var lvl=Math.max(lvl1, top);
+    var txt = lvl===2?'<b class="big" style="color:#b3261e">고위험군</b>':(lvl===1?'<b class="big" style="color:#9a6100">위험군</b>':(lvl===0?'<b class="big" style="color:#2f6b34">일반군</b>':'<b class="big">미확인</b>'));
+    var html='<div><b>참고 등급</b> · '+txt+'</div>';
+    html+='<div>· 위험요인: '+(miss1>=15?'미응답':'<b>'+p1+'점</b>'+((p1>=5)?' → 고위험':(p1>=3?' → 위험':' → 일반'))+(miss1?' (미응답 '+miss1+'문항)':''))+'</div>';
+    html+='<div>· 위기·문제행동: '+(hits.length?hits.join(', '):'해당 없음')+'</div>';
+    if(rf) html+='<div style="color:#b3261e"><b>❗ Red Flag 신호가 있습니다. 등급과 무관하게 A-1 등급표의 즉시·당일 조치를 먼저 확인하세요.</b></div>';
+    html+='<div class="tiny" style="margin-top:6px">건너뜀·미확인 문항('+skipped+')은 추정하지 말고 다음 만남에서 확인합니다. 이 계산은 현장 판단을 돕기 위한 참고값입니다.</div>';
+    out.innerHTML=html;
+  }
+  window.__calc=calc;
+  if(document.getElementById('gradeOut')) calc();
+})();
+</script>
+</body>
+</html>
