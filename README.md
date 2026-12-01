@@ -11,7 +11,7 @@
 | 경로 | 내용 |
 |---|---|
 | `reports/` | 강북구 자문·지역 분석 보고서 25개 파일 (문서 8종 × md/html/pdf/csv) |
-| `presentations/` | 강북구 지역자원 발표자료 (PPTX 21장 + 미리보기 PDF) |
+| `presentations/` | 강북구 지역자원 발표자료 (PPTX 21장 + 미리보기 PDF, 강북구 캐릭터 배경 적용판 포함) |
 | `shelter/reports/` | 청소년쉼터·가정 밖·거리청소년 정책 분석 보고서 32개 파일 |
 | `shelter/forms/` | 실무 서식·문진표·인터뷰 질문지 8개 파일 (4종 × md/html) |
 | `shelter/papers/` | 국내·해외 가출·홈리스 청소년 논문 65편 목록 (`index.html` + CSV) |
@@ -43,6 +43,7 @@
 | `reports/gangbuk-gu-youth-school-dong-analysis-2026-11` | 강북구 청소년·학교·동 단위 분석 (2026-11) |
 | `reports/gangbuk-gu-youth-school-dong-updated-2026-11` | 위 분석 보완판 |
 | `presentations/gangbuk-gu-youth-resources-2026-presentation.pptx` | 강북구 지역자원 발표자료 21장 (2026-12-01 추가 2장: 다층 거버넌스·신설 법제도 접점 / 12월 시급 결정 5건 로드맵 · 미리보기: `-preview.pdf`) |
+| `presentations/gangbuk-gu-youth-resources-2026-presentation-character` | **위 발표자료 21장에 강북구 캐릭터 배경을 적용한 판 (2026-12-02)** — 표지 1장은 캐릭터 표지 배경, 2~21장은 본문 배경(우하단 캐릭터 4총사)으로 교체하고 쪽번호·출처·하단 밴드를 캐릭터와 겹치지 않게 조정. 7장 미아동 서술을 2026-12-02 정정 기준(**푸른존 정신보건 1곳 외 아동·청소년 돌봄·전용시설 0곳**)으로 수정 · 미리보기: `-character-preview.pdf` |
 
 ### 2. 청소년쉼터·정책 비교 — `shelter/reports/`
 
