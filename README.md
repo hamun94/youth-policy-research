@@ -10,8 +10,8 @@
 
 | 경로 | 내용 |
 |---|---|
-| `reports/` | 강북구 자문·지역 분석 보고서 22개 파일 (문서 7종 × md/html/pdf/csv) |
-| `presentations/` | 강북구 지역자원 발표자료 (PPTX 14장 + 미리보기 PDF) |
+| `reports/` | 강북구 자문·지역 분석 보고서 25개 파일 (문서 8종 × md/html/pdf/csv) |
+| `presentations/` | 강북구 지역자원 발표자료 (PPTX 21장 + 미리보기 PDF) |
 | `shelter/reports/` | 청소년쉼터·가정 밖·거리청소년 정책 분석 보고서 32개 파일 |
 | `shelter/forms/` | 실무 서식·문진표·인터뷰 질문지 8개 파일 (4종 × md/html) |
 | `shelter/papers/` | 국내·해외 가출·홈리스 청소년 논문 65편 목록 (`index.html` + CSV) |
@@ -37,10 +37,11 @@
 | `reports/gangbuk-gu-community-welfare-plan-5th-6th-analysis` | 강북구 제5기·제6기 지역사회보장계획 비교 분석 및 강북구청장 자문 보고서 (2026-12 최신 보완: 지역구조 분석·3대 생활권 거점 매칭·2025년 타 국·과 사업 6개 연계 — §2-6·§3-7·§6-6 신설) |
 | `reports/gangbuk-gu-youth-resources-and-policy-proposal-2026-11` | **강북구 아동·청소년 현황·기관 목록과 가정 밖·학교 밖 청소년 구정책 제안** — 2026년 11월 기준 아동 22,449명·청소년 32,962명 현황과 위기·사각지대 지표 16개, **기관·단체 121곳 5분야 전수 목록**(2023년 174개 항목 대조, 폐지 1·신설 2·명칭 11·이전 11 표기), 가정 밖·학교 밖 지원체계 비교와 청소년안전망 작동·단절 9지점, **12월 확정 심의 전 결정 5가지**(계획 복원·여자 청소년 보호·공동의뢰·타 과 연계·3대 생활권 거점). 목록 원자료 CSV 포함 |
 | `reports/gangbuk-gu-multilevel-youth-policy-matrix-2026-11` | **2026년 11월 말 기준 중앙·서울·강북구 청소년·복지 다층 정책 종합 분석** — 11개 부처·서울시·서울시교육청·강북구·성북강북교육지원청 사업을 16개 대상별로 교차 진단. 3대 법정 기본계획(아동 3차·청소년 7차·청년 2차) 정합성 분석, 이주배경·탈북·미등록·난민·수용자자녀·경계선지능·가족돌봄 사각지대, 63행 교차 매트릭스 CSV. 모든 문장에 근거 등급(`[법]`·`[계]`·`[공]`·`[통]`·`[보]`·`[현]`) 표기 |
+| `reports/gangbuk-gu-advisory-1page-summary-2026-12` | **구청장 자문용 A4 1장 요약 (2026-12)** — 핵심 진단 3줄(인구·예산 역전 / 3대 기본계획 대응 13개 중 단절 8 / 사업은 있는데 의뢰 절차 부재), **12월 확정 심의 전 시급 결정 5건과 법적·재정적 근거**, 부처·광역·교육청 8개 기관 연계표. 인쇄용 PDF는 A4 정확히 1쪽 |
 | `reports/gangbuk-gu-resources-2023-vs-2026` | 강북구 지역자원 2023년 대비 2026년 최신화 비교 |
 | `reports/gangbuk-gu-youth-school-dong-analysis-2026-11` | 강북구 청소년·학교·동 단위 분석 (2026-11) |
 | `reports/gangbuk-gu-youth-school-dong-updated-2026-11` | 위 분석 보완판 |
-| `presentations/gangbuk-gu-youth-resources-2026-presentation.pptx` | 강북구 지역자원 발표자료 19장 (미리보기: `-preview.pdf`) |
+| `presentations/gangbuk-gu-youth-resources-2026-presentation.pptx` | 강북구 지역자원 발표자료 21장 (2026-12-01 추가 2장: 다층 거버넌스·신설 법제도 접점 / 12월 시급 결정 5건 로드맵 · 미리보기: `-preview.pdf`) |
 
 ### 2. 청소년쉼터·정책 비교 — `shelter/reports/`
 
