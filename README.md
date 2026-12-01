@@ -34,11 +34,11 @@
 
 | 문서 | 설명 |
 |---|---|
-| `reports/gangbuk-gu-community-welfare-plan-5th-6th-analysis` | 강북구 제5기·제6기 지역사회보장계획 비교 분석 및 강북구청장 자문 보고서 (2026-11 최신 보완: 학대피해아동쉼터 제도 구분·여자 보호 로드맵·도봉·민간 연계) |
+| `reports/gangbuk-gu-community-welfare-plan-5th-6th-analysis` | 강북구 제5기·제6기 지역사회보장계획 비교 분석 및 강북구청장 자문 보고서 (2026-12 최신 보완: 지역구조 분석·3대 생활권 거점 매칭·2025년 타 국·과 사업 6개 연계 — §2-6·§3-7·§6-6 신설) |
 | `reports/gangbuk-gu-resources-2023-vs-2026` | 강북구 지역자원 2023년 대비 2026년 최신화 비교 |
 | `reports/gangbuk-gu-youth-school-dong-analysis-2026-11` | 강북구 청소년·학교·동 단위 분석 (2026-11) |
 | `reports/gangbuk-gu-youth-school-dong-updated-2026-11` | 위 분석 보완판 |
-| `presentations/gangbuk-gu-youth-resources-2026-presentation.pptx` | 강북구 지역자원 발표자료 14장 (미리보기: `-preview.pdf`) |
+| `presentations/gangbuk-gu-youth-resources-2026-presentation.pptx` | 강북구 지역자원 발표자료 19장 (미리보기: `-preview.pdf`) |
 
 ### 2. 청소년쉼터·정책 비교 — `shelter/reports/`
 
