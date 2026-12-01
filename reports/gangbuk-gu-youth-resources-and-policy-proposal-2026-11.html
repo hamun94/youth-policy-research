@@ -1,0 +1,3763 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="OH Kyoungok">
+<title>강북구 아동·청소년 현황·기관 목록과 가정 밖·학교 밖 청소년 구정책 제안</title><style>
+:root{--ink:#14212e;--sub:#4a5b6b;--line:#d5dde5;--accent:#0f4c5c;--accent2:#a4551a;--bg:#f6f8fa;
+ --ok:#e7f3ec;--okb:#2f7d4f;--part:#fdf3df;--partb:#a8721a;--bad:#fbe9e7;--badb:#b3362a}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:#fff;color:var(--ink);
+ font-family:'Noto Sans CJK KR','맑은 고딕',system-ui,-apple-system,'Segoe UI',sans-serif;
+ font-size:10.2pt;line-height:1.62;letter-spacing:-0.1px}
+.page{max-width:900px;margin:0 auto;padding:34px 40px 56px}
+h1{font-size:22pt;line-height:1.28;margin:0 0 4px;letter-spacing:-0.6px;
+ border-bottom:3px solid var(--accent);padding-bottom:12px}
+h1 + h2{font-size:12.2pt;font-weight:600;color:var(--sub);border:0;padding:0;margin:8px 0 14px}
+h2{font-size:14.2pt;margin:30px 0 10px;padding-left:10px;border-left:5px solid var(--accent);letter-spacing:-0.3px}
+h3{font-size:11.8pt;margin:22px 0 8px;color:var(--accent)}
+h4{font-size:10.8pt;margin:16px 0 6px}
+p{margin:7px 0}
+strong{font-weight:700;color:#0b1a26}
+em{font-style:normal;background:#fff3d6;padding:0 2px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:8.6pt;line-height:1.45}
+th{background:var(--bg);border:1px solid var(--line);padding:5px 6px;text-align:left;font-weight:700;color:var(--accent)}
+td{border:1px solid var(--line);padding:5px 6px;vertical-align:top}
+tr:nth-child(even) td{background:#fbfcfd}
+blockquote{margin:12px 0;padding:10px 14px;background:#f0f6f7;border-left:4px solid var(--accent);color:#20323f;font-size:9.8pt}
+blockquote p{margin:4px 0}
+ul,ol{margin:6px 0;padding-left:20px}
+li{margin:2px 0}
+code{background:#eef2f5;padding:1px 4px;border-radius:3px;font-size:8.6pt;
+ font-family:'Noto Sans Mono CJK KR',monospace;white-space:nowrap}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0}
+td,th{overflow-wrap:break-word}
+table.wide{font-size:8.0pt;line-height:1.42}
+table.narrow th:first-child,table.narrow td:first-child{width:18%}
+table.org{font-size:7.7pt}
+table.org td:nth-child(1){width:4.5%}
+table.org th:first-child{white-space:nowrap}
+table.org td:nth-child(5),table.org th:nth-child(5){width:6.5%}
+table.org td:nth-child(6),table.org th:nth-child(6){width:11.5%}
+.idx td:first-child,.idx th:first-child{text-align:center;width:4%!important;color:var(--sub);font-weight:400}
+.sources{font-size:9.1pt;line-height:1.5}
+.sources p{margin:5px 0}
+.sources li{margin:1px 0}
+/* 안전망 흐름도 */
+.flow{margin:14px 0 16px;border:1px solid var(--line);border-radius:8px;padding:12px 10px;background:#fcfdfe}
+.flow-row{display:flex;align-items:stretch;gap:0;margin:6px 0}
+.flow-label{flex:0 0 92px;display:flex;flex-direction:column;justify-content:center;
+ background:var(--accent);color:#fff;border-radius:6px;padding:6px 7px;font-size:8.6pt;font-weight:700;line-height:1.3}
+.flow-label span{font-weight:400;font-size:7.4pt;opacity:.9}
+.fcell{flex:1 1 0;border:1px solid var(--line);border-radius:6px;padding:6px 7px;margin-left:6px;
+ font-size:8.2pt;line-height:1.35;background:#fff;position:relative}
+.fcell b{display:block;font-size:8.6pt;margin-bottom:2px}
+.fcell small{display:block;font-size:7.2pt;color:#5b6b7a;margin-top:2px}
+.fcell i{display:block;font-style:normal;font-size:7.4pt;margin-top:3px;font-weight:700}
+.fcell.ok{background:var(--ok);border-color:#bcdcc8}
+.fcell.ok i{color:var(--okb)}
+.fcell.part{background:var(--part);border-color:#eddcb4}
+.fcell.part i{color:var(--partb)}
+.fcell.bad{background:var(--bad);border-color:#eec4bd}
+.fcell.bad i{color:var(--badb)}
+.flow-legend{margin-top:10px;font-size:7.8pt;color:#46586a}
+.flow-legend b{display:inline-block;padding:1px 6px;border-radius:4px;margin-right:4px;font-weight:700}
+.lg-ok{background:var(--ok);color:var(--okb)}
+.lg-part{background:var(--part);color:var(--partb)}
+.lg-bad{background:var(--bad);color:var(--badb)}
+.flow-cross{margin-top:10px;padding:7px 10px;background:#eef2f5;border-left:4px solid var(--accent2);
+ font-size:8.4pt;color:#3a2a18;border-radius:0 6px 6px 0}
+@page{size:A4;margin:14mm 12mm}
+@media print{.page{max-width:none;padding:0}
+ .tw{overflow:visible}
+ h1,h2,h3,h4{page-break-after:avoid}
+ table{page-break-inside:auto}tr{page-break-inside:avoid}
+ .flow{page-break-inside:avoid}}
+@media (max-width:640px){
+ .tw{position:relative}
+ table{min-width:430px}
+ table.wide{min-width:600px}
+ table.org{min-width:780px}
+ .tw::after{content:"";display:block}
+}
+@media (max-width:520px){
+ .page{padding:18px 14px 40px}
+ h1{font-size:17.5pt}
+ h2{font-size:12.4pt}
+ table{font-size:8.2pt}
+ .flow-row{flex-direction:column}
+ .flow-label{flex:none;margin-bottom:4px}
+ .fcell{margin:0 0 4px 0}
+}
+</style></head>
+<body><div class="page"><h1>강북구 아동·청소년 현황·기관 목록과 가정 밖·학교 밖 청소년 구정책 제안</h1>
+<h2>— 2026년 11월 기준 지역자원 121곳 전수 정리 · 청소년안전망 연계 진단 · 12월 확정 심의 전 결정 5가지</h2>
+<p><strong>작성</strong> 2026년 12월 1일 · OH Kyoungok(오경옥)</p>
+<p><strong>기준 시점</strong> 인구·동별 인구 2026년 10월 31일 / 학교 2026년 4월 1일 / 기관·시설 2026년 11월 30일 / 학교 밖 청소년 실적 2026년 10월</p>
+<p><strong>입력 자료</strong> 「제2부. 강북구 영역별 교육복지 자원 목록」(2023년 기준, 14쪽, 174개 항목) · 「강북구 학교 밖 청소년 현황」(청소년과, 2026.11.24) · 「강북구 인구현황」(2026.10.31) · 현장 확인(2026.11.28, 강북드림·서울아지트 담당자)</p>
+<p><strong>연계 자료</strong> 강북구 지역자원 2023→2026 최신화 · 청소년·학교·13개 동 심층 분석 · 제5·6기 지역사회보장계획 비교 분석 · 중앙·서울·강북구 다층 정책 매트릭스(모두 <code>reports/</code>에 함께 있음)</p>
+<blockquote>
+<p><strong>이 자료의 용도</strong> — ① 2023년 서식(영역별 교육복지 자원 목록)처럼 <strong>강북구 아동·청소년 현황과 기관·단체를 한 장에 정리</strong>하고, ② 그 자원을 바탕으로 <strong>가정 밖·학교 밖 청소년 지원 구정책을 제안</strong>한 것입니다. §4의 다섯 제안은 모두 <strong>새 사업을 만들지 않고 이미 편성된 예산·이미 확보된 공간에 대상 한 줄을 넣는 것</strong>으로 구성했습니다.</p>
+</blockquote>
+<hr />
+<h2>0. 10분 요약 — 숫자 다섯 개와 결정 다섯 개</h2>
+<p><strong>한 문장.</strong> 강북구에는 아동·청소년 기관·단체가 <strong>121곳(5분야)</strong> 있고 보편 접점 밀도는 서울 4위인데, <strong>그 문이 낮에만 열리고 밤과 여자 청소년에게는 닫혀 있으며</strong>, 학교 밖 축(꿈드림)과 가정 밖 축(쉼터)이 <strong>한 장의 안전망으로 이어져 있지 않습니다.</strong></p>
+<div class="tw"><table class="idx">
+<thead>
+<tr>
+<th>#</th>
+<th>숫자</th>
+<th>무엇을 말하는가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td><strong>아동 22,449명 · 청소년 32,962명</strong></td>
+<td>2026.10.31 기준. 아동은 구 인구의 8.1%, 청소년은 11.9%. 65세 이상 76,586명(27.6%)과 겹쳐 보면 강북구는 '작은 구'다(총인구 277,146명, 서울 20위)</td>
+</tr>
+<tr>
+<td>②</td>
+<td><strong>기관·단체 121곳</strong></td>
+<td>청소년 전용 14 · 아동·돌봄 35 · 교육지원 15(문고 13 별도) · 복지관·건강 24 · 청년·민간·인접구 33. 2023년 174개 항목 대비 <strong>명칭 변경 11 · 이전 11 · 폐지 1 · 신설 2</strong>, 이번에 새로 더한 시설 20여 곳(청소년 문화센터 2·문화의집·키움센터 8·청년일자리센터 등)</td>
+</tr>
+<tr>
+<td>③</td>
+<td><strong>여자 청소년 17,322명 / 구 내 여자 숙박 정원 0명</strong></td>
+<td>청소년의 52.6%. 일시쉼터 2곳 중 숙박 정원 10명은 <strong>남자 전용</strong>(강북드림). 최근접 대안은 중랑(여 20)·은평(여 10)으로 6~7km</td>
+</tr>
+<tr>
+<td>④</td>
+<td><strong>꿈드림 254명 / 직원 3명(1인당 84.7명)</strong></td>
+<td>상담 66.9%가 비대면(170명), 발굴의 49.6%가 교육부(학교) 연계, <strong>자체 발굴 3.1%</strong>(8명). 결과 실적은 106건(등록의 42%)</td>
+</tr>
+<tr>
+<td>⑤</td>
+<td><strong>계획 예산 아동·청소년 1.75% · 청년 0.02%</strong></td>
+<td>제5기 사업예산 7,087억 원 중. 6기 계획(안) 32개 세부사업에 <strong>가정 밖 청소년 사업 0개</strong>, '쉼터'·'가정 밖'·'청소년안전망' 문구 0회</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>2026년 12월 확정 심의 전에 정할 다섯 가지</strong></p>
+<div class="tw"><table class="wide idx">
+<thead>
+<tr>
+<th>#</th>
+<th>결정 사항</th>
+<th>근거(요약)</th>
+<th>비용</th>
+<th>시한</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>제6기 지역사회보장계획(안)에 청소년안전망 3개 사업 재삽입</strong> — 상담복지센터·꿈드림·가정 밖 연계, 지표 4개 포함</td>
+<td>5기에는 Ⅰ-4-4·Ⅰ-4-5로 매년 관리, 6기 32개 세부사업에 없음. <strong>기존 1,210백만 원</strong>을 계획 안에 명시하는 문제</td>
+<td>신규 재원 없음</td>
+<td>12월 확정 심의 전</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>여자 청소년이 하룻밤 지낼 수 있는 경로 만들기</strong> — 강북드림 야간 드롭인(비숙박) + 중랑·은평 배차·동행 협약</td>
+<td>여자 17,322명, 구 내 숙박 정원 0명. 학대피해아동쉼터는 만 18세 미만이라 대안이 될 수 없음</td>
+<td>소액(협약·시간대 운영)</td>
+<td>2027.3 시범</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>꿈드림 ↔ 강북드림·서울아지트 ↔ 교육청(Wee·교육복지·학생맞춤협력과) 원스톱 공동의뢰 프로토콜</strong></td>
+<td>자체 발굴 3.1%, 쉼터 입소생 주소 입력률 0%, 학교 안 삼중 접점과 학교 밖 세 기관 사이 공식 의뢰 양식 없음</td>
+<td>없음(절차 문서화)</td>
+<td>2027.1~3</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>타 국·과·청년 사업 6개에 대상 한 줄 넣기</strong> — 청년도전·SH/LH 유스타트·정신응급 MOU·IT희망나눔 PC·가족센터 이주배경·수용자자녀 통보 수신</td>
+<td>모두 이미 예산이 편성된 사업이고, 대상에 '가정 밖·학교 밖·위기 청소년'이 이미 포함되거나 한 줄로 포함 가능</td>
+<td>없음</td>
+<td>12월~2027.3</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>미아동 옛 궁전회관(2개층 799.82㎡)에 '가정 밖·위기' 기능 배치</strong> — 3대 생활권 거점 기능 확정</td>
+<td>청소년 최다 권역(미아·삼양 16,169명, 49.1%)에 구 단위 청소년 접점 2곳. 명칭·기본계획 미정</td>
+<td>리모델링(구비)</td>
+<td>기본계획 확정 전</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>한 문장으로</strong> — 강북구는 접점이 부족한 구가 아니라 <strong>밤과 이동 경로가 비어 있는 구</strong>입니다. 새 시설을 짓기 전에, 이미 있는 문을 여는 결정이 먼저 필요합니다.</p>
+</blockquote>
+<hr />
+<h2>1. 강북구 아동·청소년 일반 현황과 위기·사각지대 지표</h2>
+<h3>1-1. 인구 — 아동 22,449명, 청소년 32,962명, 65세 이상 76,586명</h3>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>구분</th>
+<th style="text-align: right;">값(명)</th>
+<th style="text-align: right;">구성비</th>
+<th>기준일</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>총인구</td>
+<td style="text-align: right;"><strong>277,146</strong> (남 132,946 · 여 144,200)</td>
+<td style="text-align: right;">100%</td>
+<td>2026.10.31</td>
+<td>강북구 「강북구 인구현황」</td>
+</tr>
+<tr>
+<td><strong>아동(0~17세)</strong></td>
+<td style="text-align: right;"><strong>22,449</strong> (남 11,516 · 여 10,933)</td>
+<td style="text-align: right;">8.1%</td>
+<td>2026.10.31</td>
+<td>같은 자료 1세 단위 합산</td>
+</tr>
+<tr>
+<td>└ 0~5세</td>
+<td style="text-align: right;">4,976</td>
+<td style="text-align: right;">1.8%</td>
+<td>2026.10.31</td>
+<td>〃</td>
+</tr>
+<tr>
+<td>└ 6~11세(초등)</td>
+<td style="text-align: right;">7,149</td>
+<td style="text-align: right;">2.6%</td>
+<td>2026.10.31</td>
+<td>〃</td>
+</tr>
+<tr>
+<td>└ 12~14세(중등)</td>
+<td style="text-align: right;">4,865</td>
+<td style="text-align: right;">1.8%</td>
+<td>2026.10.31</td>
+<td>〃</td>
+</tr>
+<tr>
+<td>└ 15~17세(고등)</td>
+<td style="text-align: right;">5,459</td>
+<td style="text-align: right;">2.0%</td>
+<td>2026.10.31</td>
+<td>〃</td>
+</tr>
+<tr>
+<td><strong>청소년(9~24세)</strong></td>
+<td style="text-align: right;"><strong>32,962</strong> (남 15,640 · <strong>여 17,322</strong>)</td>
+<td style="text-align: right;">11.9%</td>
+<td>2026.10.31</td>
+<td>〃</td>
+</tr>
+<tr>
+<td>└ 18~24세(후기)</td>
+<td style="text-align: right;">18,502</td>
+<td style="text-align: right;">6.7%</td>
+<td>2026.10.31</td>
+<td>〃</td>
+</tr>
+<tr>
+<td>└ 19~24세</td>
+<td style="text-align: right;">16,570</td>
+<td style="text-align: right;">6.0%</td>
+<td>2026.10.31</td>
+<td>〃</td>
+</tr>
+<tr>
+<td>65세 이상</td>
+<td style="text-align: right;">76,586</td>
+<td style="text-align: right;"><strong>27.6%</strong></td>
+<td>2026.10.31</td>
+<td>〃</td>
+</tr>
+<tr>
+<td>세대 수</td>
+<td style="text-align: right;">142,701세대(세대당 1.94명)</td>
+<td style="text-align: right;">—</td>
+<td>2026.10.31</td>
+<td>〃</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>읽는 법 세 가지</strong></p>
+<ol>
+<li><strong>아동과 청소년의 합이 곧 0~24세는 아니다.</strong> 아동(0~17) 22,449명과 청소년(9~24) 32,962명은 9~17세에서 겹칩니다. 두 값을 더해 '43,000명'으로 쓰면 안 되고, 제도별 대상(아동복지법 0~17 / 청소년기본법 9~24)을 구분해 읽어야 합니다.</li>
+<li><strong>청소년의 절반 이상이 여자입니다</strong>(17,322명, 52.6%). 그런데 구 안에서 하룻밤 지낼 수 있는 숙박 정원 10명은 남자 몫입니다(§1-5).</li>
+<li><strong>65세 이상이 네 명 중 한 명</strong>(27.6%)입니다. 노년 예산 42.1%는 이 구조가 만든 결과이고, 문제는 그 옆의 아동·청소년 1.75%입니다(§1-6).</li>
+</ol>
+<h3>1-2. 13개 행정동 — 사람이 많은 곳과 문이 없는 곳이 다르다</h3>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>행정동</th>
+<th style="text-align: right;">아동(0~17)</th>
+<th style="text-align: right;">청소년(9~24)</th>
+<th style="text-align: right;">여자 청소년</th>
+<th>학교(학생)</th>
+<th style="text-align: right;">지역아동센터</th>
+<th style="text-align: right;">종합사회복지관</th>
+<th>청소년 전용·구단위</th>
+<th>진단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>삼각산동</td>
+<td style="text-align: right;"><strong>4,705</strong></td>
+<td style="text-align: right;"><strong>5,320</strong></td>
+<td style="text-align: right;">2,618</td>
+<td>3(2,297)</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">0</td>
+<td>정신건강·중독 2</td>
+<td>구 최다 인구·최다 아동인데 돌봄 접점 0</td>
+</tr>
+<tr>
+<td>송중동</td>
+<td style="text-align: right;">2,256</td>
+<td style="text-align: right;">3,109</td>
+<td style="text-align: right;">1,654</td>
+<td>4(2,259)</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td>0</td>
+<td>아동센터 3·학교 4로 균형</td>
+</tr>
+<tr>
+<td>인수동</td>
+<td style="text-align: right;">2,171</td>
+<td style="text-align: right;">3,075</td>
+<td style="text-align: right;">1,532</td>
+<td>3(1,702)</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td>0</td>
+<td>육아종합지원센터·아동발달센터</td>
+</tr>
+<tr>
+<td>삼양동</td>
+<td style="text-align: right;">2,198</td>
+<td style="text-align: right;">2,953</td>
+<td style="text-align: right;">1,436</td>
+<td>5(1,665)</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>진로·교육복지·아지트</td>
+<td>미아·삼양권 구 단위 접점이 모인 동</td>
+</tr>
+<tr>
+<td>미아동</td>
+<td style="text-align: right;"><strong>1,118</strong></td>
+<td style="text-align: right;">2,523</td>
+<td style="text-align: right;">1,488</td>
+<td>3(1,410)</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">0</td>
+<td>0</td>
+<td><strong>가장 비어 있는 동</strong> (아동센터·복지관·청소년시설 모두 0)</td>
+</tr>
+<tr>
+<td>수유3동</td>
+<td style="text-align: right;">1,042</td>
+<td style="text-align: right;">2,506</td>
+<td style="text-align: right;">1,494</td>
+<td>1(314)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>쉼터 1(남자 10)</td>
+<td>구 유일의 숙박 접점</td>
+</tr>
+<tr>
+<td>송천동</td>
+<td style="text-align: right;">1,572</td>
+<td style="text-align: right;">2,264</td>
+<td style="text-align: right;">1,143</td>
+<td><strong>6(3,164)</strong></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>0</td>
+<td>학교·학생 최다(영훈학원 캠퍼스)</td>
+</tr>
+<tr>
+<td>우이동</td>
+<td style="text-align: right;">1,541</td>
+<td style="text-align: right;">2,211</td>
+<td style="text-align: right;">1,176</td>
+<td>1(256)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>상담·꿈드림·수련관·수련원 4</td>
+<td>시설 허브, 청소년 대비 밀도 최고</td>
+</tr>
+<tr>
+<td>수유1동</td>
+<td style="text-align: right;">1,367</td>
+<td style="text-align: right;">2,187</td>
+<td style="text-align: right;">1,186</td>
+<td><strong>7(2,263)</strong></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>Wee센터 1</td>
+<td>학교 최다</td>
+</tr>
+<tr>
+<td>수유2동</td>
+<td style="text-align: right;">1,483</td>
+<td style="text-align: right;">2,183</td>
+<td style="text-align: right;">1,185</td>
+<td><strong>0</strong></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td>0</td>
+<td>학교 0·아동센터 3</td>
+</tr>
+<tr>
+<td>번1동</td>
+<td style="text-align: right;">853</td>
+<td style="text-align: right;">1,736</td>
+<td style="text-align: right;">986</td>
+<td>2(712)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>가족센터 1</td>
+<td>가족 접점</td>
+</tr>
+<tr>
+<td>번3동</td>
+<td style="text-align: right;">1,242</td>
+<td style="text-align: right;">1,588</td>
+<td style="text-align: right;">784</td>
+<td>2(552)</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>0</td>
+<td>복지관 2곳이 주공단지 안</td>
+</tr>
+<tr>
+<td>번2동</td>
+<td style="text-align: right;">901</td>
+<td style="text-align: right;">1,307</td>
+<td style="text-align: right;">640</td>
+<td>1(412)</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td>0</td>
+<td>청소년 최소·밀도 최고</td>
+</tr>
+<tr>
+<td><strong>계</strong></td>
+<td style="text-align: right;"><strong>22,449</strong></td>
+<td style="text-align: right;"><strong>32,962</strong></td>
+<td style="text-align: right;"><strong>17,322</strong></td>
+<td><strong>38(17,006)</strong></td>
+<td style="text-align: right;"><strong>20</strong></td>
+<td style="text-align: right;"><strong>4</strong></td>
+<td><strong>12</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>이 표에서 새로 보이는 것 두 가지</strong></p>
+<ul>
+<li><strong>삼각산동 아동 4,705명은 구 전체 아동의 20.9%</strong>입니다. 청소년(5,320명)도 1위인데, 이 동에는 <strong>지역아동센터·종합사회복지관이 하나도 없습니다</strong>(우리동네키움센터 6호점이 삼양로19길 102에 있어 초등 돌봄은 0이 아니지만, 아동센터·복지관은 0). <strong>아동 인구 1위 동에 초등 돌봄 접점이 0</strong>이라는 사실은 기존 분석에서 청소년 기준으로만 보이던 공백을 더 선명하게 만듭니다.</li>
+<li><strong>미아동은 아동 1,118명으로 구에서 가장 적지만</strong>, 청소년은 2,523명으로 6위입니다. 아동이 적은 동에 청소년이 많다는 것은 이 동의 위기 청소년이 <strong>초등 단계 돌봄을 거치지 않고 청소년기에 드러난다</strong>는 뜻으로 읽을 수 있습니다(추정 — 아동센터 이용 실태 자료는 미확인).</li>
+</ul>
+<h3>1-3. 학교 — 38개교 17,006명, 초등이 1년 새 9% 줄었다</h3>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>구분</th>
+<th style="text-align: right;">학교 수</th>
+<th style="text-align: right;">학급 수</th>
+<th style="text-align: right;">학생 수</th>
+<th style="text-align: right;">교원 수</th>
+<th style="text-align: right;">학급당 학생</th>
+<th style="text-align: right;">전문상담교사 배치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>초등학교</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">330</td>
+<td style="text-align: right;">6,539</td>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">19.8</td>
+<td style="text-align: right;"><strong>5 / 14 (35.7%)</strong></td>
+</tr>
+<tr>
+<td>중학교</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">207</td>
+<td style="text-align: right;">5,218</td>
+<td style="text-align: right;">448</td>
+<td style="text-align: right;">25.2</td>
+<td style="text-align: right;">7 / 13 (53.8%)</td>
+</tr>
+<tr>
+<td>고등학교</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">4,831</td>
+<td style="text-align: right;">427</td>
+<td style="text-align: right;">27.1</td>
+<td style="text-align: right;">5 / 7 (71.4%)</td>
+</tr>
+<tr>
+<td>특수학교</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">418</td>
+<td style="text-align: right;">164</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0 / 4</td>
+</tr>
+<tr>
+<td><strong>계</strong></td>
+<td style="text-align: right;"><strong>38</strong></td>
+<td style="text-align: right;"><strong>715</strong></td>
+<td style="text-align: right;"><strong>17,006</strong></td>
+<td style="text-align: right;"><strong>1,599</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>17 / 34 (50.0%)</strong></td>
+</tr>
+<tr>
+<td>(유치원)</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">1,199</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>1년 사이 증감</strong>: 초등 7,185→6,539명(<strong>−646명, −9.0%</strong>), 중등 5,493→5,218명(−5.0%), 고등 4,988→4,831명(−3.2%). 학교 수는 그대로인데 학생만 줄어 <strong>학급당 19.8명</strong>까지 내려왔습니다.</li>
+<li><strong>초등 14곳 중 9곳에 전문상담교사가 없습니다.</strong> 위기 신호가 가장 먼저 나타나는 초등 단계의 1차 접점이 비어 있고, 이를 구 단위 강북Wee센터 1곳이 34개교분 담당하는 구조입니다.</li>
+<li>고등학교 7개교는 일반고 5(혜화여·솔샘·삼각산·영훈·창문여), 자율고 1(신일), 특성화고 1(성암국제무역·상업계)이고, <strong>각종학교는 강북구에 없습니다</strong>.</li>
+</ul>
+<p><strong>학교별 현황(38개교, 2026.4.1)</strong></p>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>학교명</th>
+<th>급</th>
+<th>설립</th>
+<th style="text-align: right;">남녀</th>
+<th style="text-align: right;">학생</th>
+<th style="text-align: right;">전문상담</th>
+<th>행정동</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서울미양초등학교</td>
+<td>초</td>
+<td>공립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">297</td>
+<td style="text-align: right;">0</td>
+<td>삼양동</td>
+</tr>
+<tr>
+<td>서울번동초등학교</td>
+<td>초</td>
+<td>공립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">366</td>
+<td style="text-align: right;">0</td>
+<td>번3동</td>
+</tr>
+<tr>
+<td>서울삼각산초등학교</td>
+<td>초</td>
+<td>공립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">787</td>
+<td style="text-align: right;">0</td>
+<td>삼각산동</td>
+</tr>
+<tr>
+<td>서울삼양초등학교</td>
+<td>초</td>
+<td>공립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">454</td>
+<td style="text-align: right;">0</td>
+<td>삼양동</td>
+</tr>
+<tr>
+<td>서울송중초등학교</td>
+<td>초</td>
+<td>공립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">548</td>
+<td style="text-align: right;">0</td>
+<td>송중동</td>
+</tr>
+<tr>
+<td>서울송천초등학교</td>
+<td>초</td>
+<td>공립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">357</td>
+<td style="text-align: right;">1</td>
+<td>송천동</td>
+</tr>
+<tr>
+<td>서울수송초등학교</td>
+<td>초</td>
+<td>공립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">419</td>
+<td style="text-align: right;">1</td>
+<td>번1동</td>
+</tr>
+<tr>
+<td>서울수유초등학교</td>
+<td>초</td>
+<td>공립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">480</td>
+<td style="text-align: right;">1</td>
+<td>수유1동</td>
+</tr>
+<tr>
+<td>서울오현초등학교</td>
+<td>초</td>
+<td>공립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">0</td>
+<td>번3동</td>
+</tr>
+<tr>
+<td>서울우이초등학교</td>
+<td>초</td>
+<td>공립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">829</td>
+<td style="text-align: right;">1</td>
+<td>인수동</td>
+</tr>
+<tr>
+<td>서울유현초등학교</td>
+<td>초</td>
+<td>공립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">1</td>
+<td>수유1동</td>
+</tr>
+<tr>
+<td>서울인수초등학교</td>
+<td>초</td>
+<td>공립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">0</td>
+<td>인수동</td>
+</tr>
+<tr>
+<td>서울화계초등학교</td>
+<td>초</td>
+<td>공립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">408</td>
+<td style="text-align: right;">0</td>
+<td>송중동</td>
+</tr>
+<tr>
+<td>영훈초등학교</td>
+<td>초</td>
+<td>사립</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">676</td>
+<td style="text-align: right;">0</td>
+<td>송천동</td>
+</tr>
+<tr>
+<td>강북중학교</td>
+<td>중</td>
+<td>공립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">314</td>
+<td style="text-align: right;">1</td>
+<td>수유3동</td>
+</tr>
+<tr>
+<td>번동중학교</td>
+<td>중</td>
+<td>공립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">412</td>
+<td style="text-align: right;">0</td>
+<td>번2동</td>
+</tr>
+<tr>
+<td>삼각산중학교</td>
+<td>중</td>
+<td>공립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">954</td>
+<td style="text-align: right;">1</td>
+<td>삼각산동</td>
+</tr>
+<tr>
+<td>서라벌중학교</td>
+<td>중</td>
+<td>사립</td>
+<td style="text-align: right;">남자</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">0</td>
+<td>우이동</td>
+</tr>
+<tr>
+<td>성암여자중학교</td>
+<td>중</td>
+<td>사립</td>
+<td style="text-align: right;">여자</td>
+<td style="text-align: right;">332</td>
+<td style="text-align: right;">0</td>
+<td>송천동</td>
+</tr>
+<tr>
+<td>솔샘중학교</td>
+<td>중</td>
+<td>공립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">1</td>
+<td>삼양동</td>
+</tr>
+<tr>
+<td>수송중학교</td>
+<td>중</td>
+<td>공립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">293</td>
+<td style="text-align: right;">1</td>
+<td>번1동</td>
+</tr>
+<tr>
+<td>수유중학교</td>
+<td>중</td>
+<td>공립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">419</td>
+<td style="text-align: right;">1</td>
+<td>수유1동</td>
+</tr>
+<tr>
+<td>신일중학교</td>
+<td>중</td>
+<td>사립</td>
+<td style="text-align: right;">남자</td>
+<td style="text-align: right;">307</td>
+<td style="text-align: right;">0</td>
+<td>미아동</td>
+</tr>
+<tr>
+<td>영훈국제중학교</td>
+<td>중</td>
+<td>사립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">496</td>
+<td style="text-align: right;">0</td>
+<td>송천동</td>
+</tr>
+<tr>
+<td>인수중학교</td>
+<td>중</td>
+<td>공립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">361</td>
+<td style="text-align: right;">1</td>
+<td>인수동</td>
+</tr>
+<tr>
+<td>창문여자중학교</td>
+<td>중</td>
+<td>사립</td>
+<td style="text-align: right;">여자</td>
+<td style="text-align: right;">466</td>
+<td style="text-align: right;">0</td>
+<td>송중동</td>
+</tr>
+<tr>
+<td>화계중학교</td>
+<td>중</td>
+<td>공립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">308</td>
+<td style="text-align: right;">1</td>
+<td>수유1동</td>
+</tr>
+<tr>
+<td>삼각산고등학교</td>
+<td>고</td>
+<td>공립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">556</td>
+<td style="text-align: right;">1</td>
+<td>삼각산동</td>
+</tr>
+<tr>
+<td>성암국제무역고등학교</td>
+<td>고</td>
+<td>사립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">347</td>
+<td style="text-align: right;">1</td>
+<td>송천동</td>
+</tr>
+<tr>
+<td>솔샘고등학교</td>
+<td>고</td>
+<td>공립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">1</td>
+<td>삼양동</td>
+</tr>
+<tr>
+<td>신일고등학교</td>
+<td>고</td>
+<td>사립</td>
+<td style="text-align: right;">남자</td>
+<td style="text-align: right;">977</td>
+<td style="text-align: right;">0</td>
+<td>미아동</td>
+</tr>
+<tr>
+<td>영훈고등학교</td>
+<td>고</td>
+<td>사립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">956</td>
+<td style="text-align: right;">1</td>
+<td>송천동</td>
+</tr>
+<tr>
+<td>창문여자고등학교</td>
+<td>고</td>
+<td>사립</td>
+<td style="text-align: right;">여자</td>
+<td style="text-align: right;">837</td>
+<td style="text-align: right;">0</td>
+<td>송중동</td>
+</tr>
+<tr>
+<td>혜화여자고등학교</td>
+<td>고</td>
+<td>공립</td>
+<td style="text-align: right;">여자</td>
+<td style="text-align: right;">558</td>
+<td style="text-align: right;">1</td>
+<td>수유1동</td>
+</tr>
+<tr>
+<td>서울애화학교</td>
+<td>특수</td>
+<td>사립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">0</td>
+<td>미아동</td>
+</tr>
+<tr>
+<td>서울정인학교</td>
+<td>특수</td>
+<td>공립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">181</td>
+<td style="text-align: right;">0</td>
+<td>수유1동</td>
+</tr>
+<tr>
+<td>서울효정학교</td>
+<td>특수</td>
+<td>사립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0</td>
+<td>삼양동</td>
+</tr>
+<tr>
+<td>한빛맹학교</td>
+<td>특수</td>
+<td>사립</td>
+<td style="text-align: right;">남여</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">0</td>
+<td>수유1동</td>
+</tr>
+</tbody>
+</table></div>
+<p>※ 학교별 주소는 부록 B(원문: <code>gangbuk-gu-youth-school-dong-updated-2026-11.md</code>)에 있습니다.</p>
+<h3>1-4. 학교 밖 청소년 — 254명의 구성이 말하는 것</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>값 (2026.10 기준)</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>센터</td>
+<td>강북구 학교밖청소년지원센터(꿈드림), 4.19로 74 시립강북청소년센터 3층</td>
+<td>시설장 이정임</td>
+</tr>
+<tr>
+<td>인력</td>
+<td><strong>3명</strong></td>
+<td>1인당 <strong>84.7명</strong></td>
+</tr>
+<tr>
+<td>사례등록</td>
+<td><strong>254명</strong></td>
+<td>2026년 목표 269명의 94.4%</td>
+</tr>
+<tr>
+<td>상담 방식</td>
+<td>대면 84명(33.1%) · <strong>비대면 170명(66.9%)</strong></td>
+<td>비대면은 숙박을 제공하지 못한다</td>
+</tr>
+<tr>
+<td>발굴 경로</td>
+<td><strong>교육부 연계 126명(49.6%)</strong> · 기타 민간 63(24.8%) · 경찰청 등 33(13.0%) · 본인 24(9.4%) · <strong>자체 발굴 8(3.1%)</strong></td>
+<td>거리·쉼터 경로가 사실상 닫혀 있음</td>
+</tr>
+<tr>
+<td>연령</td>
+<td>13~17세 83명(32.7%) · <strong>18~19세 86명(33.9%)</strong> · <strong>20~24세 79명(31.1%)</strong> · 25~26세 6명(2.4%)</td>
+<td>20~24세는 '학교 밖'이라기보다 <strong>'일자리 밖'</strong></td>
+</tr>
+<tr>
+<td>실적</td>
+<td>학력취득 59 · 학업복귀 32 · 자격증 9 · 취업 6 = <strong>106건</strong></td>
+<td>등록 대비 <strong>42%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>읽는 법</strong> — 18~19세 86명은 고등학교 중퇴가 몰리는 지점이고, 20~24세 79명은 검정고시보다 <strong>주거·생활비·근로</strong>가 급한 연령입니다. 25~26세 6명은 법정 청소년(9~24세) 밖인데도 등록이 이어지고 있어, <strong>서비스 종료 후 다른 곳으로 넘어가지 못하는 구조</strong>를 보여 줍니다.</p>
+<h3>1-5. 가정 밖 청소년 — 2곳이지만 숙박 정원은 남자 10명</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>강북드림(고정형)</th>
+<th>서울아지트(이동형)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>성격</td>
+<td>서울시립·민간위탁((사)YES21, 2024.7.1~2027.6.30)</td>
+<td>민간 신고운영 이동쉼터</td>
+</tr>
+<tr>
+<td>위치·시간</td>
+<td>한천로140길 5-26(수유3동), 24시간 연중무휴</td>
+<td>수유 일대 순회, <strong>매주 수요일 17~22시 번남어린이공원</strong></td>
+</tr>
+<tr>
+<td>정원·성별</td>
+<td><strong>정원 10명, 남자 전용(여자 0명)</strong></td>
+<td>숙박 정원 없음(개소·정원 지표 미집계)</td>
+</tr>
+<tr>
+<td>보호기간</td>
+<td>1~7일(달이 바뀌면 재입소 가능)</td>
+<td>비숙박 상담·연계</td>
+</tr>
+<tr>
+<td>아웃리치</td>
+<td>주 3회(캠페인 1 + 부스·패트롤 2), 수유역 인근 / 연합 연 16회</td>
+<td>주 1회 정기 거점 중심</td>
+</tr>
+<tr>
+<td>통계</td>
+<td><strong>입소생 주소 미입력 → 강북구 거주 이용률 산출 곤란</strong></td>
+<td>연간 조우·상담 건수 미확인</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>구조적으로 중요한 세 가지</strong></p>
+<ol>
+<li><strong>여자 청소년 17,322명의 구 내 숙박 보호정원은 0명</strong>입니다. 서울 25개 구 중 쉼터가 남자 전용뿐인 곳은 <strong>강북·관악</strong> 두 곳, 여자 전용뿐인 곳은 강동·금천·중랑·은평 네 곳입니다.</li>
+<li><strong>야간 접점이 '수요일 저녁 수유'에 몰려 있습니다.</strong> 고정형은 수유3동, 이동형 정기 거점도 번남어린이공원입니다. 삼각산·미아·송천권 청소년 <strong>10,107명(30.7%)</strong> 에게는 주 1회 5시간이 유일한 거리 접점입니다.</li>
+<li><strong>아웃리치의 무게중심이 공원에서 역세권으로 옮겨 갔습니다.</strong> 과거 상산·흰구름어린이공원이 비고 수유역 인근이 거점이 되면서, 접점은 '머무는 곳'이 아니라 <strong>'지나가는 곳'</strong> 에 서 있습니다.</li>
+</ol>
+<h3>1-6. 위기·사각지대 지표 — 16개</h3>
+<div class="tw"><table class="wide idx">
+<thead>
+<tr>
+<th>#</th>
+<th>지표</th>
+<th>값</th>
+<th style="text-align: right;">기준일</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>구 내 여자 청소년 숙박 보호정원</td>
+<td><strong>0명</strong></td>
+<td style="text-align: right;">2026.11</td>
+<td>단절</td>
+</tr>
+<tr>
+<td>2</td>
+<td>일시쉼터 중 숙박 가능 시설</td>
+<td>1곳(남 10명) / 2곳</td>
+<td style="text-align: right;">2026.11</td>
+<td>부분</td>
+</tr>
+<tr>
+<td>3</td>
+<td>삼각산·미아·송천권 청소년(아웃리치 반경 밖)</td>
+<td>10,107명(30.7%)</td>
+<td style="text-align: right;">2026.10</td>
+<td>사각</td>
+</tr>
+<tr>
+<td>4</td>
+<td>거리 정기 접점</td>
+<td>주 1회 5시간(수요일)</td>
+<td style="text-align: right;">2026.11</td>
+<td>부족</td>
+</tr>
+<tr>
+<td>5</td>
+<td>꿈드림 1인당 사례</td>
+<td>84.7명(254/3)</td>
+<td style="text-align: right;">2026.10</td>
+<td>과부하</td>
+</tr>
+<tr>
+<td>6</td>
+<td>꿈드림 비대면 상담 비율</td>
+<td>66.9%(170명)</td>
+<td style="text-align: right;">2026.10</td>
+<td>부분</td>
+</tr>
+<tr>
+<td>7</td>
+<td>꿈드림 자체(거리) 발굴</td>
+<td>3.1%(8명)</td>
+<td style="text-align: right;">2026.10</td>
+<td>단절</td>
+</tr>
+<tr>
+<td>8</td>
+<td>꿈드림 등록 중 20~24세</td>
+<td>79명(31.1%)</td>
+<td style="text-align: right;">2026.10</td>
+<td>사각</td>
+</tr>
+<tr>
+<td>9</td>
+<td>꿈드림 결과 실적 비율</td>
+<td>42%(106/254)</td>
+<td style="text-align: right;">2026.10</td>
+<td>부분</td>
+</tr>
+<tr>
+<td>10</td>
+<td>쉼터 입소생 주소 입력률</td>
+<td><strong>0%</strong>(미입력)</td>
+<td style="text-align: right;">2026.11</td>
+<td>데이터 단절</td>
+</tr>
+<tr>
+<td>11</td>
+<td>지역아동센터 0인 동</td>
+<td><strong>2곳</strong>(삼각산 아동 4,705·미아 1,118)</td>
+<td style="text-align: right;">2026.5</td>
+<td>사각</td>
+</tr>
+<tr>
+<td>12</td>
+<td>번동권 청소년 전용시설</td>
+<td><strong>0곳</strong>(청소년 4,631명)</td>
+<td style="text-align: right;">2026.11</td>
+<td>사각</td>
+</tr>
+<tr>
+<td>13</td>
+<td>초등 전문상담교사 미배치</td>
+<td>9/14교(64.3%)</td>
+<td style="text-align: right;">2026.4</td>
+<td>부분</td>
+</tr>
+<tr>
+<td>14</td>
+<td>이주배경 13~18세 자녀</td>
+<td><strong>890명</strong>(중 496·고 394)</td>
+<td style="text-align: right;">2024.11.1</td>
+<td>부분</td>
+</tr>
+<tr>
+<td>15</td>
+<td>미등록·난민 청소년</td>
+<td><strong>통계 없음</strong></td>
+<td style="text-align: right;">2026.11</td>
+<td>단절</td>
+</tr>
+<tr>
+<td>16</td>
+<td>가족돌봄 13~18세</td>
+<td>조례만 있고 사업 없음</td>
+<td style="text-align: right;">2026.11</td>
+<td>단절</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>제도가 시행을 앞두고 구에 닿지 않은 것 세 가지</strong></p>
+<ul>
+<li><strong>수용자자녀</strong>: 형집행법 개정으로 <strong>2026.12.24</strong>부터 교정기관이 수용자 동의 시 자녀 거주 지자체에 통보합니다. 전국 규모는 2026년 상반기 수용자 8,740명·자녀 13,344명(교정통계연보 9,253명·14,218명)인데, <strong>강북구에는 통보 수신 부서·사례관리 절차가 없습니다</strong>.</li>
+<li><strong>가족돌봄 청소년</strong>: 강북구는 <strong>2025.8.1 가족돌봄 청소년·청년 지원 조례</strong>(9~39세)를 만들었지만, 제6기 계획(안)에 관련 사업·지표가 없습니다. 13세 미만은 드림스타트, 19세 이상은 청년 사업이 있고, <strong>13~18세가 그 사이에 있습니다</strong>.</li>
+<li><strong>경계선지능 청소년</strong>: 상위법이 없는 상태(2026.6 기준)에서 서울시 조례(2020, 평생교육)만 있고, 강북구 조례·선별 체계는 확인되지 않습니다.</li>
+</ul>
+<h3>1-7. 계획과 예산 — 아동·청소년 1.75%, 청년 0.02%, 주거 4,400만 원</h3>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>생애주기</th>
+<th style="text-align: right;">사업 수</th>
+<th style="text-align: right;">예산(백만 원)</th>
+<th style="text-align: right;">비중</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>노년</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">298,590</td>
+<td style="text-align: right;">42.1%</td>
+</tr>
+<tr>
+<td>영유아</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">159,996</td>
+<td style="text-align: right;">22.6%</td>
+</tr>
+<tr>
+<td>전생애</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">201,044</td>
+<td style="text-align: right;">28.4%</td>
+</tr>
+<tr>
+<td>기타</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">29,884</td>
+<td style="text-align: right;">4.2%</td>
+</tr>
+<tr>
+<td><strong>아동·청소년</strong></td>
+<td style="text-align: right;"><strong>38</strong></td>
+<td style="text-align: right;"><strong>12,403</strong></td>
+<td style="text-align: right;"><strong>1.75%</strong></td>
+</tr>
+<tr>
+<td>중장년</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3,801</td>
+<td style="text-align: right;">0.5%</td>
+</tr>
+<tr>
+<td>임신·출산</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2,899</td>
+<td style="text-align: right;">0.4%</td>
+</tr>
+<tr>
+<td><strong>청년</strong></td>
+<td style="text-align: right;"><strong>5</strong></td>
+<td style="text-align: right;"><strong>147</strong></td>
+<td style="text-align: right;"><strong>0.02%</strong></td>
+</tr>
+<tr>
+<td>계</td>
+<td style="text-align: right;">313</td>
+<td style="text-align: right;">708,764</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>대상별로는 <strong>주거 3개 4,400만 원</strong>, <strong>한부모 0개</strong>입니다. 가정 밖 청소년의 문제는 상담이 아니라 잠자리·주소·보증금인데, 이 예산으로는 자립관 1실도 어렵습니다.</li>
+<li><strong>계획이 관리하는 사업과 예산이 집행하는 사업이 따로 움직입니다.</strong> 지역사회 청소년 안전망 구축 442 + 청소년 동반자 94 + 청소년 특별지원 62 = <strong>598백만 원</strong>이 계획 성과지표 없이 집행됩니다. 여기에 상담복지센터 459 + 꿈드림 153을 더한 <strong>1,210백만 원</strong>이 6기 계획(안) 32개 세부사업에서 빠졌습니다(제안 1).</li>
+<li>제6기 계획(안) 61쪽 전체에서 <strong>'쉼터' 0회, '가정 밖' 0회, '위기청소년' 0회, '청소년안전망' 0회, '1388' 0회</strong>입니다. 같은 문서가 "아동·청소년 보호 안전망의 공백"을 진단하면서, 처방은 아동학대 예방 캠페인 연 6회(250만 원)입니다.</li>
+</ul>
+<hr />
+<h2>2. 강북구 아동·청소년 관련 기관·단체 전체 목록 (2026년 11월 기준)</h2>
+<h3>2-0. 이 목록의 기준과 읽는 법</h3>
+<ul>
+<li><strong>범위</strong>: 2023년 「제2부. 강북구 영역별 교육복지 자원 목록」 174개 항목을 하나도 버리지 않고 2026년 11월 상태와 대조한 뒤, <strong>아동·청소년 지원에 직결되는 기관·단체</strong>를 5개 분야로 다시 묶었습니다(학교 38개교는 §1-3에 별도).</li>
+<li><strong>분야</strong>: ① 청소년 전용·보호·상담·학교 밖 ② 아동보호·지역아동센터·돌봄 ③ 교육지원·Wee·교육복지 ④ 복지관·가족센터·정신건강·보건 ⑤ 청년·주거·일자리·민간·인접구 협력자원</li>
+<li><strong>상태 표기</strong>: <code>유지</code> / <code>유지 추정</code>(홈페이지·주소가 같고 2026년 활동 흔적이 있으나 개별 방문 확인은 하지 않음) / <code>명칭변경</code> / <code>이전</code> / <code>폐지</code> / <code>신설</code> / <code>확인 필요</code>(2026년 공식 목록에서 확인되지 않음). <strong>목록에 없다는 사실만으로 폐지를 단정하지 않았습니다.</strong></li>
+<li><strong>제외</strong>: 노인복지관·일반 성인 대상 시설, 2026년 목록에서 확인되지 않은 사립 작은도서관 14곳(개별 확인 필요)은 본 목록에서 제외하고 §2-6에 사유를 적었습니다.</li>
+<li><strong>연락처·정원</strong>: 확인된 값만 적었고, 확인하지 못한 값은 <code>미확인</code>으로 두었습니다. <strong>방문·전화 전에 기관 홈페이지로 재확인</strong>하시길 권합니다(2026년에 주소·명칭이 바뀐 곳이 22곳입니다).</li>
+</ul>
+<h3>2-1. ① 청소년 전용·보호·상담·학교 밖 — 14곳</h3>
+<p><strong>여기에 무엇이 있고, 무엇이 없는가.</strong> 상담·학교 밖·진로·활동 기능은 서울 25개 구가 가진 7종 접점을 모두 갖췄고, 중독관리통합지원센터까지 있는 구입니다. 2024~2026년에 청소년 '공간'이 세 곳(우이·수유·번동) 늘었습니다. <strong>없는 것은 '밤'과 '여자'입니다.</strong> 24시간 문을 연 곳은 강북드림 하나이고, 그 숙박 정원 10명은 남자 몫입니다.</p>
+<h4>①-1 보호·상담·안전망·학교 밖 지원</h4>
+<div class="tw"><table class="wide idx org">
+<thead>
+<tr>
+<th style="text-align: right;">연번</th>
+<th>기관명</th>
+<th>유형</th>
+<th>주소</th>
+<th>동</th>
+<th>연락처</th>
+<th>정원·규모</th>
+<th>기능·특징</th>
+<th>2026 상태·변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>강북구청소년상담복지센터</td>
+<td>청소년상담복지센터(청소년안전망 허브)</td>
+<td>4.19로 74 강북청소년센터 3층</td>
+<td>우이동</td>
+<td>02-6715-6661~7</td>
+<td>미확인</td>
+<td>1388 상담, 청소년 동반자, 청소년 특별지원, 위기청소년 통합지원, 청소년 복지 심의위원회 지원</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>강북구 학교밖청소년지원센터(꿈드림)</td>
+<td>학교밖청소년지원센터</td>
+<td>4.19로 74 3층</td>
+<td>우이동</td>
+<td>02-6715-6665</td>
+<td>사례 254명, 직원 3명</td>
+<td>학업복귀·검정고시·자격증·취업·급식지원, 비대면 상담 66.9%</td>
+<td>유지 (사례 254명, 2026.10)</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>서울시립강북일시청소년쉼터(고정형·강북드림)</td>
+<td>일시청소년쉼터(고정형)</td>
+<td>한천로140길 5-26</td>
+<td>수유3동</td>
+<td>02-6435-7979</td>
+<td>정원 10명(남자 전용)</td>
+<td>1~7일 숙식·24시간 연중무휴, 아웃리치 주 3회, 카카오톡 사이버아웃리치</td>
+<td>유지 — 2023 자료에도 '남자청소년 일시쉼터'</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>서울카톨릭청소년이동쉼터(서울아지트)</td>
+<td>이동형 쉼터(민간 신고운영)</td>
+<td>건물 없음 — 수유 일대 순회, 수요일 17~22시 번남어린이공원</td>
+<td>수유2동</td>
+<td>미확인</td>
+<td>숙박 정원 없음</td>
+<td>거리 아웃리치, 비숙박 상담, 필요 시 지역사회 연계</td>
+<td>유지 — 개소·정원 통계에 미집계</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>강북늘푸른교육센터</td>
+<td>학교밖청소년 교육·정보지원</td>
+<td>도봉로98길 33 3층</td>
+<td>번1동</td>
+<td>02-939-1319</td>
+<td>미확인</td>
+<td>검정고시·정보지원·교육 프로그램</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>학교밖청소년자립교육센터 틔움</td>
+<td>학교밖청소년 자립교육</td>
+<td>도봉로98길 33 지하1층</td>
+<td>번1동</td>
+<td>070-7805-7552</td>
+<td>미확인</td>
+<td>자립·직업·사회진입 교육</td>
+<td>유지 추정</td>
+</tr>
+</tbody>
+</table></div>
+<h4>①-2 활동·수련·진로·청소년 공간</h4>
+<div class="tw"><table class="wide idx org">
+<thead>
+<tr>
+<th style="text-align: right;">연번</th>
+<th>기관명</th>
+<th>유형</th>
+<th>주소</th>
+<th>동</th>
+<th>연락처</th>
+<th>정원·규모</th>
+<th>기능·특징</th>
+<th>2026 상태·변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">7</td>
+<td>시립강북청소년센터(난나)</td>
+<td>청소년수련관</td>
+<td>4.19로 74</td>
+<td>우이동</td>
+<td>02-6715-6660</td>
+<td>미확인</td>
+<td>수영·헬스·문화·진로 프로그램, 청소년방과후아카데미 병설</td>
+<td>유지 — 표기 '수련관'→'청소년센터'</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>원불교봉도청소년수련원</td>
+<td>청소년수련원</td>
+<td>삼양로181길 68-8</td>
+<td>우이동</td>
+<td>미확인</td>
+<td>미확인</td>
+<td>수련·체험 활동</td>
+<td>유지 추정 — 서울시 통계 분류 확인 필요</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>강북구진로직업체험지원센터</td>
+<td>진로직업체험지원센터</td>
+<td>삼양로51길 22(옛 양지마을사랑채)</td>
+<td>삼양동</td>
+<td>02-6265-7640</td>
+<td>지하1~지상3층</td>
+<td>드림카페·드림랩·진로상담·체험처 발굴</td>
+<td>이전 (2026.7, 4.19로 74 지하1층→)</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>삼양동청소년아지트</td>
+<td>청소년 활동공간</td>
+<td>인수봉로6길 39</td>
+<td>삼양동</td>
+<td>미확인</td>
+<td>미확인</td>
+<td>상시 개방, 동아리·프로그램(2026 예산 171백만 원)</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>수유동 청소년 문화센터</td>
+<td>청소년 문화·활동시설</td>
+<td>인수봉로 130-5</td>
+<td>수유1동</td>
+<td>미확인</td>
+<td>지하1~지상5층</td>
+<td>음악·댄스 연습실, 미디어실, 한국청소년단체협의회 위탁</td>
+<td>신설 (2025.4.16 개관)</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>우이동 청소년 문화센터</td>
+<td>청소년 문화·활동시설</td>
+<td>삼양로173길 31-6</td>
+<td>우이동</td>
+<td>미확인</td>
+<td>A동 257.64㎡ + B동 99.87㎡</td>
+<td>화~토 9~21시, 일 10~18시, 월 휴관</td>
+<td>신설 (2024.2.7 개관)</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>번동 청소년 문화의집</td>
+<td>청소년 문화·활동시설</td>
+<td>번동(구체 주소 미확인)</td>
+<td>번동</td>
+<td>미확인</td>
+<td>연면적 2,557.8㎡(지하2~지상4층), 총사업비 177억 원</td>
+<td>1층 북카페, 2층 상담실, 3층 AR교육실, 4층 플레이그라운드</td>
+<td>신설 (2026 완공) — 운영 계획 미공개</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>미아동 청소년 공간(옛 궁전회관)</td>
+<td>청소년 공간(조성 예정)</td>
+<td>미아동 194-2 (엘리프미아역 인근)</td>
+<td>미아동</td>
+<td>—</td>
+<td>기부채납 2개층(층당 799.82㎡)</td>
+<td>명칭·기본계획 미정. 2026.11.3 구의회 토론회에서 조성 방향 공론화</td>
+<td>신설 예정 — 기능 미정</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2-2. ② 아동보호·지역아동센터·돌봄 — 35곳</h3>
+<p><strong>여기에 무엇이 있고, 무엇이 없는가.</strong> 지역아동센터 20개소(청소년 1만 명당 서울 3위)와 우리동네키움센터 8곳, 종합사회복지관 4곳이 촘촘합니다. <strong>그런데 20개소 중 삼각산동·미아동은 0곳</strong>이고, 2023년 22개소에서 20개소로 줄었습니다(송천동 3→1). 초등학생이 1년 새 9% 줄었지만, <strong>아동 인구가 가장 많은 삼각산동(4,705명)의 돌봄 접점은 여전히 0</strong>입니다.</p>
+<h4>②-1 아동보호·통합사례관리·보육지원</h4>
+<div class="tw"><table class="wide idx org">
+<thead>
+<tr>
+<th style="text-align: right;">연번</th>
+<th>기관명</th>
+<th>유형</th>
+<th>주소</th>
+<th>동</th>
+<th>연락처</th>
+<th>정원·규모</th>
+<th>기능·특징</th>
+<th>2026 상태·변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">15</td>
+<td>강북구드림스타트</td>
+<td>취약아동 통합사례관리</td>
+<td>솔매로 69 삼양동주민센터 2층</td>
+<td>삼양동</td>
+<td>02-901-2351~3</td>
+<td>0~12세 취약아동</td>
+<td>사례관리·복지·보육·교육 연계</td>
+<td>이전 (삼양로60길 23→)</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>굿네이버스 서울은평아동보호전문기관</td>
+<td>아동보호전문기관(권역)</td>
+<td>은평구 은평로 210 AGM빌딩 4층</td>
+<td>관외</td>
+<td>02-3157-1391</td>
+<td>—</td>
+<td>아동학대 신고·조사·사례관리, <strong>강북구는 서울북부 권역 관할</strong></td>
+<td>유지 (권역) — 구 단위 기관 없음</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td>강북구육아종합지원센터</td>
+<td>육아지원</td>
+<td>인수봉로66길 9</td>
+<td>인수동</td>
+<td>02-994-7480</td>
+<td>미확인</td>
+<td>보육교사 지원, 부모 상담·교육, 장난감 도서관</td>
+<td>유지</td>
+</tr>
+</tbody>
+</table></div>
+<h4>②-2 지역아동센터 (20개소) — 2026.5.22 공공데이터 기준</h4>
+<div class="tw"><table class="wide idx org">
+<thead>
+<tr>
+<th style="text-align: right;">연번</th>
+<th>기관명</th>
+<th>유형</th>
+<th>주소</th>
+<th>동</th>
+<th>연락처</th>
+<th>정원·규모</th>
+<th>기능·특징</th>
+<th>2026 상태·변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">18</td>
+<td>강북구 공립지역아동센터</td>
+<td>지역아동센터</td>
+<td>도봉로96다길 15</td>
+<td>번1동</td>
+<td>02-900-1987</td>
+<td>30명</td>
+<td>돌봄·학습·급식</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>울림 독립문지역아동센터</td>
+<td>지역아동센터</td>
+<td>덕릉로40길 14 3층</td>
+<td>번2동</td>
+<td>02-994-3152</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>명칭변경(운영주체 표기, 울림사회적협동조합)</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>아름다운 땅 지역아동센터</td>
+<td>지역아동센터</td>
+<td>오현로 194 덕수빌딩 3층</td>
+<td>번2동</td>
+<td>02-986-9090</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td>우리지역아동센터</td>
+<td>지역아동센터</td>
+<td>오현로31길 21 2층</td>
+<td>번2동</td>
+<td>02-980-6625</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td>삼동 지역아동센터</td>
+<td>지역아동센터</td>
+<td>한천로105길 24 주공 201-212</td>
+<td>번3동</td>
+<td>02-984-3886</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td>지역아동센터 사랑의공부방</td>
+<td>지역아동센터</td>
+<td>한천로105길 33 유치원상가 3층</td>
+<td>번3동</td>
+<td>02-987-4988</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td>울림 꾸러기지역아동센터</td>
+<td>지역아동센터</td>
+<td>도봉로28나길 7 1층</td>
+<td>송중동</td>
+<td>070-8833-7721</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>명칭변경(운영주체 표기)</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td>동산비젼스쿨 지역아동센터</td>
+<td>지역아동센터</td>
+<td>오현로 10 3층</td>
+<td>송중동</td>
+<td>02-945-5240</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td>송중동 지역아동센터</td>
+<td>지역아동센터</td>
+<td>오패산로31길 14</td>
+<td>송중동</td>
+<td>02-988-1255</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td>돌산공부방 지역아동센터</td>
+<td>지역아동센터</td>
+<td>솔샘로 272 3층</td>
+<td>송천동</td>
+<td>02-986-2882</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>유지 — 송천동 3→1</td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td>송천동 지역아동센터</td>
+<td>지역아동센터</td>
+<td>삼양로 246(미아동)</td>
+<td>삼양동</td>
+<td>02-984-2237</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>이전 (솔샘로 271→삼양로 246)</td>
+</tr>
+<tr>
+<td style="text-align: right;">29</td>
+<td>울림 하늘씨앗지역아동센터</td>
+<td>지역아동센터</td>
+<td>삼양로 246 삼양상가 3층</td>
+<td>삼양동</td>
+<td>02-981-7891</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>명칭변경(운영주체 표기)</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td>희망의집 지역아동센터</td>
+<td>지역아동센터</td>
+<td>삼양로 280-1 강북노인회관 2층</td>
+<td>수유1동</td>
+<td>02-981-4422</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td>강북지역아동센터</td>
+<td>지역아동센터</td>
+<td>삼양로118길 27 주님의교회 3층</td>
+<td>수유2동</td>
+<td>070-7404-1747</td>
+<td>19명</td>
+<td>돌봄·학습·급식</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td>나욧지역아동센터</td>
+<td>지역아동센터</td>
+<td>삼각산로 157</td>
+<td>수유2동</td>
+<td>02-994-1318</td>
+<td>39명</td>
+<td>방과후 돌봄·학습·급식, 키움센터 6호점 위탁법인</td>
+<td>유지 (명칭 '나욧')</td>
+</tr>
+<tr>
+<td style="text-align: right;">33</td>
+<td>마을 속 작은학교</td>
+<td>지역아동센터</td>
+<td>삼양로118길 33</td>
+<td>수유2동</td>
+<td>02-903-6678</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>이전 (노해로23길 32→)</td>
+</tr>
+<tr>
+<td style="text-align: right;">34</td>
+<td>울림 산지역아동센터</td>
+<td>지역아동센터</td>
+<td>삼각산로 134 3층</td>
+<td>수유3동</td>
+<td>02-905-8432</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>명칭변경(운영주체 표기)</td>
+</tr>
+<tr>
+<td style="text-align: right;">35</td>
+<td>서라벌 지역아동센터</td>
+<td>지역아동센터</td>
+<td>삼양로 617 3층</td>
+<td>우이동</td>
+<td>02-998-5621</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">36</td>
+<td>늘품 지역아동센터</td>
+<td>지역아동센터</td>
+<td>인수봉로77길 7</td>
+<td>인수동</td>
+<td>미확인</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td><strong>신설</strong> (2026 목록 신규)</td>
+</tr>
+<tr>
+<td style="text-align: right;">37</td>
+<td>으뜸지역아동센터</td>
+<td>지역아동센터</td>
+<td>4.19로 23 나동 2호</td>
+<td>인수동</td>
+<td>02-918-0865</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>유지</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>2026년 5월 공공데이터에서 확인되지 않은 3곳 — 폐소 단정 불가, 구청 확인 필요</strong></p>
+<div class="tw"><table class="wide idx org">
+<thead>
+<tr>
+<th style="text-align: right;">연번</th>
+<th>기관명</th>
+<th>유형</th>
+<th>주소</th>
+<th>동</th>
+<th>연락처</th>
+<th>정원·규모</th>
+<th>기능·특징</th>
+<th>2026 상태·변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">38</td>
+<td>성심중앙지역아동센터</td>
+<td>지역아동센터</td>
+<td>삼양로117길 58 2층</td>
+<td>인수동</td>
+<td>02-993-0191</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>확인 필요 (2026.5 목록 미등재)</td>
+</tr>
+<tr>
+<td style="text-align: right;">39</td>
+<td>옹달샘지역아동센터</td>
+<td>지역아동센터</td>
+<td>삼각산로 98 2층</td>
+<td>인수동</td>
+<td>02-991-2458</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>확인 필요 (2026.5 목록 미등재)</td>
+</tr>
+<tr>
+<td style="text-align: right;">40</td>
+<td>사랑의지역아동센터</td>
+<td>지역아동센터</td>
+<td>삼양로20길 53 2층</td>
+<td>송천동</td>
+<td>02-986-5788</td>
+<td>미확인</td>
+<td>돌봄·학습·급식</td>
+<td>확인 필요 (2026.5 목록 미등재)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>②-3 초등 돌봄·방과후 — 우리동네키움센터 8곳</h4>
+<div class="tw"><table class="wide idx org">
+<thead>
+<tr>
+<th style="text-align: right;">연번</th>
+<th>기관명</th>
+<th>유형</th>
+<th>주소</th>
+<th>동</th>
+<th>연락처</th>
+<th>정원·규모</th>
+<th>기능·특징</th>
+<th>2026 상태·변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">41</td>
+<td>강북구 1호점 우리동네키움센터(융합형)</td>
+<td>초등 돌봄</td>
+<td>삼양로136길 30 지상2~3층(다올자리)</td>
+<td>수유2동</td>
+<td>02-993-1318</td>
+<td>정기 30명</td>
+<td>학기 13~20시·방학 8~20시, 토요일 운영</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">42</td>
+<td>강북구 2호점 우리동네키움센터</td>
+<td>초등 돌봄</td>
+<td>인수봉로48길 11-3 1층</td>
+<td>인수동</td>
+<td>02-903-1388</td>
+<td>정기 20명</td>
+<td>학기 13~20시·방학 9~20시</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">43</td>
+<td>강북구 3호점 우리동네키움센터(융합형)</td>
+<td>초등 돌봄</td>
+<td>인수봉로6길 39 지하1~지상2층</td>
+<td>삼양동</td>
+<td>02-989-9285</td>
+<td>정기 30명</td>
+<td>학기 13~20시·방학 8~20시, 토요일 운영(삼양동청소년아지트와 같은 건물)</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">44</td>
+<td>강북구 4호점 우리동네키움센터</td>
+<td>초등 돌봄</td>
+<td>인수봉로 130-5 지상2층</td>
+<td>수유1동</td>
+<td>02-983-9528</td>
+<td>정기 20명</td>
+<td>학기 13~20시·방학 9~20시(수유동 청소년 문화센터와 같은 건물)</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">45</td>
+<td>강북구 5호점 우리동네키움센터</td>
+<td>초등 돌봄</td>
+<td>도봉로34길 43-13 지상1~2층</td>
+<td>송중동</td>
+<td>02-988-1101</td>
+<td>정기 20명</td>
+<td>학기 13~20시·방학 9~20시</td>
+<td>유지 — 민간 안내 자료에 도봉로34길 66으로 표기된 사례 있음</td>
+</tr>
+<tr>
+<td style="text-align: right;">46</td>
+<td>강북구 6호점 우리동네키움센터(융합형)</td>
+<td>초등 돌봄</td>
+<td>삼양로19길 102 지상1층(삼각산아이원프러스)</td>
+<td>삼각산동</td>
+<td>02-988-1318</td>
+<td>정기 36명+일시 6명</td>
+<td>학기·방학 7~22시, 토요일 운영, 야간연장돌봄(2026.1~)</td>
+<td>유지 (2022.12.14 개소, 2024.3 정원 변경)</td>
+</tr>
+<tr>
+<td style="text-align: right;">47</td>
+<td>강북구 7호점 우리동네키움센터</td>
+<td>초등 돌봄</td>
+<td>인수봉로57길 16 3~4층</td>
+<td>인수동</td>
+<td>02-6223-0272</td>
+<td>정기 25명</td>
+<td>학기 13~19시·방학 9~19시</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">48</td>
+<td>강북구 8호점 우리동네키움센터</td>
+<td>초등 돌봄</td>
+<td>한천로943-1 1~2층</td>
+<td>번2동</td>
+<td>02-981-2221</td>
+<td>정기 20명</td>
+<td>학기 13~20시·방학 9~20시</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">49</td>
+<td>청소년방과후아카데미 난나</td>
+<td>청소년 방과후 돌봄</td>
+<td>4.19로 74</td>
+<td>우이동</td>
+<td>02-6715-6655</td>
+<td>정원 40명(초5~6)</td>
+<td>학습·활동·급식·귀가 지원</td>
+<td>유지</td>
+</tr>
+</tbody>
+</table></div>
+<p>※ 삼각산동은 키움센터 6호점이 삼양로19길 102(삼각산아이원프러스)에 있어 <strong>초등 돌봄 접점이 0은 아니지만</strong>, 지역아동센터·복지관은 0입니다. 미아동에는 지역아동센터·복지관·청소년시설이 모두 0입니다(키움센터는 인접한 삼양로19길 102의 6호점이 가장 가깝습니다).</p>
+<h3>2-3. ③ 교육지원·Wee·교육복지 — 15곳 (+ 동별 새마을문고 13개관)</h3>
+<p><strong>여기에 무엇이 있고, 무엇이 없는가.</strong> 학교 안에는 <strong>삼중 접점</strong>(강북Wee센터·강북교육복지센터·성북강북교육지원청 학생맞춤협력과)이 있고, 학교 밖에는 꿈드림·상담복지센터가 있습니다. <strong>문제는 그 사이에 공식 의뢰 양식이 없다는 것</strong>입니다. 권역도 갈려 있습니다 — 교육복지센터는 삼양동(미아·삼양권), Wee센터는 수유동(수유·번동권)입니다.</p>
+<h4>③-1 학교 안 지원·교육복지·대안교육</h4>
+<div class="tw"><table class="wide idx org">
+<thead>
+<tr>
+<th style="text-align: right;">연번</th>
+<th>기관명</th>
+<th>유형</th>
+<th>주소</th>
+<th>동</th>
+<th>연락처</th>
+<th>정원·규모</th>
+<th>기능·특징</th>
+<th>2026 상태·변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">50</td>
+<td>강북교육복지센터</td>
+<td>지역교육복지센터</td>
+<td>솔매로 69 삼양동주민센터 3층</td>
+<td>삼양동</td>
+<td>02-987-9160~1</td>
+<td>미확인</td>
+<td>교육복지우선지원사업·통합지원팀, 드림스타트와 같은 건물</td>
+<td>이전 + <strong>수탁법인 변경</strong> (도깨비→(사)열린사회시민연합 북부시민회, 2025.1.1~2027.12.31)</td>
+</tr>
+<tr>
+<td style="text-align: right;">51</td>
+<td>강북Wee센터</td>
+<td>Wee센터(구 단위)</td>
+<td>인수봉로37길 40 수유중학교 정보관 1층</td>
+<td>수유1동</td>
+<td>02-6746-1901</td>
+<td>관내 초·중·고 34개교 담당</td>
+<td>상담·치료 연계, 학교폭력 가·피해 상담, 보호자 특별교육</td>
+<td><strong>신설</strong> (성북·강북 공동 → 강북 전담 분리)</td>
+</tr>
+<tr>
+<td style="text-align: right;">52</td>
+<td>성북강북교육지원청 학생맞춤협력과</td>
+<td>학생맞춤통합지원 총괄</td>
+<td>성북구 종암로 208</td>
+<td>관외</td>
+<td>미확인(학맞통 Sen콜 1688-3651)</td>
+<td>—</td>
+<td>2026.3.1 학생맞춤통합지원법 전면 시행에 따른 지역센터 기능</td>
+<td>유지 — 강북구의 실질 창구</td>
+</tr>
+<tr>
+<td style="text-align: right;">53</td>
+<td>성북강북Wee센터</td>
+<td>Wee센터(성북)</td>
+<td>성북구 종암로 208 3층</td>
+<td>관외</td>
+<td>02-917-7887</td>
+<td>—</td>
+<td>성북구 관할 상담·치료</td>
+<td>유지 — 분리 후 성북 전담</td>
+</tr>
+<tr>
+<td style="text-align: right;">54</td>
+<td>강북교육지원센터 도깨비·도깨비학교</td>
+<td>위탁형 대안교육</td>
+<td>삼각산로 104-1 2층</td>
+<td>인수동</td>
+<td>02-987-5614</td>
+<td>미확인</td>
+<td>대안교실, 징검다리 거점공간</td>
+<td>유지 추정 — 교육복지센터와 별개 시설</td>
+</tr>
+<tr>
+<td style="text-align: right;">55</td>
+<td>달꿈예술학교</td>
+<td>대안학교(기독예술)</td>
+<td>도봉로30길 41</td>
+<td>송천동</td>
+<td>미확인</td>
+<td>미확인</td>
+<td>예술 대안교육</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">56</td>
+<td>삼각산재미난학교</td>
+<td>대안학교(초등)</td>
+<td>4.19로8길 7-22</td>
+<td>우이동</td>
+<td>02-995-2277</td>
+<td>미확인</td>
+<td>초등 대안교육</td>
+<td>유지 추정</td>
+</tr>
+</tbody>
+</table></div>
+<h4>③-2 구립도서관 — 7개관(폐관 1 포함)</h4>
+<div class="tw"><table class="wide idx org">
+<thead>
+<tr>
+<th style="text-align: right;">연번</th>
+<th>기관명</th>
+<th>유형</th>
+<th>주소</th>
+<th>동</th>
+<th>연락처</th>
+<th>정원·규모</th>
+<th>기능·특징</th>
+<th>2026 상태·변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">57</td>
+<td>강북문화정보도서관</td>
+<td>구립도서관(거점)</td>
+<td>오현로 145</td>
+<td>번3동</td>
+<td>02-944-3100</td>
+<td>—</td>
+<td>종합·초등·새싹자료실, 전자정보실</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">58</td>
+<td>강북청소년문화정보도서관</td>
+<td>구립도서관(청소년)</td>
+<td>삼양로54길 68</td>
+<td>송천동</td>
+<td>02-944-3140</td>
+<td>—</td>
+<td>청소년 자료·열람·문화강좌</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">59</td>
+<td>미아문화정보도서관</td>
+<td>구립도서관</td>
+<td>솔매로49길 14 미아동복합청사</td>
+<td>미아동</td>
+<td>02-944-3180</td>
+<td>—</td>
+<td>자료열람</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">60</td>
+<td>솔샘문화정보도서관</td>
+<td>구립도서관</td>
+<td>솔샘로 177</td>
+<td>삼양동</td>
+<td>02-944-3150</td>
+<td>—</td>
+<td>자료열람</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">61</td>
+<td>수유문화정보도서관</td>
+<td>구립도서관</td>
+<td>삼양로 299 수유동복합청사</td>
+<td>수유1동</td>
+<td>02-944-3170</td>
+<td>—</td>
+<td>자료열람</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">62</td>
+<td>번동U-도서관</td>
+<td>구립도서관(무인)</td>
+<td>오현로21길 84 3층</td>
+<td>번3동</td>
+<td>02-944-3131</td>
+<td>—</td>
+<td>무인 자동화 도서관</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">63</td>
+<td>삼각산어린이도서관</td>
+<td>구립도서관(어린이)</td>
+<td>삼양로19길 34</td>
+<td>삼각산동</td>
+<td>02-944-3190</td>
+<td>—</td>
+<td>어린이 자료·프로그램</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td>송중문화정보도서관</td>
+<td>구립도서관</td>
+<td>도봉로20나길 6</td>
+<td>송중동</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>폐지 (2025.9.30)</strong> — 구립 8→7개관, 송중동 문고는 주민센터 3층으로 이동</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2-4. ④ 복지관·가족센터·정신건강·보건 — 24곳</h3>
+<p><strong>여기에 무엇이 있고, 무엇이 없는가.</strong> 종합사회복지관 4곳이 번동권에 3곳 몰려 있고, 구 단위 7종 접점(가족·정신건강·중독·보건)이 모두 있습니다. <strong>이 4곳과 3곳(번동)이 청소년 야간·주말 접점으로 열릴 수 있는 여지가 가장 큰데</strong>, 법상 이미 '청소년이용시설'이면서도 청소년 전담 인력·프로그램은 없습니다.</p>
+<h4>④-1 종합사회복지관·복지센터·가족센터</h4>
+<div class="tw"><table class="wide idx org">
+<thead>
+<tr>
+<th style="text-align: right;">연번</th>
+<th>기관명</th>
+<th>유형</th>
+<th>주소</th>
+<th>동</th>
+<th>연락처</th>
+<th>정원·규모</th>
+<th>기능·특징</th>
+<th>2026 상태·변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">65</td>
+<td>구세군강북종합사회복지관</td>
+<td>종합사회복지관</td>
+<td>인수봉로20가길 24</td>
+<td>삼양동</td>
+<td>02-984-2811</td>
+<td>—</td>
+<td>지역복지·사례관리·아동·가족 프로그램</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">66</td>
+<td>북서울종합사회복지관</td>
+<td>종합사회복지관</td>
+<td>한천로105길 24 번동주공2단지 202동 2층</td>
+<td>번3동</td>
+<td>02-987-5077</td>
+<td>—</td>
+<td>지역복지·아동·가족 프로그램</td>
+<td><strong>명칭변경</strong> (2024.1.9 번동2단지→북서울)</td>
+</tr>
+<tr>
+<td style="text-align: right;">67</td>
+<td>꿈의숲종합사회복지관</td>
+<td>종합사회복지관</td>
+<td>오현로 208 번동주공3단지 302동</td>
+<td>번3동</td>
+<td>02-984-6777~8</td>
+<td>—</td>
+<td>지역복지·아동·가족 프로그램</td>
+<td><strong>명칭변경</strong> (번동3단지→꿈의숲)</td>
+</tr>
+<tr>
+<td style="text-align: right;">68</td>
+<td>번오마을종합사회복지관</td>
+<td>종합사회복지관</td>
+<td>한천로115길 20</td>
+<td>번2동</td>
+<td>070-4333-1114</td>
+<td>—</td>
+<td>지역복지·아동·가족 프로그램</td>
+<td><strong>명칭변경</strong> (번동5단지→번오마을)</td>
+</tr>
+<tr>
+<td style="text-align: right;">69</td>
+<td>삼양동종합복지센터</td>
+<td>복지·문화 복합시설</td>
+<td>삼양로47길 9</td>
+<td>삼양동</td>
+<td>02-945-1305</td>
+<td>—</td>
+<td>복지·문화 프로그램, 2층 '왁자지껄 도서관' 재개관(2026.10.21)</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">70</td>
+<td>강북장애인종합복지관</td>
+<td>장애인 복지관</td>
+<td>오현로 189</td>
+<td>번2동</td>
+<td>02-989-4214~8</td>
+<td>—</td>
+<td>장애 아동·청소년 재활·교육·가족지원</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">71</td>
+<td>강북구가족센터</td>
+<td>가족센터</td>
+<td>한천로129길 6</td>
+<td>번1동</td>
+<td>02-987-2567</td>
+<td>—</td>
+<td>가족상담·다문화·공동육아나눔터, <strong>이주배경가족 맞춤형 통합지원 시범사업(2026.1.28)</strong></td>
+<td><strong>명칭변경</strong> (2022년~ 건강가정·다문화가족지원센터→가족센터, 주소 동일)</td>
+</tr>
+<tr>
+<td style="text-align: right;">72</td>
+<td>(사)강북주거복지센터</td>
+<td>주거복지</td>
+<td>도봉로315 에피소드수유 838 4층 407호(일부 목록 삼양로25길 34)</td>
+<td>수유1동</td>
+<td>02-980-4808</td>
+<td>—</td>
+<td>주거상담·주거상향·긴급주거비(LH·서울시 운영기관)</td>
+<td>유지 — 자료마다 주소 상이, 방문 전 전화 확인</td>
+</tr>
+</tbody>
+</table></div>
+<h4>④-2 정신건강·보건·상담·심리치료</h4>
+<div class="tw"><table class="wide idx org">
+<thead>
+<tr>
+<th style="text-align: right;">연번</th>
+<th>기관명</th>
+<th>유형</th>
+<th>주소</th>
+<th>동</th>
+<th>연락처</th>
+<th>정원·규모</th>
+<th>기능·특징</th>
+<th>2026 상태·변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">73</td>
+<td>강북구정신건강복지센터</td>
+<td>정신건강복지센터</td>
+<td>삼양로19길 154 삼각산보건지소 3층</td>
+<td>삼각산동</td>
+<td>02-985-0222</td>
+<td>—</td>
+<td>아동·청소년 정신건강 상담, 자살예방, 생명존중</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">74</td>
+<td>강북구중독관리통합지원센터</td>
+<td>중독관리통합지원센터</td>
+<td>삼양로19길 154 삼각산보건지소 2층</td>
+<td>삼각산동</td>
+<td>02-989-9223~4</td>
+<td>—</td>
+<td>알코올·도박·인터넷 중독 상담(서울 4개 구에만 있는 시설)</td>
+<td><strong>이전</strong> (삼양로 335-1→)</td>
+</tr>
+<tr>
+<td style="text-align: right;">75</td>
+<td>푸른존</td>
+<td>청소년 정신보건시설(서울시)</td>
+<td>도봉로66길 35 1층</td>
+<td>번1동</td>
+<td>02-944-5811~7</td>
+<td>미확인</td>
+<td>청소년 정신건강 상담·치료 연계</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">76</td>
+<td>시립인터넷중독예방상담센터 강북사무소(강북아이윌)</td>
+<td>인터넷·스마트폰 과의존 상담</td>
+<td>삼각산로 158 송림빌딩 5·6층</td>
+<td>인수동</td>
+<td>02-912-6410</td>
+<td>미확인</td>
+<td>과의존 예방·상담·치유 프로그램</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">77</td>
+<td>강북구보건소</td>
+<td>보건소</td>
+<td>한천로 897</td>
+<td>번2동</td>
+<td>02-901-7600</td>
+<td>—</td>
+<td>모자보건·예방접종·건강증진</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">78</td>
+<td>삼각산보건지소</td>
+<td>보건지소</td>
+<td>삼양로19길 154</td>
+<td>미아동</td>
+<td>02-901-2252</td>
+<td>—</td>
+<td>건강증진·어린이 건강체험관</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">79</td>
+<td>수유보건지소</td>
+<td>보건지소</td>
+<td>삼양로 335-1</td>
+<td>수유1동</td>
+<td>미확인</td>
+<td>—</td>
+<td>건강증진·대사증후군 상담</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">80</td>
+<td>서울사이버대학교 심리상담센터</td>
+<td>대학 부설 상담</td>
+<td>도봉로66길 35 1층</td>
+<td>번1동</td>
+<td>02-944-5800</td>
+<td>—</td>
+<td>심리상담·검사</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">81</td>
+<td>굿씨상담센터</td>
+<td>민간 상담</td>
+<td>도봉로 328 가든타워 1108호</td>
+<td>번1동</td>
+<td>02-908-0977</td>
+<td>—</td>
+<td>아동·청소년 상담</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">82</td>
+<td>나우예술심리연구소</td>
+<td>민간 상담</td>
+<td>삼각산로 78 경심빌딩 2층</td>
+<td>인수동</td>
+<td>070-8635-4898</td>
+<td>—</td>
+<td>예술심리 상담</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">83</td>
+<td>늘해랑인지심리연구소</td>
+<td>민간 상담</td>
+<td>도봉로 170</td>
+<td>미아동</td>
+<td>02-995-7857</td>
+<td>—</td>
+<td>인지·심리 검사·상담</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">84</td>
+<td>함께가자아동발달센터</td>
+<td>민간 발달지원</td>
+<td>한천로1108-1 은승빌딩 4층</td>
+<td>수유2동</td>
+<td>02-6326-7575</td>
+<td>—</td>
+<td>아동 발달·언어·놀이치료</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">85</td>
+<td>해든마음돌봄사회적협동조합</td>
+<td>사회적협동조합 상담</td>
+<td>수유로17길 18 경일빌라 402호</td>
+<td>수유3동</td>
+<td>02-6219-7942</td>
+<td>—</td>
+<td>심리·돌봄 서비스</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">86</td>
+<td>학교폭력피해자가족협의회</td>
+<td>피해자 지원단체</td>
+<td>오패산로 135 2층</td>
+<td>번1동</td>
+<td>02-582-8116</td>
+<td>—</td>
+<td>학교폭력 피해 학생·가족 지원</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">87</td>
+<td>한국피해자지원협회 서울북부지부</td>
+<td>피해자 지원단체</td>
+<td>도봉로 328 가든타워 1108호</td>
+<td>번1동</td>
+<td>02-908-0977</td>
+<td>—</td>
+<td>범죄·학교폭력 피해자 법률·심리 지원</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">88</td>
+<td>KT&amp;G복지재단 북부복지센터</td>
+<td>민간 복지재단</td>
+<td>수유로 50 젬스톤타워 3층</td>
+<td>수유1동</td>
+<td>02-983-1172~3</td>
+<td>—</td>
+<td>저소득 아동·청소년 지원사업</td>
+<td>유지 추정</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2-5. ⑤ 청년·주거·일자리·민간·인접구 협력자원 — 33곳</h3>
+<p><strong>여기에 무엇이 있고, 무엇이 없는가.</strong> 19~24세의 '일'과 '집'을 맡을 자원이 구 안에 있습니다 — 청년창업마루(청년도전지원사업 운영기관), 청년일자리센터, 강북주거복지센터, 강북지역자활센터. 그리고 <strong>바로 옆 도봉구에 서울시립청소년자립지원관(남 8·여 7)</strong> 이 있습니다. <strong>없는 것은 이 자원으로 청소년을 보내는 경로</strong>입니다(§4 제안 4).</p>
+<h4>⑤-1 청년·일자리·주거</h4>
+<div class="tw"><table class="wide idx org">
+<thead>
+<tr>
+<th style="text-align: right;">연번</th>
+<th>기관명</th>
+<th>유형</th>
+<th>주소</th>
+<th>동</th>
+<th>연락처</th>
+<th>정원·규모</th>
+<th>기능·특징</th>
+<th>2026 상태·변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">89</td>
+<td>청년창업마루</td>
+<td>청년 창업·일자리</td>
+<td>노해로23길 123</td>
+<td>미확인</td>
+<td>미확인</td>
+<td>상주 운영 9명</td>
+<td>창업지원, <strong>고용노동부 '청년도전 지원사업' 운영기관</strong></td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">90</td>
+<td>청년일자리센터</td>
+<td>청년 취업지원</td>
+<td>덕릉로28길 28 아르테가 수유 2층</td>
+<td>미아동</td>
+<td>02-6227-3200~3</td>
+<td>약 174㎡(1인가구지원센터와 함께)</td>
+<td>진로탐색·취업상담·역량강화</td>
+<td><strong>신설</strong> (2024.4.23 개소)</td>
+</tr>
+<tr>
+<td style="text-align: right;">91</td>
+<td>1인가구지원센터</td>
+<td>1인가구 지원</td>
+<td>덕릉로28길 28 아르테가 수유 2층</td>
+<td>미아동</td>
+<td>02-6227-3200</td>
+<td>〃</td>
+<td>1인가구 상담·생활지원·관계망</td>
+<td><strong>신설</strong> (2024.4.23 개소)</td>
+</tr>
+<tr>
+<td style="text-align: right;">92</td>
+<td>희망일자리 플랫폼</td>
+<td>사회적 일자리</td>
+<td>삼양로64길 32-20</td>
+<td>미확인</td>
+<td>미확인</td>
+<td>미확인</td>
+<td>도시락 제조·배달 등 취업취약계층 일자리</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">93</td>
+<td>스마트팜</td>
+<td>청년·도시농업 일자리</td>
+<td>번동 410-5</td>
+<td>번동</td>
+<td>미확인</td>
+<td>미확인</td>
+<td>스마트팜 운영·교육</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">94</td>
+<td>강북지역자활센터</td>
+<td>자활사업</td>
+<td>덕릉로 46 3층</td>
+<td>수유1동</td>
+<td>02-982-1414</td>
+<td>—</td>
+<td>자활근로·자립 지원</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">95</td>
+<td>사회적협동조합 강북나눔돌봄센터</td>
+<td>사회적협동조합</td>
+<td>덕릉로 46 3층</td>
+<td>수유1동</td>
+<td>02-984-1416~7</td>
+<td>—</td>
+<td>돌봄 인력·서비스</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">96</td>
+<td>강북구여성인력개발센터</td>
+<td>여성 직업교육</td>
+<td>덕릉로 108 현웅빌딩 3층</td>
+<td>수유1동</td>
+<td>02-980-2377</td>
+<td>—</td>
+<td>직업교육·취업지원·새일센터 기능</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">97</td>
+<td>강북구사회적경제통합지원센터</td>
+<td>사회적경제</td>
+<td>인수봉로 159 한신대 만우기념관 3층</td>
+<td>인수동</td>
+<td>02-994-8283</td>
+<td>—</td>
+<td>사회적기업·협동조합 지원, 청년 일경험 연계 여지</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">98</td>
+<td>강북구마을생태계조성지원단</td>
+<td>마을공동체</td>
+<td>인수봉로 159</td>
+<td>인수동</td>
+<td>070-7525-4361</td>
+<td>—</td>
+<td>마을공동체 사업 지원</td>
+<td>유지 추정</td>
+</tr>
+</tbody>
+</table></div>
+<h4>⑤-2 비영리민간단체·청소년단체·대학</h4>
+<div class="tw"><table class="wide idx org">
+<thead>
+<tr>
+<th style="text-align: right;">연번</th>
+<th>기관명</th>
+<th>유형</th>
+<th>주소</th>
+<th>동</th>
+<th>연락처</th>
+<th>정원·규모</th>
+<th>기능·특징</th>
+<th>2026 상태·변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">99</td>
+<td>(사)강북나눔연대</td>
+<td>비영리민간단체</td>
+<td>오현로 31 102호</td>
+<td>번2동</td>
+<td>070-7646-0093</td>
+<td>—</td>
+<td>나눔·복지 연계</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td>(사)녹색마을사람들</td>
+<td>비영리민간단체</td>
+<td>삼양로79길 19-3</td>
+<td>수유1동</td>
+<td>02-903-6604</td>
+<td>—</td>
+<td>마을·환경·아동 활동</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">101</td>
+<td>두루두루배움터(작은도서관 두루)</td>
+<td>비영리민간단체</td>
+<td>삼양로73길 23</td>
+<td>삼양동</td>
+<td>02-945-0239</td>
+<td>—</td>
+<td>배움터·작은도서관</td>
+<td>주소 변경 (삼양로68가길 20→)</td>
+</tr>
+<tr>
+<td style="text-align: right;">102</td>
+<td>삼각산재미난마을</td>
+<td>비영리민간단체</td>
+<td>4.19로8길 7-22</td>
+<td>우이동</td>
+<td>02-995-2277</td>
+<td>—</td>
+<td>마을교육공동체</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">103</td>
+<td>(사)삼양주민연대</td>
+<td>비영리민간단체</td>
+<td>삼양로35길 34</td>
+<td>삼양동</td>
+<td>02-980-4807</td>
+<td>—</td>
+<td>주민자치·복지 연계</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">104</td>
+<td>(사)아름다운생명사랑</td>
+<td>비영리민간단체</td>
+<td>인수봉로55가길 16-15 202호</td>
+<td>인수동</td>
+<td>02-6080-5798</td>
+<td>—</td>
+<td>생명존중·자살예방 활동</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">105</td>
+<td>(사)열린사회시민연합 북부시민회</td>
+<td>비영리민간단체</td>
+<td>삼양로37길 10</td>
+<td>삼양동</td>
+<td>02-987-2304</td>
+<td>—</td>
+<td><strong>강북교육복지센터 수탁법인</strong>(2025.1.1~2027.12.31)</td>
+<td>유지 추정 — 수탁법인으로 역할 확대</td>
+</tr>
+<tr>
+<td style="text-align: right;">106</td>
+<td>대한교육극단협회</td>
+<td>비영리민간단체</td>
+<td>한천로123길 52</td>
+<td>번1동</td>
+<td>02-991-9111</td>
+<td>—</td>
+<td>교육극·청소년 문화예술</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">107</td>
+<td>문화예술커뮤니티 동네형들</td>
+<td>비영리민간단체</td>
+<td>한천로 1163 2층</td>
+<td>수유2동</td>
+<td>070-8249-6350</td>
+<td>—</td>
+<td>문화예술 교육</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">108</td>
+<td>맘드림</td>
+<td>비영리민간단체</td>
+<td>덕릉로30길 81</td>
+<td>미아동</td>
+<td>010-2337-0744</td>
+<td>—</td>
+<td>아동·가족 지원</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">109</td>
+<td>극단진동(마을극장 수유리)</td>
+<td>비영리민간단체</td>
+<td>삼각산로 108 지층</td>
+<td>인수동</td>
+<td>070-8183-7466</td>
+<td>—</td>
+<td>마을극장·청소년 연극</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">110</td>
+<td>협동조합 함께웃는가게</td>
+<td>협동조합</td>
+<td>삼양로 424 1층 9호</td>
+<td>수유2동</td>
+<td>02-993-8859</td>
+<td>—</td>
+<td>사회적경제·돌봄</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">111</td>
+<td>(사)함께가는강북장애인부모회</td>
+<td>비영리민간단체</td>
+<td>삼양로 424 1층 9호</td>
+<td>수유2동</td>
+<td>02-993-8859</td>
+<td>—</td>
+<td>장애 아동·청소년 가족 지원</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">112</td>
+<td>나그네다문화센터</td>
+<td>다문화 지원</td>
+<td>4.19로 16</td>
+<td>우이동</td>
+<td>02-6465-8300</td>
+<td>—</td>
+<td>이주배경 가족·청소년 지원</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">113</td>
+<td>품 청소년문화공동체</td>
+<td>청소년단체</td>
+<td>삼양로163길 14 3층</td>
+<td>우이동</td>
+<td>02-999-9887</td>
+<td>—</td>
+<td>청소년 문화·활동 프로그램</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">114</td>
+<td>월드유스비전서울강북지회</td>
+<td>청소년단체</td>
+<td>도봉로 166 한일빌딩 404호</td>
+<td>송천동</td>
+<td>070-7773-9599</td>
+<td>—</td>
+<td>청소년 국제교류·봉사</td>
+<td>유지 추정</td>
+</tr>
+<tr>
+<td style="text-align: right;">115</td>
+<td>서울사이버대학교</td>
+<td>대학(사회복지·심리상담)</td>
+<td>솔매로49길 60</td>
+<td>미아동</td>
+<td>02-944-5000</td>
+<td>—</td>
+<td>사회복지·심리상담 학부, 실습·자원봉사 연계</td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">116</td>
+<td>성신여자대학교 미아운정그린캠퍼스</td>
+<td>대학</td>
+<td>도봉로76가길 55</td>
+<td>송중동</td>
+<td>02-920-7870</td>
+<td>—</td>
+<td><strong>강북구가족센터 위탁운영기관</strong></td>
+<td>유지</td>
+</tr>
+<tr>
+<td style="text-align: right;">117</td>
+<td>한신대학교 신학대학원</td>
+<td>대학원</td>
+<td>인수봉로 159</td>
+<td>인수동</td>
+<td>02-2125-0114</td>
+<td>—</td>
+<td>사회복지·청소년 실습 자원</td>
+<td>유지</td>
+</tr>
+</tbody>
+</table></div>
+<h4>⑤-3 인접구·권역 협력자원 — 구 밖에 있지만 강북구가 쓰는 자원</h4>
+<div class="tw"><table class="wide idx org">
+<thead>
+<tr>
+<th style="text-align: right;">연번</th>
+<th>기관명</th>
+<th>유형</th>
+<th>주소</th>
+<th>동</th>
+<th>연락처</th>
+<th>정원·규모</th>
+<th>기능·특징</th>
+<th>2026 상태·변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">118</td>
+<td>서울시립청소년자립지원관(혼합형)</td>
+<td>청소년자립지원관</td>
+<td>도봉구 시루봉로15길 93(대원리츠빌 102동)</td>
+<td>관외</td>
+<td>02-6959-5012</td>
+<td>입학정원 남 8·여 7</td>
+<td>15~24세 자립 지원, 생활관 입소 또는 독립가구 월세·생계 지원, 1년+최대 2년, <strong>기관 추천서 필수</strong></td>
+<td>유지 (2019.12.26 개관)</td>
+</tr>
+<tr>
+<td style="text-align: right;">119</td>
+<td>서울특별시립망우여자단기청소년쉼터</td>
+<td>단기청소년쉼터(여자)</td>
+<td>중랑구</td>
+<td>관외</td>
+<td>미확인</td>
+<td>정원 20명(여자)</td>
+<td>9~24세 여자, 3개월 이내(최장 9개월)</td>
+<td>유지 — 강북구 여자 청소년 최근접 대안(6~7km)</td>
+</tr>
+<tr>
+<td style="text-align: right;">120</td>
+<td>서울시립은평여자중장기청소년쉼터</td>
+<td>중장기청소년쉼터(여자)</td>
+<td>은평구</td>
+<td>관외</td>
+<td>미확인</td>
+<td>정원 10명(여자)</td>
+<td>9~24세 여자, 최장 4년</td>
+<td>유지 — 두 번째 대안(6km 안팎)</td>
+</tr>
+<tr>
+<td style="text-align: right;">121</td>
+<td>도봉주거안심종합센터 주거상담소</td>
+<td>주거상담</td>
+<td>도봉구</td>
+<td>관외</td>
+<td>02-6098-1200</td>
+<td>—</td>
+<td>주거상담·긴급지원</td>
+<td>유지</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>인접구 자원을 쓸 때의 주의 두 가지</strong></p>
+<ol>
+<li><strong>자립지원관은 '추천서'가 있어야 합니다.</strong> 쉼터·회복지원시설·상담복지센터 등 기관 추천이 필수이므로, 구가 추천 주체를 정해 두지 않으면 문이 열리지 않습니다.</li>
+<li><strong>LH 유스타트 3.0은 2025.9.20 지침 개정으로 '시설 이용 2년' 요건이 폐지</strong>되었습니다. 다만 가정 밖 청소년은 <strong>시설 추천서 + 성평등가족부장관의 주거지원 필요성 인정</strong>이 추가로 필요하고, 2025.9~2026.9 신청 2,114명 중 <strong>입주포기 448명(21.2%)</strong> 이었습니다. 신청→계약에 평균 65~85일, 최장 213일이 걸립니다. <strong>퇴소 절차서에 신청 항목을 넣지 않으면 이 자원은 쓰이지 않습니다.</strong></li>
+</ol>
+<h3>2-6. 부록 — 동별 새마을문고 13개관 (2026.9.16 기준)</h3>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>문고</th>
+<th>주소</th>
+<th>연락처</th>
+<th>변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>미아동</td>
+<td>솔매로49길 14 미아동복합청사 2층</td>
+<td>02-3778-4069</td>
+<td>유지</td>
+</tr>
+<tr>
+<td>번1동</td>
+<td>덕릉로41길 74 번1동주민센터 3층</td>
+<td>02-3778-4267</td>
+<td>층 변경(2→3층)</td>
+</tr>
+<tr>
+<td>번2동</td>
+<td>한천로 897 번2동주민센터 2층</td>
+<td>02-3778-4319</td>
+<td>유지</td>
+</tr>
+<tr>
+<td>번3동</td>
+<td>한천로105길 21 번3동주민센터 2층</td>
+<td>02-3778-4367</td>
+<td>유지</td>
+</tr>
+<tr>
+<td>삼각산동</td>
+<td>솔샘로 174 SK아파트 제1관리사무소 1층</td>
+<td>070-8825-0858</td>
+<td>유지</td>
+</tr>
+<tr>
+<td>삼양동</td>
+<td>솔매로 69 삼양동주민센터 2층</td>
+<td>02-3778-4042</td>
+<td>이전(주민센터 신축)</td>
+</tr>
+<tr>
+<td>송중동</td>
+<td>오패산로 162 송중동주민센터 3층</td>
+<td>02-3778-4119</td>
+<td><strong>이전</strong> (송중도서관 폐관에 따라)</td>
+</tr>
+<tr>
+<td>송천동</td>
+<td>솔샘로 284 송천동주민센터 2층</td>
+<td>02-3778-4168</td>
+<td>유지</td>
+</tr>
+<tr>
+<td>수유1동</td>
+<td>삼양로 299 수유1동주민센터 1층</td>
+<td>02-3778-4466</td>
+<td>층 변경(2→1층)</td>
+</tr>
+<tr>
+<td>수유2동</td>
+<td>한천로 1117 수유2동주민센터 2층</td>
+<td>02-3778-4719</td>
+<td>연락처 변경</td>
+</tr>
+<tr>
+<td>수유3동</td>
+<td>노해로 36 수유3동주민센터 3층</td>
+<td>02-3778-4769</td>
+<td>층·연락처 변경</td>
+</tr>
+<tr>
+<td>우이동</td>
+<td>삼양로139길 49 우이동주민센터 2층</td>
+<td>02-3778-4918</td>
+<td>유지</td>
+</tr>
+<tr>
+<td>인수동</td>
+<td>인수봉로 255 인수동주민센터 2층</td>
+<td>02-3778-4965</td>
+<td>유지</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>제외·확인 필요 항목</strong></p>
+<ul>
+<li><strong>사립 작은도서관 14곳</strong>(밝빛·새희망·꿈꾸는문고·꿈나무·꿈익는책마을·단비소리·삼각산재미난·서영·성심중앙·송천아름인·오패산마을꿈터·책이랑놀자·주영광·책읽는마을): 2026년 9월 구청 목록에 같은 이름이 없어 <strong>폐관을 단정하지 않고 제외</strong>했습니다. 확인은 강북구 문화관광과(02-901-6222).</li>
+<li><strong>지역아동센터 3곳</strong>(성심중앙·옹달샘·사랑의): 2026.5 공공데이터에 없습니다. 표에 <code>확인 필요</code>로 남겼습니다.</li>
+<li><strong>노인복지관</strong>(시립강북노인종합복지관 등)은 대상이 아동·청소년이 아니어서 제외했습니다.</li>
+<li><strong>학대피해아동쉼터</strong>: 강북구 설치·정원은 공개자료에서 확인되지 않았습니다(미확인). <strong>만 18세 미만 일시보호 시설이라 18~24세 보호의 대안이 될 수 없습니다.</strong></li>
+</ul>
+<hr />
+<h2>3. 가정 밖·학교 밖 청소년 지원체계 비교와 연계 진단</h2>
+<h3>3-1. 두 대상자는 왜 갈라져 있는가 — 법과 소관이 다르다</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>학교 밖 청소년</th>
+<th>가정 밖 청소년</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정의</td>
+<td>고등학교 이하 각급 학교에 입학하지 않았거나 학업을 중단한 청소년</td>
+<td>보호자로부터 이탈되거나 보호자의 보호를 받을 수 없는 청소년</td>
+</tr>
+<tr>
+<td>법적 근거</td>
+<td>「학교 밖 청소년 지원에 관한 법률」</td>
+<td>「청소년복지 지원법」 제16조(가정 밖 청소년)</td>
+</tr>
+<tr>
+<td>대상 연령</td>
+<td>9~24세</td>
+<td>9~24세</td>
+</tr>
+<tr>
+<td>소관</td>
+<td>성평등가족부(청소년정책관) + 시·도·시·군·구</td>
+<td>성평등가족부 + 시·도(쉼터 설치)</td>
+</tr>
+<tr>
+<td>전달체계</td>
+<td>학교밖청소년지원센터(꿈드림) — 전국 200여 개, <strong>강북구 1곳</strong></td>
+<td>청소년쉼터(일시·단기·중장기)·자립지원관·회복지원시설 — <strong>강북구는 일시 2곳(고정형 1·이동형 1)</strong></td>
+</tr>
+<tr>
+<td>주요 지원</td>
+<td>학업복귀, 검정고시·학력취득, 자격증, 취업, 건강검진, 급식</td>
+<td>숙식·보호, 상담·의료, 학업·자립 지원, 사후관리</td>
+</tr>
+<tr>
+<td>기간·단계</td>
+<td>제한 없음(학업복귀·자립까지)</td>
+<td>일시 7일 → 단기 최장 2년 → 중장기 최장 4년 → 자립지원관 1년+최대 2년</td>
+</tr>
+<tr>
+<td>발견 경로</td>
+<td><strong>학교 통보(학업중단 통보) 중심</strong></td>
+<td>거리 아웃리치, 112·가출 신고, 또래 소개, 지역기관 의뢰</td>
+</tr>
+<tr>
+<td>강북구 규모</td>
+<td>사례 <strong>254명</strong>(2026.10), 직원 3명</td>
+<td>숙박 정원 <strong>남 10명·여 0명</strong>, 이동쉼터 주 1회</td>
+</tr>
+<tr>
+<td>강북구 위치</td>
+<td>우이동(4.19로 74)</td>
+<td>수유3동(강북드림), 수유 일대(서울아지트)</td>
+</tr>
+<tr>
+<td>데이터</td>
+<td>청소년안전망 시스템(사례 기록)</td>
+<td>청소년안전망 시스템(<strong>입소생 주소 미입력</strong>)</td>
+</tr>
+<tr>
+<td>성과지표</td>
+<td>지원 인원(269명) — 결과 지표 아님</td>
+<td>시설 단위 입소·보호일수</td>
+</tr>
+<tr>
+<td>다음 단계</td>
+<td>취업·진학</td>
+<td>자립·주거(자립지원관·LH 유스타트)</td>
+</tr>
+<tr>
+<td>강북구 계획 반영</td>
+<td>5기 Ⅰ-4-5 → <strong>6기 세부사업에서 제외</strong></td>
+<td><strong>5·6기 모두 0개</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>핵심 차이 두 문장</strong></p>
+<blockquote>
+<p><strong>학교 밖은 '학교가 알려 주는 제도'이고, 가정 밖은 '거리에서 찾아야 하는 제도'입니다.</strong> 그래서 학교가 없는 아이(가정 밖)는 학교 밖 제도의 문도 통과하지 못합니다.
+<strong>두 제도 모두 9~24세를 대상으로 하지만, 18세를 넘으면 학교도 아동보호도 손을 떼고, 청소년 제도만 남습니다.</strong> 그런데 그 청소년 제도의 숙박 문은 남자에게만 열려 있습니다.</p>
+</blockquote>
+<h3>3-2. 강북구 청소년안전망 — 어디서 작동하고 어디서 끊기는가</h3>
+<div class="flow">
+<div class="flow-row">
+<div class="flow-label">학교 밖 축<span>꿈드림·교육청</span></div>
+<div class="fcell ok"><b>① 발견</b>교육부 연계 126명<small>49.6%</small><i>작동</i></div>
+<div class="fcell ok"><b>② 상담</b>대면 84 · 비대면 170<small>같은 건물 3층</small><i>작동</i></div>
+<div class="fcell ok"><b>③ 학업</b>학력 59 · 복귀 32<small>254명 중 106건(42%)</small><i>부분</i></div>
+<div class="fcell bad"><b>④ 자립</b>20~24세 79명<small>일자리·주거 의뢰 없음</small><i>단절</i></div>
+</div>
+<div class="flow-row">
+<div class="flow-label">가정 밖 축<span>쉼터·아웃리치</span></div>
+<div class="fcell part"><b>① 발견</b>수유 주 3회 · 수요일 5시간<small>자체 발굴 3.1%</small><i>부분</i></div>
+<div class="fcell ok"><b>② 야간보호</b>남자 10명(24시간)<small>1~7일</small><i>남자만</i></div>
+<div class="fcell bad"><b>③ 여자 보호</b>구 내 정원 0명<small>중랑·은평 6~7km</small><i>단절</i></div>
+<div class="fcell bad"><b>④ 연계</b>입소생 주소 미입력<small>꿈드림으로 가는 문 없음</small><i>단절</i></div>
+</div>
+<div class="flow-cross"><b>두 축이 만나지 못하게 하는 공통 결손</b> — ⑤ 사례 공통 키 없음 · ⑥ 상호 의뢰 양식 없음 · ⑦ 여자 숙박 정원 0 · ⑧ 18~24세 자립 경로 없음</div>
+<div class="flow-legend"><b class="lg-ok">작동</b><b class="lg-part">부분</b><b class="lg-bad">단절</b> — 판정 근거와 단계별 상세는 아래 표와 §3-5 참조.</div>
+</div>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>단계</th>
+<th>무엇이 일어나야 하는가</th>
+<th>강북구 실제</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 위기 발생·가출</strong></td>
+<td>가출·학대·보호자 이탈 신호 포착(112, 학교, 이웃)</td>
+<td>112·실종아동 신고 → 경찰이 쉼터 안내. <strong>경찰–쉼터–아웃리치 연계 절차는 문서화되지 않음</strong></td>
+<td>◐ 부분</td>
+</tr>
+<tr>
+<td><strong>② 거리 발굴</strong></td>
+<td>야간·주말 거리에서 만나 관계를 맺고 신뢰 형성</td>
+<td>강북드림 주 3회(수유역), 서울아지트 수요일 17~22시(번남공원). <strong>삼각산·미아·송천 10,107명은 반경 밖</strong>, 정기 접점 주 1회 5시간</td>
+<td>◐ 부분</td>
+</tr>
+<tr>
+<td><strong>③ 야간 숙박</strong></td>
+<td>오늘 밤 지낼 곳</td>
+<td><strong>남자 10명(강북드림)</strong>. 여자 17,322명은 0명 → 중랑·은평 6~7km</td>
+<td>○ 단절(여자)</td>
+</tr>
+<tr>
+<td><strong>④ 상담·사례관리</strong></td>
+<td>위기 유형 진단, 사례회의, 기관 간 이관</td>
+<td>상담복지센터(459백만 원)·꿈드림(153)이 <strong>같은 건물 3층</strong>. 상담 중 학업중단 확인 시 당일 연계 가능</td>
+<td>● 작동</td>
+</tr>
+<tr>
+<td><strong>⑤ 학교 밖 지원</strong></td>
+<td>학업복귀·검정고시·자격·취업</td>
+<td>꿈드림 254명, 학력취득 59·복귀 32. <strong>그러나 유입 절반이 교육부 연계(49.6%), 자체 발굴 3.1%</strong></td>
+<td>◐ 부분</td>
+</tr>
+<tr>
+<td><strong>⑥ 교육청 연계</strong></td>
+<td>학업중단 숙려제·Wee 상담 결과가 꿈드림 등록으로</td>
+<td>강북Wee센터·강북교육복지센터·학생맞춤협력과 <strong>삼중 접점은 있으나 공식 의뢰 양식 없음</strong></td>
+<td>◐ 부분</td>
+</tr>
+<tr>
+<td><strong>⑦ 장기 보호</strong></td>
+<td>일시 7일 이후 단기·중장기로 이동</td>
+<td>퇴소 후 갈 곳 연계가 표준 절차가 아님. <strong>은평 여자중장기(10)·관악 남자중장기(10)와 사전 연계 없음</strong></td>
+<td>○ 단절</td>
+</tr>
+<tr>
+<td><strong>⑧ 자립·주거</strong></td>
+<td>18~24세 주거·일자리</td>
+<td>도봉 자립지원관(남 8·여 7)·LH 유스타트 3.0이 있으나 <strong>추천·신청 경로 미정</strong>, 꿈드림 20~24세 79명 미연결</td>
+<td>○ 단절</td>
+</tr>
+<tr>
+<td><strong>⑨ 데이터</strong></td>
+<td>같은 아이를 같은 키로 겹쳐 보기</td>
+<td>쉼터 <strong>입소생 주소 미입력(0%)</strong>, 꿈드림과 쉼터 기록을 겹칠 수 없음</td>
+<td>○ 단절</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>표시</strong> ● 작동 ◐ 부분 작동 ○ 단절</p>
+<h3>3-3. 강북구 안전망 기구·기관 지도 — 누가 어디에 있는가</h3>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>기구·기관</th>
+<th>위치·연락</th>
+<th>안전망에서의 역할</th>
+<th>확인 상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>청소년 복지 심의위원회(지역사회 청소년통합지원체계)</td>
+<td>강북구청 청소년과</td>
+<td>특별지원 대상 선정, 필수연계기관 간 연계 심의</td>
+<td><strong>설치 확인</strong>(위원회 운영현황 2026.3.12 기준). 회의록·연계 건수는 미확인</td>
+</tr>
+<tr>
+<td>강북구청소년상담복지센터</td>
+<td>4.19로 74 3층, 02-6715-6661</td>
+<td>청소년안전망 허브(CYS-Net), 1388, 청소년 동반자</td>
+<td>확인</td>
+</tr>
+<tr>
+<td>강북구 학교밖청소년지원센터(꿈드림)</td>
+<td>4.19로 74 3층, 02-6715-6665</td>
+<td>학교 밖 청소년 사례관리·학업·자립</td>
+<td>확인</td>
+</tr>
+<tr>
+<td>서울시립강북일시청소년쉼터(강북드림)</td>
+<td>한천로140길 5-26, 02-6435-7979</td>
+<td>야간 숙박(남 10), 아웃리치</td>
+<td>확인(현장)</td>
+</tr>
+<tr>
+<td>서울카톨릭청소년이동쉼터(서울아지트)</td>
+<td>수유 일대, 수요일 번남어린이공원</td>
+<td>거리 발굴, 비숙박 상담</td>
+<td>확인(현장)</td>
+</tr>
+<tr>
+<td>강북Wee센터</td>
+<td>수유중학교 내, 02-6746-1901</td>
+<td>학교 안 상담·치료·학폭</td>
+<td>확인</td>
+</tr>
+<tr>
+<td>강북교육복지센터</td>
+<td>솔매로 69 3층, 02-987-9160</td>
+<td>교육복지·통합지원팀</td>
+<td>확인</td>
+</tr>
+<tr>
+<td>성북강북교육지원청 학생맞춤협력과</td>
+<td>성북구 종암로 208</td>
+<td>복합위기 학생 의뢰 창구(2026.3.1~)</td>
+<td>확인(기관), 구와의 협의체는 미확인</td>
+</tr>
+<tr>
+<td>강북경찰서 학교전담경찰관(SPO)</td>
+<td>—</td>
+<td>학교·위기 청소년 발견</td>
+<td><strong>쉼터·아웃리치와의 연계 절차 미문서화</strong></td>
+</tr>
+<tr>
+<td>1388청소년지원단</td>
+<td>—</td>
+<td>민간 발견·구조·상담</td>
+<td>참여기관으로 명시, 실적 미확인</td>
+</tr>
+<tr>
+<td>청소년 동반자</td>
+<td>상담복지센터 내</td>
+<td>찾아가는 상담(2026년 94백만 원)</td>
+<td>운영 중, 계획 사업번호 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3-4. 작동하는 다섯 가지 — 새로 만들 필요가 없는 것</h3>
+<ol>
+<li><strong>같은 건물 3층</strong>: 상담복지센터와 꿈드림이 4.19로 74 3층에 있습니다. 상담 중 학업중단이 확인되면 <strong>건물 안에서 당일 연계</strong>가 됩니다. 다른 구에서도 흔하지 않은 강점입니다.</li>
+<li><strong>같은 데이터 시스템</strong>: 두 기관의 성과지표 자료출처가 모두 '청소년안전망 시스템'입니다. 같은 기록 대장에 남으므로 <strong>이론상 중복·누락 확인이 가능</strong>합니다(실제로 겹쳐 본 적은 확인되지 않음).</li>
+<li><strong>학교 안 삼중 접점</strong>: 강북Wee센터·강북교육복지센터·학생맞춤협력과가 모두 구 안(또는 직할)에 있습니다.</li>
+<li><strong>연합 아웃리치</strong>: 강북구교육협력지구 연 12회, 서울시 연합 거리상담 연 4회, 자체 아웃리치 주 3회. 파출소·지역아동센터·교육협력지구와의 관계가 유지되고 있습니다.</li>
+<li><strong>자치법규 4개</strong>: 학교 밖 청소년 지원 조례(2025.3.21 개정), 가족돌봄 청소년·청년 지원 조례(2025.8.1), 진로직업체험지원센터 조례, 청년친화도시 조례(2025.4 입법예고). <strong>조례가 이미 있는데 계획에 사업이 없는 상태</strong>이므로, 조례를 근거로 사업을 넣는 일은 새 입법이 아닙니다.</li>
+</ol>
+<h3>3-5. 끊기는 아홉 곳 — 무엇을 고쳐야 하는가</h3>
+<div class="tw"><table class="wide idx">
+<thead>
+<tr>
+<th>#</th>
+<th>끊긴 지점</th>
+<th>무엇이 끊겼나</th>
+<th>근거</th>
+<th>고칠 주체</th>
+<th>비용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>학교 안 → 학교 밖</td>
+<td>숙려제·Wee 상담 결과가 꿈드림 등록으로 이어지는 <strong>공식 의뢰 양식이 없음</strong></td>
+<td>자체 발굴 3.1%, 교육부 연계 49.6%</td>
+<td>교육청·구 공동</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>②</td>
+<td>쉼터 → 꿈드림</td>
+<td>입소 시 꿈드림 등록 확인, 퇴소 시 연계가 <strong>기본값이 아님</strong></td>
+<td>사례 254명 대비 쉼터 연계 건수 미집계</td>
+<td>쉼터·꿈드림</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>③</td>
+<td>여자 청소년 → 보호처</td>
+<td>구 내 정원 0, 중랑·은평 6~7km, <strong>배차·동행 협약 없음</strong></td>
+<td>여자 17,322명, 숙박 0명</td>
+<td>서울시·구·쉼터</td>
+<td>소액</td>
+</tr>
+<tr>
+<td>④</td>
+<td>18~24세 → 일·주거</td>
+<td>꿈드림 20~24세 79명이 <strong>청년도전·유스타트의 명시적 대상인데 의뢰 기록 없음</strong></td>
+<td>청년도전 공고(쉼터 입·퇴소청년 포함), 유스타트 3.0</td>
+<td>구·꿈드림·청년부서</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>⑤</td>
+<td>가족돌봄 → 전담조직</td>
+<td>조례는 9~39세, 전담은 청년미래센터(서울 미배치) → <strong>13~18세가 드림스타트(13세 미만)와 청년(19세~) 사이</strong></td>
+<td>위기아동청년법 2026.3.26, 구 조례 2025.8</td>
+<td>복지부·서울시·구</td>
+<td>소액</td>
+</tr>
+<tr>
+<td>⑥</td>
+<td>수용자자녀 → 지자체</td>
+<td><strong>2026.12.24부터 교정기관이 지자체에 통보</strong>하는데 수신·사례관리 절차 없음</td>
+<td>형집행법 제53조의2</td>
+<td>법무부·구</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>⑦</td>
+<td>이주배경 가족 → 청소년</td>
+<td>가족센터 시범사업과 꿈드림·상담복지센터가 <strong>같은 아이를 다른 창구에서 봄</strong></td>
+<td>2026.1.28 시범사업(강북구 가족센터), 13~18세 890명</td>
+<td>구</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>⑧</td>
+<td>데이터</td>
+<td>쉼터 입소생 주소 미입력(0%) → <strong>지역별 이용률 산출 불가</strong></td>
+<td>현장 확인 2026.11.28</td>
+<td>구·쉼터</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>⑨</td>
+<td>계획 → 예산</td>
+<td>안전망 442+동반자 94+특별지원 62가 <strong>계획 성과관리 밖</strong></td>
+<td>2026 시행계획 별첨</td>
+<td>구(6기 계획)</td>
+<td>없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3-6. 진단 — 두 문장</h3>
+<blockquote>
+<p><strong>첫째, 강북구 안전망은 '학교에서 오는 아이들'에게는 잘 작동하고, '집에서 나온 아이들'에게는 작동하지 않습니다.</strong> 꿈드림 유입의 절반이 교육부 통보입니다. 이 경로는 학교가 있어야 작동합니다. 가정 밖 청소년은 학교를 그만두는 동시에 이 경로에서도 빠지고, 그들을 받는 시설은 구 계획 밖에 있으며, 여자 청소년은 구 경계 밖에 있습니다.</p>
+<p><strong>둘째, 강북구는 시설을 늘렸지만 그 시설에 '보호'를 넣지 않았습니다.</strong> 수유(2025)·번동(2026)·미아(신규) 세 곳의 청소년 공간이 문을 열었고, 그중 어디에도 '하룻밤' 기능은 없습니다. 청소년 공간은 문화·교육 기능으로 설계되었고, 가정 밖 청소년은 여전히 수유3동 남자 10명짜리 방에 의존합니다.</p>
+</blockquote>
+<hr />
+<h2>4. 현재 지원자원 기반 가정 밖·학교 밖 청소년 구정책 제안 5개</h2>
+<h3>4-0. 다섯 제안의 공통 원칙 — 새 사업을 만들지 않는다</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>원칙</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 이미 있는 예산에 대상 한 줄</td>
+<td>청소년과 예산 1,210백만 원, 타 국·과 사업 6개, 청년 사업 111억 원이 <strong>이미 편성</strong>되어 있습니다. 필요한 것은 새 재원이 아니라 <strong>대상·노선·순위에 한 줄을 넣는 일</strong>입니다</td>
+</tr>
+<tr>
+<td>② 이미 확보된 공간에 기능 하나</td>
+<td>수유(2025)·우이(2024)·번동(2026)·미아(신축 예정) 네 곳의 청소년 공간과 번동 복지관 3곳이 있습니다. <strong>'하룻밤'과 '야간' 기능을 하나씩 넣는 일</strong>입니다</td>
+</tr>
+<tr>
+<td>③ 절차·규칙은 예산 없이</td>
+<td>주소 항목 복원, 상호 의뢰 양식, 공동 사례회의는 <strong>규칙의 문제</strong>입니다. 지표 4개는 새 예산 없이 측정 가능합니다</td>
+</tr>
+<tr>
+<td>④ 시설 신설은 서울시 몫</td>
+<td>여자 일시·단기쉼터는 시립시설입니다. 구는 <strong>부지·건물·지역 협의와 대안 경로(배차·동행)</strong> 를 맡고, 신설은 동북권 배치계획에 상정합니다</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>제안</th>
+<th>대상</th>
+<th>6개월(2026.12~2027.5)</th>
+<th>1~2년</th>
+<th>3~4년</th>
+<th>비용</th>
+<th>핵심 지표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. 계획 복원</strong></td>
+<td>학교 밖·가정 밖 전체</td>
+<td>12월 확정 심의 전 3개 사업 재삽입</td>
+<td>2027 시행계획에 지표 4개 반영</td>
+<td>제8차 청소년정책기본계획에 의견 제출</td>
+<td>신규 없음(기존 1,210백만 원)</td>
+<td>계획 내 청소년 보호 사업 수</td>
+</tr>
+<tr>
+<td><strong>2. 여자 청소년 보호</strong></td>
+<td>여자 17,322명</td>
+<td>강북드림 야간 드롭인(비숙박), 중랑·은평 배차·동행 협약</td>
+<td>번동·미아 공간에 여자 전환형 2~4인</td>
+<td>시립 여자 일시·단기쉼터 신설 상정</td>
+<td>소액~구비</td>
+<td>여자 보호정원 0→2→10</td>
+</tr>
+<tr>
+<td><strong>3. 원스톱 공동의뢰</strong></td>
+<td>두 축 전체(연 250~300명)</td>
+<td>공동의뢰서·상호 의뢰 규칙 문서화, 주소 항목 복원</td>
+<td>주 1회 수유↔우이 동행, 분기 공동사례회의</td>
+<td>공통 사례 키 고도화</td>
+<td>없음</td>
+<td>의뢰 건수 연 20, 주소 입력률 100%</td>
+</tr>
+<tr>
+<td><strong>4. 타 국·과·청년 연계</strong></td>
+<td>18~24세·가족돌봄·수용자자녀·이주배경</td>
+<td>청년도전·유스타트 의뢰 경로, 수용자자녀 수신 부서 지정</td>
+<td>빈집·주민공동이용시설·SH/LH 물량 반영</td>
+<td>이주배경·미등록 실태 파악</td>
+<td>없음(기존 사업)</td>
+<td>연계 인원, 자립지원관 추천 건수</td>
+</tr>
+<tr>
+<td><strong>5. 3대 생활권 거점</strong></td>
+<td>권역별</td>
+<td>궁전회관 기본계획에 '가정 밖·위기' 포함 결정</td>
+<td>기능 배치·리모델링</td>
+<td>3권역 상설 거점 완성</td>
+<td>리모델링(구비)</td>
+<td>권역별 야간 개방일수</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3>제안 1. 제6기 지역사회보장계획(안) 확정 전, 청소년안전망 3개 사업을 다시 넣는다</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>왜 지금인가</strong></td>
+<td>계획(안)은 2026.10.14 작성·11.16 주민 의견수렴 마감, <strong>12월 확정 심의 전</strong>입니다. 확정되면 2030년까지 4년이 그대로 갑니다</td>
+</tr>
+<tr>
+<td><strong>무엇이 빠졌나</strong></td>
+<td>5기 Ⅰ-4-4(청소년상담복지센터)·Ⅰ-4-5(꿈드림)가 6기 32개 세부사업에서 제외. 여기에 계획 밖으로 나가 있는 <strong>청소년 동반자 94 + 특별지원 62 + 안전망 구축 442</strong>까지 합치면 <strong>1,210백만 원</strong>이 성과관리 밖으로 나갑니다</td>
+</tr>
+<tr>
+<td><strong>문서 자체의 모순</strong></td>
+<td>6기 계획(안)은 "아동·청소년 보호 안전망의 공백"을 스스로 진단했는데, 처방은 <strong>아동학대 예방 캠페인 연 6회(2.5백만 원)</strong> 입니다. 61쪽 전체에서 '쉼터'·'가정 밖'·'위기청소년'·'청소년안전망'·'1388'이 <strong>각 0회</strong></td>
+</tr>
+<tr>
+<td><strong>방법(1안)</strong></td>
+<td>Ⅰ-1-3~Ⅰ-1-7 사이에 <strong>'청소년 안전망 운영(상담복지센터·꿈드림·가정 밖 연계)'</strong> 세부사업 신설. 예산은 기존 612백만 원(459+153)을 계획 내 명시하고, 동반자·특별지원·안전망 구축 598백만 원도 같은 사업에 묶어 표기</td>
+</tr>
+<tr>
+<td><strong>방법(2안)</strong></td>
+<td>1안이 어려우면 Ⅰ-1-6(아동학대 예방)과 묶어 <strong>'아동·청소년 보호'</strong> 로 재편. 최소한 <strong>2027년 연차별 시행계획</strong>에는 반영</td>
+</tr>
+<tr>
+<td><strong>예산</strong></td>
+<td><strong>신규 재원 불요.</strong> 이미 집행 중인 1,210백만 원을 계획 문서에 적는 문제</td>
+</tr>
+<tr>
+<td><strong>지표(4개, 새 예산 없이 측정 가능)</strong></td>
+<td>① 여자 청소년 보호정원(현재 0명) ② 기관 간 의뢰 건수(현재 미집계) ③ 거리 발굴 건수(자체 발굴 8명) ④ 안전망 주소 입력률(현재 0%)</td>
+</tr>
+<tr>
+<td><strong>함께 넣을 것</strong></td>
+<td>⑥ 자치법규와 계획의 연결 — <strong>가족돌봄 조례(2025.8) 제5조가 요구하는 기본계획</strong>을 2027년에 수립하고, 그 대상에 <strong>13~18세</strong>를 명시</td>
+</tr>
+<tr>
+<td><strong>시한</strong></td>
+<td>2026년 12월 확정 심의 전 / 2027년 1~2월 연차별 시행계획</td>
+</tr>
+<tr>
+<td><strong>남은 위험</strong></td>
+<td>확정본에 별첨 사업목록이 없어, 사업이 '전체 목록'에는 남아 있을 수 있습니다. 판단 기준은 <strong>"전략체계 32개 세부사업(성과지표·예산이 관리되는 단위)에 실렸는가"</strong> 입니다</td>
+</tr>
+</tbody>
+</table></div>
+<h3>제안 2. 여자 청소년 보호 공백 해소 — 6개월·2년·4년 3단계</h3>
+<p><strong>전제 — 학대피해아동쉼터는 이 트랙의 대안이 아닙니다.</strong> 법상 '아동'은 <strong>만 18세 미만</strong>이고, 24세(25세)까지의 보호연장은 18세 도달 당시 아동양육시설·그룹홈·가정위탁에서 보호 중이던 자립준비청년을 위한 제도입니다. 18~24세 여자 청소년의 보호는 <strong>청소년쉼터·자립지원관 트랙</strong>에서 풀어야 합니다. 두 시설을 한 사업으로 묶으면 대상도 법도 보호기간도 섞입니다.</p>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>단계</th>
+<th>할 일</th>
+<th>주체·비용</th>
+<th>지표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6개월</strong> (2026.12~2027.5)</td>
+<td>① 강북드림 1층 상담실·유휴공간을 <strong>야간 여자 청소년 드롭인(비숙박)</strong> 으로 시간대 분리 개방(식사·샤워·상담) ② 중랑(망우여단기, 여 20)·은평(여자중장기, 여 10)과 <strong>당일 배차·동행 협약</strong> ③ 서울아지트 아웃리치(수요일 17~22시 번남공원)에서 조우한 여자 청소년 <strong>당일 연계</strong> ④ 1388·파출소·청소년동반자 안내문·카드에 "구내 여자 숙박 정원 0 → 중랑·은평" 명시</td>
+<td>구 + 시설 협의, <strong>신규 예산 소액</strong>(시간대 운영·교통비)</td>
+<td>드롭인 야간 개방일수, 여자 연계 건수</td>
+</tr>
+<tr>
+<td><strong>1~2년</strong></td>
+<td>⑤ <strong>번동 청소년 문화의집</strong> 또는 <strong>미아동 옛 궁전회관</strong>에 <strong>여자 전환형 2~4인</strong> 또는 드롭인 거점 배치 ⑥ 번동 복지관 3곳을 야간 거점으로 지정</td>
+<td>구비, 리모델링</td>
+<td>여자 보호정원 0→2명</td>
+</tr>
+<tr>
+<td><strong>3~4년</strong></td>
+<td>⑦ <strong>시립 여자 일시·단기쉼터 신설</strong> 또는 강북드림 여자 전환형 분소를 <strong>서울시 동북권 배치계획</strong>에 상정</td>
+<td>서울시(시립시설)</td>
+<td>여자 보호정원 10명</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>왜 '거리'가 아니라 '이동'이 핵심인가.</strong> 중랑 6~7km, 은평 6km 안팎입니다. <strong>위기 상황에서 6~7km는 연계가 아니라 단절</strong>입니다. 새벽에 집을 나온 여자 청소년에게 "중랑구까지 가라"고 안내하는 것은 안전망이 작동하는 것이 아닙니다. 그래서 6개월 과제의 핵심은 거리를 줄이는 것이 아니라 <strong>이동을 대신해 주는 것</strong>(배차·동행)입니다.</p>
+<p><strong>신축 없이 쓸 수 있는 공간 다섯 곳</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>공간</th>
+<th>상태</th>
+<th>이번에 얹을 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>강북드림 1층·2층</td>
+<td>남자 숙박은 2층, 1층은 지역민 쉼터·상담실</td>
+<td>숙박은 그대로 두고 <strong>비숙박 드롭인</strong>만 시간대 분리</td>
+</tr>
+<tr>
+<td>미아동 옛 궁전회관(미아동 194-2)</td>
+<td>기부채납 2개층(층당 799.82㎡), 명칭·기본계획 미정</td>
+<td>여자 드롭인·임시보호 + 자립 데스크</td>
+</tr>
+<tr>
+<td>번동 청소년 문화의집</td>
+<td>2026 완공, 운영계획 미공개</td>
+<td>상담실(2층)을 야간·주말 개방</td>
+</tr>
+<tr>
+<td>번동 복지관 3곳(꿈의숲·번오마을·북서울)</td>
+<td>법상 이미 '청소년이용시설'</td>
+<td>청소년 야간 거점 지정(청소년지도사 배치)</td>
+</tr>
+<tr>
+<td>빈집 253호·주민공동이용시설 6개소</td>
+<td>빈집 정비계획 용역(2024.12~2025.8), 생활SOC 활용 방향 검토</td>
+<td><strong>'청소년 안심공간' 1호 지정</strong>, 공동이용시설 1곳 야간 개방</td>
+</tr>
+</tbody>
+</table></div>
+<h3>제안 3. '학교 밖 ↔ 가정 밖 ↔ 교육청' 원스톱 공동의뢰·사례연계 프로토콜</h3>
+<p><strong>왜 이것이 먼저인가.</strong> 시설도 사람도 이미 있습니다. 없는 것은 <strong>"이 아이를 어디로 보낸다"는 종이 한 장</strong>입니다. 자체 발굴 3.1%, 쉼터 주소 입력률 0%, 학교 안과 학교 밖 사이 공식 의뢰 양식 없음 — 셋은 같은 문제의 세 얼굴입니다.</p>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>구성요소</th>
+<th>내용</th>
+<th>담당</th>
+<th>시기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① <strong>공동의뢰서 1장</strong></td>
+<td>학교(Wee·교육복지·학생맞춤협력과) → 꿈드림 / 쉼터 → 꿈드림 / 꿈드림 → 쉼터로 보낼 때 쓰는 공통 양식(동의·위기유형·연락처·이관 사유)</td>
+<td>교육청·구·쉼터·꿈드림</td>
+<td>2027.1~2</td>
+</tr>
+<tr>
+<td>② <strong>입소·등록 시 상호 확인</strong></td>
+<td>쉼터 입소 시 꿈드림 등록 여부 확인, 꿈드림 상담 중 주거 위기 확인 시 쉼터 즉시 연결 — <strong>기본값으로 문서화</strong></td>
+<td>쉼터·꿈드림</td>
+<td>2027.1</td>
+</tr>
+<tr>
+<td>③ <strong>주소·사례 공통 키 복원</strong></td>
+<td>청소년안전망 시스템 입소생 <strong>주소 항목 복원</strong>(또는 거주지 코드 병행). 꿈드림 254명과 쉼터 입소 기록을 같은 기준으로 겹쳐 보기</td>
+<td>구·쉼터</td>
+<td>2027.3</td>
+</tr>
+<tr>
+<td>④ <strong>수유↔우이 정기 동행</strong></td>
+<td>주 1회. 서울아지트 수요일 거점 시간(17~22시)과 묶어 운행</td>
+<td>구·쉼터·꿈드림</td>
+<td>2027.3</td>
+</tr>
+<tr>
+<td>⑤ <strong>분기 공동사례회의</strong></td>
+<td>쉼터·꿈드림·상담복지센터·Wee·교육복지센터가 같은 아이를 함께 검토. 심의위원회에 <strong>연계 실적을 정기 안건</strong>으로 보고</td>
+<td>청소년과</td>
+<td>2027.2~</td>
+</tr>
+<tr>
+<td>⑥ <strong>응급 경로 명시</strong></td>
+<td>자해·정신응급 시 정신응급 공공병상 MOU(2024.8) 경로를 쉼터·꿈드림 <strong>절차서에 명시</strong></td>
+<td>구·쉼터·꿈드림</td>
+<td>2027.1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>지표</strong>: 기관 간 의뢰 건수(연 20건), 안전망 주소 입력률(0→100%), 거리 발굴 건수(연 30명), 의뢰 후 3개월 내 서비스 연결률.</p>
+<p><strong>비용</strong>: 없음. 문서·시스템 항목·회의 일정의 문제입니다.</p>
+<h3>제안 4. 타 국·과·청년 자원 연계 — 이미 편성된 예산에 대상 한 줄</h3>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>사업(부서)</th>
+<th>이미 있는 것</th>
+<th>넣을 한 줄</th>
+<th>시기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>청년도전지원사업</strong> (일자리)</td>
+<td>청년창업마루가 고용부 사업 운영기관. <strong>공고상 대상에 '청소년쉼터 입·퇴소청년(18~34세)'이 명시</strong></td>
+<td>꿈드림 20~24세 79명·쉼터 퇴소생을 <strong>우선 연계 대상</strong>으로 올리고 참여수당(최대 250만 원) 안내</td>
+<td>2027.1</td>
+</tr>
+<tr>
+<td><strong>SH·LH 수요자맞춤형 공공주택 / LH 유스타트 3.0</strong> (도시관리)</td>
+<td>19~24세 물량 요청 가능. 유스타트는 <strong>시설 이용 2년 요건 폐지(2025.9.20)</strong></td>
+<td>퇴소 절차서에 <strong>LH 유스타트 신청을 기본 항목</strong>으로 넣고, 구가 SH·LH 수요에 후기 청소년 물량 포함 요청</td>
+<td>2027.상반기</td>
+</tr>
+<tr>
+<td><strong>정신응급 공공병상 MOU·고립은둔 예방교육</strong> (보건)</td>
+<td>2024.8 협약·교육</td>
+<td>쉼터·꿈드림 <strong>응급 연계 경로를 절차서에 명시</strong>, 고립·은둔 예방교육을 학교 밖 청소년까지 확대</td>
+<td>2027.1</td>
+</tr>
+<tr>
+<td><strong>강북IT희망나눔 PC 무상보급</strong> (행정안전)</td>
+<td>2025.4~6 회수·정비 후 보급, 무상수리 2년</td>
+<td><strong>꿈드림 비대면 170명</strong>의 온라인 학습·사례관리 기기로 우선 배정</td>
+<td>2027.상반기</td>
+</tr>
+<tr>
+<td><strong>강북구가족센터 이주배경 시범사업</strong> (복지)</td>
+<td>2026.1.28 성평등가족부 '이주배경가족 맞춤형 통합지원' 시범사업 방문</td>
+<td>가족센터 ↔ 꿈드림·상담복지센터 <strong>의뢰 규칙</strong>. 13~18세 890명 기초 현황 파악</td>
+<td>2027.1~2</td>
+</tr>
+<tr>
+<td><strong>수용자자녀 통보 수신</strong> (복지·청소년)</td>
+<td>형집행법 개정 <strong>2026.12.24 시행</strong></td>
+<td><strong>12월 중 수신 부서 지정</strong>(복지정책과 또는 청소년과) + 아동복지법 보호조치 연계 절차</td>
+<td>2026.12</td>
+</tr>
+<tr>
+<td>(추가) 도봉 자립지원관</td>
+<td>남 8·여 7, <strong>기관 추천서 필수</strong></td>
+<td>쉼터·꿈드림·상담복지센터 → 자립지원관 <strong>정기 추천</strong></td>
+<td>2027.1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>여섯 개의 공통점.</strong> 모두 <strong>이미 예산이 편성된 사업</strong>이고, 청소년과가 새 사업을 만들 필요가 없습니다. 필요한 것은 대상·노선·순위에 한 줄을 넣는 일이고, 그 한 줄은 회의 한 번으로 정할 수 있습니다. <strong>다만 그 한 줄이 문서로 남으려면 계획에 청소년 보호 사업이 있어야 합니다 — 제안 1이 이 여섯 개의 전제입니다.</strong></p>
+<h3>제안 5. 3대 생활권 거점 기능 배치 — 수유는 문, 미아·삼양은 연결, 우이는 회복</h3>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>생활권</th>
+<th>지금 있는 것</th>
+<th>배치할 기능</th>
+<th>공간</th>
+<th>시기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>수유·번동</strong> (수유2·3, 번1·2·3동)</td>
+<td>강북드림(수유3동)·서울아지트 아웃리치(번남공원)·번동 문화의집(2026)·복지관 3곳·가족센터</td>
+<td><strong>'문'</strong> — 야간 발굴·1차 게이트웨이. 아웃리치에서 만난 아이를 강북드림·꿈드림으로 당일 연결하는 동선 문서화, 번남공원 거점 <strong>주 1회→2회 시범</strong>, 여자 드롭인</td>
+<td>강북드림 1층, 번동 문화의집, 복지관 3곳</td>
+<td>2026.12~2027.3</td>
+</tr>
+<tr>
+<td><strong>미아사거리·삼양동</strong> (미아·삼양·송중·송천·삼각산동)</td>
+<td>교육복지센터(솔매로 69)·진로센터(삼양로51길 22)·미아문화정보도서관·옛 궁전회관(2개층)</td>
+<td><strong>'연결'</strong> — 학교 밖·자립·주거 연계. 드롭인 + 꿈드림 분소 + <strong>19~24세 자립 데스크</strong>(LH·자립지원관·청년도전 상담)</td>
+<td>미아동 194-2 궁전회관 2개층</td>
+<td>기본계획 확정 전 결정, 2027.상반기 설계</td>
+</tr>
+<tr>
+<td><strong>우이·수유동 북부</strong> (우이·인수·수유1동)</td>
+<td>꿈드림·상담복지센터(4.19로 74)·우이동 문화센터·수유동 문화센터</td>
+<td><strong>'회복'</strong> — 정서 회복·대안교육·문화 치유. 우이동 문화센터를 대안교육·회복 프로그램 거점으로, 운영시간 밖 야간 공백은 인수동 주민공동이용시설로 보완</td>
+<td>우이동 문화센터, 수유동 문화센터</td>
+<td>2027</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>미아동 옛 궁전회관 2개층(층당 799.82㎡) — 지금 결정해야 하는 이유</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>현재 상태</td>
+<td>기부채납 2개층, 2023.12 구의회 구유재산 관리계획 심의, <strong>명칭·기본계획 미정</strong>. 2026.11.3 구의회 토론회에서 조성 방향 공론화</td>
+</tr>
+<tr>
+<td>왜 이곳인가</td>
+<td>청소년 최다 권역(미아·삼양권 16,169명, 49.1%) 안. 삼각산 5,320·송중 3,109·미아 2,523·송천 2,264·삼양 2,953명이 반경 안. 4호선 미아사거리역·엘리프미아역 접근 양호</td>
+</tr>
+<tr>
+<td>지금 정하지 않으면</td>
+<td>또 하나의 동아리방·문화공간이 되고, 4년 뒤 같은 분석을 다시 하게 됩니다</td>
+</tr>
+<tr>
+<td>최소 요구</td>
+<td>두 개층 중 <strong>최소 1개 기능은 '가정 밖·위기'</strong> — ① 야간·주말 드롭인(비숙박) ② 꿈드림 분소·상담 창구 ③ 20~24세 자립 데스크 중 1개 이상, <strong>여자 청소년 이용 가능</strong></td>
+</tr>
+<tr>
+<td>비용</td>
+<td>리모델링(구비). 신축 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4-1. 통합 일정 — 2026년 12월부터 2027년 3월</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>시기</th>
+<th>할 일</th>
+<th>담당</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2026.12</strong></td>
+<td>① 제6기 계획(안)에 청소년안전망 사업 재삽입(1,210백만 원 명시) ② 구의회 6기 계획 보고 시 안전망 공백 명시 ③ 중랑·은평 여자 청소년 대안 경로 협의 착수 ④ <strong>수용자자녀 통보 수신 부서 지정</strong> ⑤ 도봉 자립지원관·강북주거복지센터 상시 의뢰 협의</td>
+<td>복지정책과·청소년과</td>
+</tr>
+<tr>
+<td><strong>2027.1~2</strong></td>
+<td>① 2027년 시행계획에 3개 사업·지표 4개 ② 꿈드림 인력 3→5명 예산 반영 ③ 미아동 공간 기능 설계 착수 ④ 공동의뢰서·상호 의뢰 규칙 문서화 ⑤ 가족돌봄 조례 기본계획 수립 착수 ⑥ 가족센터-꿈드림 의뢰 규칙</td>
+<td>청소년과·교육청</td>
+</tr>
+<tr>
+<td><strong>2027.3</strong></td>
+<td>① 강북드림 여자 드롭인 시범 개방 ② 안전망 주소 항목 복원 ③ 수유↔우이 주 1회 동행 시작 ④ 번남공원 거점 주 2회 시범</td>
+<td>청소년과·쉼터·꿈드림</td>
+</tr>
+<tr>
+<td><strong>2027.상반기</strong></td>
+<td>① 미아동 공간 기본계획 확정(가정 밖·위기 기능 포함) ② 청소년 복지 심의위원회에 연계 실적 정기 보고 안건 상정 ③ 제2서울다문화교육지원센터(강북권) 유치 건의</td>
+<td>청소년과·교육지원과</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4-2. 지표 4개 — 새 예산 없이 측정 가능</h3>
+<div class="tw"><table class="wide">
+<thead>
+<tr>
+<th>지표</th>
+<th>정의</th>
+<th style="text-align: right;">현재 값</th>
+<th style="text-align: right;">2027 목표(제안)</th>
+<th>측정 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>여자 청소년 보호정원</strong></td>
+<td>구 내 일시·단기 쉼터의 여자 정원</td>
+<td style="text-align: right;"><strong>0명</strong></td>
+<td style="text-align: right;">2명(전환형) → 10명</td>
+<td>시설 인가 정원</td>
+</tr>
+<tr>
+<td><strong>기관 간 의뢰 건수</strong></td>
+<td>쉼터→꿈드림, 꿈드림→쉼터, 학교→꿈드림, 꿈드림→자립지원관</td>
+<td style="text-align: right;">미집계</td>
+<td style="text-align: right;">연 20건, 문서화</td>
+<td>공동의뢰서 접수대장</td>
+</tr>
+<tr>
+<td><strong>거리 발굴 건수</strong></td>
+<td>아웃리치·드롭인에서 새로 조우한 위기청소년</td>
+<td style="text-align: right;">자체 발굴 8명</td>
+<td style="text-align: right;">연 30명</td>
+<td>아웃리치 일지</td>
+</tr>
+<tr>
+<td><strong>안전망 주소 입력률</strong></td>
+<td>쉼터 입소 기록 중 거주지(동) 입력 비율</td>
+<td style="text-align: right;"><strong>0%</strong></td>
+<td style="text-align: right;">100%</td>
+<td>청소년안전망 시스템</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. 한계와 확인이 필요한 것</h2>
+<ol>
+<li><strong>제6기 계획(안)은 확정본이 아닙니다.</strong> 2026.10.14 작성, 의견수렴 11.16 마감. 이후 심의·확정·의회 보고 여부는 공개자료에서 확인하지 못했습니다. 확정본에서 사업·예산이 달라질 수 있습니다.</li>
+<li><strong>기관 목록의 정밀도.</strong> 2026년 상태는 기관 홈페이지·서울시·교육청·공공데이터로 확인한 값이고, <code>유지 추정</code> 33곳은 개별 방문 확인을 하지 않았습니다. <strong>방문·전화 전 재확인</strong>을 권합니다.</li>
+<li><strong>번동 청소년 문화의집의 구체 주소</strong>는 확인하지 못했습니다(2026 완공, 연면적 2,557.8㎡·총사업비 177억 원은 구의회 자료로 확인).</li>
+<li><strong>청소년방과후아카데미 운영 개소</strong>는 난나 1곳으로 파악했으나, 서울시·구 통계로 재확인하지 못했습니다.</li>
+<li><strong>강북구 학대피해아동쉼터 설치·정원</strong>은 공개자료에서 확인되지 않았습니다.</li>
+<li><strong>강북드림 실제 이용자의 거주지·성별 구성</strong>은 공개자료에 없습니다(주소 미입력). 꿈드림 254명과의 중복 여부도 확인 불가입니다.</li>
+<li><strong>서울아지트의 연간 조우·상담 건수</strong>는 받지 못했습니다. 정원·개소 지표에도 잡히지 않습니다.</li>
+<li><strong>미등록·난민 청소년 수</strong>는 자치구 단위 통계가 존재하지 않습니다. 이는 이 보고서의 한계가 아니라 <strong>행정 통계의 한계</strong>입니다.</li>
+<li><strong>서울시 고립·은둔청소년 원스톱 패키지 9개소에 강북구가 포함되는지</strong>, <strong>서울이 청년미래센터 배치 지역인지</strong>는 확인하지 못했습니다.</li>
+<li><strong>타 국·과 사업 6개의 2026년 예산 규모</strong>는 확인하지 않았습니다. 「2025년 강북구 주요업무계획」에 사업 내용만 있어, '새 예산 없이 가능한가'는 사업 구조로 판단한 것입니다.</li>
+<li><strong>동별 시설 배치는 주소를 행정동 경계에 대입한 값</strong>입니다. 도로가 경계를 지나는 주소(삼양로 246·487, 삼각산로 157 등)는 인접 동과 1개 차이 날 수 있습니다.</li>
+<li><strong>인구 수치는 2026.10.31 기준</strong>이고, 「2025년 강북구 주요업무계획」을 인용한 총인구 286,607명·65세 73,692명(25.71%)은 시점이 다릅니다. 본 보고서는 <strong>2026.10.31 원자료로 통일</strong>했습니다.</li>
+</ol>
+<hr />
+<div class="sources"><h2>6. 출처</h2>
+<p><strong>인구·학교·시설 원자료</strong></p>
+<ul>
+<li>강북구 「강북구 인구현황(2026.10.31 기준)」, 자치행정과, 2026-11-02 게시 — 총인구·동별·1세 단위 연령별(아동 0~17·청소년 9~24세 합산은 본 보고서 계산)</li>
+<li>서울특별시교육청 「2026년 상반기 학교별 일람표(2026.4.1 기준)」, 서울교육시각화시스템</li>
+<li>한국교육시설안전원 「전국초중등학교위치표준데이터」(2026-10-01), 행정동 경계 <code>HangJeongDong_ver20261001</code></li>
+<li>서울특별시 강북구 「지역아동센터 현황」(공공데이터 15055347, 2026-05-22)</li>
+<li>강북구 「우리동네키움센터 운영 현황」(청소년과, 최종수정 2025-08-01), 강북구 6호점 키움센터 기관안내</li>
+<li>서울시사회복지관협회 회원기관, 강북구 「복지시설」·「도서관」 현황(2026-11-30 수정), 강북문화정보도서관 연혁</li>
+<li>강북구 「위원회 운영현황」(2026.3.12 기준, 최종수정 2026.11.23) — 청소년 복지 심의위원회</li>
+<li>서울시 「시립청소년시설」 현황, 청소년안전망 센터정보(2026-07-03), 서울시 청소년쉼터 17개소 현황</li>
+</ul>
+<p><strong>2023년 목록과의 대조</strong></p>
+<ul>
+<li>「제2부. 강북구 영역별 교육복지 자원 목록」 14쪽(2023년 기준, 사용자 제공 2026-11-28) — 174개 항목 1:1 대조</li>
+<li>서울Pn 2022-12-23(솔샘중·고 교명 변경), 서울시사회복지관협회 기관명 변경 안내(2024-01-12), 서울시교육청 「2026년 지역교육복지센터 현황」(2026.7.1)</li>
+<li>서울일보·시정일보 2026-11-12, 서울시티 2026-07-24(진로직업체험지원센터 이전), 성북강북교육지원청 강북Wee센터 안내</li>
+</ul>
+<p><strong>청소년 현황·안전망</strong></p>
+<ul>
+<li>강북구청 청소년과, 「강북구 학교 밖 청소년 현황」, 2026.11.24 작성(2026.10월 기준)</li>
+<li>현장 확인(2026.11.28, 사용자 전달): 강북일시청소년쉼터(강북드림) 담당자 — 아웃리치 주 3회·연합 연 16회·<strong>청소년안전망 시스템 주소 미입력</strong> / 서울카톨릭청소년이동쉼터(서울아지트) — 수유 일대, 수요일 17~22시 번남어린이공원</li>
+<li>강북구 제5기·제6기 지역사회보장계획(2026.10.14 계획(안), 고시공고 제2026-1552호) 및 2023~2026 연차별 시행계획·시행결과</li>
+<li>「청소년복지 지원법」 제16조·제16조의2·제29조·제31조·제32조, 「학교 밖 청소년 지원에 관한 법률」, 「아동복지법」 제3조·제16조의3·제53조의2, 「형의 집행 및 수용자의 처우에 관한 법률」 제53조의2(2026.12.24 시행), 「가족돌봄 등 위기아동·청년 지원에 관한 법률」(2026.3.26 시행)</li>
+<li>성평등가족부 「2026년 청소년사업 안내」(2026.1.14), 고용노동부 공고 제2026-5호(2026년 청년도전지원사업), 국토교통부 유스타트 3.0 관련 지침(2025.9.20)</li>
+<li>행정안전부 「지방자치단체 외국인주민 현황」(2024.11.1) — 강북구 9,563명, 18세 이하 자녀 2,604명(13~15세 496·16~18세 394)</li>
+<li>성평등가족부 「이주배경가족 맞춤형 통합지원」 시범사업 보도(2026.1.28, 강북구 가족센터 방문)</li>
+<li>연합뉴스 2024-02-01(우이동 청소년 문화센터), 2025-04-11(수유동 청소년 문화센터), 2024-04-25(청년일자리센터·1인가구지원센터)</li>
+<li>북부신문 2026-11-11(강북구의회 청소년 전용공간 조성 방향), 강북구의회 행정보건위원회 회의록(2023.12.11) — 번동 청소년문화의집·미아동 194-2 기부채납</li>
+<li>TERRANOVA 「강북구 지역구조와 정책체계 분석」 ②③(2026.5) — 빈집 253호, 주민공동이용시설 6개소, SH·LH 수요자맞춤형, 청년 일자리 4개 거점, 정신응급 MOU·고립은둔 예방교육, IT희망나눔 PC, 야간 합동순찰(원자료 「2025년 강북구 주요업무계획」)</li>
+</ul>
+<p><strong>강북구 보건·청년 시설</strong></p>
+<ul>
+<li>강북구보건소 부서안내(보건지소 위치·연락처, 2026), 삼각산보건지소 층별안내(2026-07-06)</li>
+<li>강북구 「청년지원」 안내 — 청년일자리센터 위치·연락처(최종수정 2025-07-11)</li>
+<li>사단법인 강북주거복지센터(gbhouse.or.kr, 02-980-4808), 서울자립지원전담기관 자치구별 기관 목록(도봉주거안심종합센터 02-6098-1200)</li>
+</ul>
+<p><strong>선행 분석(교차 확인)</strong></p>
+<ul>
+<li>「강북구 지역자원 목록 2023→2026 최신화」, 「강북구 청소년·학교·13개 동 심층 분석(2026-11 최신화판)」, 「강북구 제5·6기 지역사회보장계획 비교 분석(2026-12-01 보완)」, 「2026년 11월 말 기준 중앙·서울·강북구 청소년·복지 다층 정책 종합 분석」</li>
+</ul>
+<hr />
+<p><em>모든 수치는 위 출처에서 확인한 값이며, 확인되지 않은 값은 <code>미확인</code>으로 표기했습니다. 개인을 식별할 수 있는 정보는 포함하지 않았습니다. §4의 제안은 오경옥(OH Kyoungok)의 분석·제언이며, 근거가 되는 사실과 구분해 읽으시기 바랍니다.</em></p></div></div></body></html>
