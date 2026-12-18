@@ -16,6 +16,15 @@
 
 연동 안내: `downloads/건강특화_6종_웹설문지_구글시트_연동가이드.md` (소장님용 2~3분 가이드)
 
+## 배포 주소 (GitHub Pages)
+
+`gh-pages` 브랜치 루트에 같은 `index.html` 이 올라가 있고, GitHub Pages 주소로 바로 열립니다.
+
+- 6종 선택 화면: <https://hamun94.github.io/youth-policy-research/>
+- 대상별: `https://hamun94.github.io/youth-policy-research/?type=1` ~ `?type=6`
+- (대체) htmlpreview: `https://htmlpreview.github.io/?https://github.com/hamun94/youth-policy-research/blob/main/shelter/forms/health-special-2026/index.html?type=1`
+  (htmlpreview도 주소 안의 `?type=N` 을 읽도록 보완해 두었습니다)
+
 ## 6종 링크 (파라미터)
 
 | 번호 | 링크 | 대상 | 구성 |
