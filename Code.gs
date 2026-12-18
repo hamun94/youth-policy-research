@@ -14,6 +14,10 @@
  * - doPost: JSON을 받아 설문 번호별 시트 탭에 한 줄씩 누적 저장(탭·헤더 자동 생성).
  * - doGet : 상태 확인용 "OK"만 반환. 시트의 응답 내용은 어떤 경우에도 외부로 조회되지 않는다.
  * - 시트를 여는 권한(소장님 계정)을 가진 사람만 스프레드시트에서 응답을 볼 수 있다.
+ * - 응답 열(headers)은 웹 설문이 보내는 columns 순서를 그대로 따른다:
+ *   첫 화면 동의 4열(동의_1_연구참여_필수, 동의_2_민감정보_필수, 동의_3_AI보조처리_선택,
+ *   동의_4_면담녹음_선택) → 문항 열 → 맨 끝 작성자_휴대전화_뒷자리.
+ *   (columns를 동적으로 읽으므로 열이 늘어나도 이 코드는 고칠 필요가 없다.)
  * ---------------------------------------------------------------------------
  */
 
@@ -193,12 +197,24 @@ function testInsert() {
     submitted_at: Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss"),
     locale: "ko-KR",
     page_url: "test",
-    // 문항 열은 payload의 columns를 그대로 따라간다. 작성자 확인(휴대전화 뒷자리 4자리)은 맨 마지막 열이다.
+    // 문항 열은 payload의 columns를 그대로 따라간다.
+    // 첫 화면 동의 4열(맨 앞) → 문항 열 → 작성자 확인(휴대전화 뒷자리 4자리, 맨 마지막 열).
     columns: [
+      { id: "consent_participation", label: "동의_1_연구참여_필수" },
+      { id: "consent_sensitive", label: "동의_2_민감정보_필수" },
+      { id: "consent_ai", label: "동의_3_AI보조처리_선택" },
+      { id: "consent_recording", label: "동의_4_면담녹음_선택" },
       { id: "t1q1", label: "1. 지금 몇 살이에요?" },
       { id: "respondent_phone_last4", label: "작성자_휴대전화_뒷자리" }
     ],
-    answers: { t1q1: "10", respondent_phone_last4: "1234" }
+    answers: {
+      consent_participation: "동의",
+      consent_sensitive: "동의",
+      consent_ai: "동의",
+      consent_recording: "미동의",
+      t1q1: "10",
+      respondent_phone_last4: "1234"
+    }
   };
   var res = doPost({ postData: { contents: JSON.stringify(payload) } });
   Logger.log(res.getContent());
