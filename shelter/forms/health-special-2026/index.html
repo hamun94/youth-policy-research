@@ -201,7 +201,7 @@ textarea.text-input{resize:vertical;min-height:88px;line-height:1.55}
 .result-card p{font-size:.9rem}
 .fb-box{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
 .fb-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
-.fb-box textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.78rem;line-height:1.5;background:#fbfdff;color:#2e3e4e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#fb-text{display:block;width:100%;min-height:200px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.78rem;line-height:1.5;background:#fbfdff;color:#2e3e4e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
 .result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 
 /* ===================== BUTTONS / NAV ===================== */
@@ -406,6 +406,7 @@ function stepPct(){
   return Math.round(state.step / (total - 1) * 100);
 }
 function stepTitleParts(){
+  if (state.result) return {title:"제출 완료", sub:""};
   const s = SURVEY.steps[state.step];
   if (s.kind === "intro") return {title:"시작 안내", sub:""};
   if (s.kind === "review") return {title:"제출 전 확인", sub:""};
