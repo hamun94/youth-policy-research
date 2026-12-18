@@ -193,8 +193,12 @@ function testInsert() {
     submitted_at: Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss"),
     locale: "ko-KR",
     page_url: "test",
-    columns: [{ id: "t1q1", label: "1. 지금 몇 살이에요?" }],
-    answers: { t1q1: "10" }
+    // 문항 열은 payload의 columns를 그대로 따라간다. 작성자 확인(휴대전화 뒷자리 4자리)은 맨 마지막 열이다.
+    columns: [
+      { id: "t1q1", label: "1. 지금 몇 살이에요?" },
+      { id: "respondent_phone_last4", label: "작성자_휴대전화_뒷자리" }
+    ],
+    answers: { t1q1: "10", respondent_phone_last4: "1234" }
   };
   var res = doPost({ postData: { contents: JSON.stringify(payload) } });
   Logger.log(res.getContent());
