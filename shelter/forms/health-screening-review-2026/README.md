@@ -68,6 +68,7 @@
 | `build/template.html` | 화면 CSS·JS 템플릿 (`__REVIEW_DATA__` 자리에 데이터 주입) |
 | `build/build.py` | `python3 build/build.py` → `index.html` 재생성 |
 | `build/verify.py` | Playwright(390×844) 검증 — `python3 build/verify.py` 또는 `--url <라이브 주소>` |
+| `build/test_codegs.py` | Code.gs 모의 검증(Apps Script 가짜 객체로 `doPost` 실행) |
 | `preview/` | 검증 중 찍은 모바일(390×844)·데스크톱 스크린샷 |
 
 ## 제출 처리 (Google Sheets)
@@ -102,5 +103,7 @@
 ## 검증
 
 - 원문 대조: 114문항 원문·보기·하위 문항을 PDF 텍스트층과 공백 제거 후 전수 대조(누락 0).
-- 로컬 Playwright(390×844): `build/verify.py` **97 / 97 통과**, JS 오류 0건 — 전 114문항 렌더링, 배지·응답 형식, 일괄 유지/되돌리기, 개별 수정·삭제+의견 강조, 직군 필수, 휴대전화 뒷자리 4자리 차단(빈 값·2자리·문자·5자리)과 통과, 종합 의견, 제출 전 확인, payload(`survey_type: "7"` 등)·fallback 복사/JSON/TXT.
-- 라이브 GitHub Pages(`https://hamun94.github.io/youth-policy-research/screening-review/`): 같은 스크립트 `--url` 모드로 재검증.
+- 로컬 Playwright(390×844): `python3 build/verify.py` **97 / 97 통과**, JS 오류 0건 — 전 114문항 렌더링, 배지·응답 형식, 일괄 유지/되돌리기, 개별 수정·삭제+의견 강조, 직군 필수, 휴대전화 뒷자리 4자리 차단(빈 값·2자리·문자·5자리)과 통과, 종합 의견, 제출 전 확인, payload(`survey_type: "7"` 등)·fallback 복사/JSON/TXT.
+- 라이브 GitHub Pages(`https://hamun94.github.io/youth-policy-research/screening-review/`): 같은 스크립트를 `python3 build/verify.py --url https://hamun94.github.io/youth-policy-research/screening-review/` 로 실행해 **97 / 97 통과**, JS 오류 0건. (라이브 응답 HTML은 로컬 `index.html`과 바이트 동일)
+- Code.gs 모의 검증: `python3 build/test_codegs.py` **16 / 16 통과** — Apps Script 전역 객체를 가짜로 만든 뒤 페이지가 만든 실제 payload로 `doPost` 실행 → `7_스크리닝검토` 탭·헤더 243열(관리 7 + 236)·행 저장, 수식 인젝션 방지(`'=`), `doGet` → `OK`, 같은 스크립트로 6종(1번) 탭 호환 저장까지 확인.
+- 배포 후 루트 6종 설문지(`https://hamun94.github.io/youth-policy-research/`, `?type=1`~`?type=6`)는 그대로 200 응답(파일 변경 없음).
