@@ -1,0 +1,2285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16506f">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316506f'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3E%E2%9C%93%3C/text%3E%3C/svg%3E">
+<title>거리청소년 1·2차 문진표 문항 검토 — 2027 건강 스크리닝 · 의정부시일시청소년쉼터(이동형) 포텐</title>
+<meta name="description" content="2027년 거리·가정 밖 청소년 건강 스크리닝에 활용할 거리청소년 1차·2차 문진표의 문항별 검토 페이지 — 의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’ · 사단법인 청소년문화공동체 십대지기.">
+<style>
+:root{
+  --bg:#f3f6fb; --card:#fff; --ink:#13202c; --sub:#586a7c; --line:#d8e0eb; --line-soft:#e9eef5;
+  --brand:#16506f; --brand-2:#2b7fae; --brand-soft:#e7f1f8; --accent:#f2b33d;
+  --ok:#1f7a53; --ok-bg:#e8f6ef; --warn:#8a5a00; --warn-bg:#fff5df; --err:#b3261e; --err-bg:#fdeceb;
+  --edit:#a86500; --edit-bg:#fff5df; --del:#b3261e; --del-bg:#fdeceb;
+  --radius:16px; --shadow:0 1px 2px rgba(16,40,70,.05), 0 10px 26px rgba(16,40,70,.06);
+  --touch:48px;
+}
+body[data-theme="review"]{ --brand:#16506f; --brand-2:#2b7fae; --brand-soft:#e7f1f8; }
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:16px;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4{margin:0;line-height:1.35;letter-spacing:-.02em}
+p{margin:.45em 0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+code{background:#eef3f9;padding:1px 5px;border-radius:5px;font-size:.88em;word-break:break-all}
+[hidden]{display:none !important}
+
+/* ===================== TOP BAR ===================== */
+.topbar{position:sticky;top:0;z-index:60;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 2px 12px rgba(10,36,60,.2)}
+.topbar-in{max-width:760px;margin:0 auto;padding:10px 16px 0}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.72rem;opacity:.92;letter-spacing:.01em}
+.top-brand{font-weight:700}
+.top-stepno{white-space:nowrap;font-variant-numeric:tabular-nums}
+.top-title{display:flex;align-items:center;gap:8px;font-size:1.02rem;font-weight:800;margin-top:2px;line-height:1.35}
+.top-title .badge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;padding:0 6px;border-radius:9px;background:rgba(255,255,255,.2);font-size:.78rem;font-weight:800;flex:0 0 auto}
+.top-step{font-size:.78rem;opacity:.92;margin-top:1px;display:flex;flex-wrap:wrap;gap:2px 8px}
+.top-step b{font-weight:700}
+.progress{height:6px;border-radius:999px;background:rgba(255,255,255,.25);margin:8px 0 10px;overflow:hidden}
+.progress>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffe08a,var(--accent));transition:width .25s ease}
+
+/* ===================== LAYOUT ===================== */
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 120px}
+.step-head{margin:4px 2px 12px}
+.step-head .step-kicker{font-size:.8rem;font-weight:800;color:var(--brand-2);letter-spacing:.02em}
+.step-head h2{font-size:1.18rem;margin-top:2px}
+.step-head .step-sub{color:var(--sub);font-size:.86rem;margin-top:2px}
+.step-head .step-note{font-size:.79rem;color:#2f4356;background:var(--brand-soft);border:1px solid #cfe2f0;border-radius:10px;padding:8px 11px;margin:8px 0 0;line-height:1.5}
+.site-foot{max-width:760px;margin:0 auto;padding:6px 16px 30px;font-size:.75rem;color:var(--sub);text-align:center;line-height:1.6}
+.site-foot b{color:#3c4f62}
+
+/* ===================== TABS (단계 바로가기) ===================== */
+.tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 9px;margin:0 -2px 6px;scrollbar-width:thin}
+.tab{flex:0 0 auto;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:44px;padding:5px 11px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:#3a4b5d;font-size:.78rem;font-weight:800;line-height:1.25;white-space:nowrap}
+.tab .tab-cnt{font-size:.68rem;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.tab .tab-cnt:empty{display:none}
+.tab.done .tab-cnt{color:var(--ok)}
+.tab.on{border-color:var(--brand);background:var(--brand);color:#fff}
+.tab.on .tab-cnt{color:#ffe08a}
+
+/* ===================== SECTION TOOLS ===================== */
+.sec-tools{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:0 0 14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.sec-count{font-size:.86rem;font-weight:800;color:var(--brand);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec-count b{font-size:1.08rem;font-variant-numeric:tabular-nums}
+.done-chip{font-size:.72rem;font-weight:800;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:2px 8px}
+.btn-bulk{width:100%;min-height:46px;border:1.5px solid var(--brand-2);background:var(--brand-soft);color:var(--brand);border-radius:12px;font-size:.9rem;font-weight:800;padding:8px 12px;line-height:1.35}
+.btn-bulk:active{background:#d8e8f5}
+.btn-bulk:disabled{opacity:.55;border-color:var(--line);background:#f4f7fb;color:var(--sub)}
+.btn-undo{align-self:flex-start;border:1px solid var(--line);background:#fff;color:var(--brand);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800}
+
+/* ===================== ITEM CARD ===================== */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 13px;margin:0 0 12px;box-shadow:var(--shadow)}
+.qcard.v-keep{border-left:4px solid #4c9f7a}
+.qcard.v-edit{border-left:4px solid var(--edit)}
+.qcard.v-del{border-left:4px solid var(--del)}
+.qhead{display:flex;align-items:flex-start;gap:10px}
+.qno{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 7px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:.84rem;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.qmain{flex:1;min-width:0}
+.qtext{font-size:1.01rem;font-weight:800;line-height:1.5;word-break:keep-all}
+.qbadges{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;border-radius:999px;padding:2px 8px;line-height:1.4}
+.tag-common{background:var(--brand-soft);color:var(--brand)}
+.tag-female{background:#fbe9f1;color:#9c2f63}
+.tag-male{background:#e6eefb;color:#2c58a0}
+.resp{display:inline-block;font-size:.7rem;font-weight:700;color:var(--sub);background:#f1f5fa;border:1px solid var(--line-soft);border-radius:999px;padding:2px 8px;line-height:1.4}
+.qopts{display:flex;flex-wrap:wrap;gap:4px 12px;margin:9px 0 0 44px;padding:8px 10px;background:#f6f9fc;border:1px dashed var(--line);border-radius:10px;font-size:.8rem;color:#3a4b5d;line-height:1.5}
+.qsub{margin:9px 0 0 44px;padding:8px 10px 8px 24px;background:#f6f9fc;border:1px dashed var(--line);border-radius:10px;font-size:.8rem;color:#3a4b5d;line-height:1.55}
+.qnote{margin:7px 0 0 44px;font-size:.76rem;color:var(--warn);font-weight:700}
+.qhint{margin:8px 0 0 0;font-size:.84rem;color:var(--sub)}
+.qbody{margin-top:12px}
+
+/* ===================== VERDICT BUTTONS ===================== */
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.vbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:6px 4px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:.86rem;font-weight:800;color:#3a4b5d;cursor:pointer;text-align:center;line-height:1.25;transition:border-color .12s,background .12s,color .12s}
+.vbtn input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.vbtn:focus-within{outline:3px solid rgba(43,127,174,.35);outline-offset:2px}
+.vbtn.keep:not(.on){border-color:#bfe0cf;color:#1f6f4c;background:#f5fbf8}
+.vbtn.edit:not(.on){border-color:#ecd3a6;color:#8a5a00;background:#fffaf0}
+.vbtn.del:not(.on){border-color:#f0c1bd;color:#9d2b24;background:#fff7f6}
+.vbtn.keep.on{border-color:var(--ok);background:var(--ok);color:#fff}
+.vbtn.edit.on{border-color:var(--edit);background:var(--edit);color:#fff}
+.vbtn.del.on{border-color:var(--del);background:var(--del);color:#fff}
+
+/* ===================== COMMENT (FIELDS 규칙 뒤에 두어 우선 적용) ===================== */
+.comment-wrap{margin-top:9px}
+.comment-label{display:block;font-size:.76rem;font-weight:800;color:var(--sub);margin:0 0 4px;line-height:1.4}
+.opt-tag{font-weight:700;font-size:.68rem;color:var(--sub);background:#eef3f9;border-radius:999px;padding:1px 6px;margin-left:3px}
+.cl-emph{display:none}
+.comment-wrap.emph .cl-normal{display:none}
+.comment-wrap.emph .cl-emph{display:inline}
+.comment-wrap.emph.edit .cl-del{display:none}
+.comment-wrap.emph.del .cl-edit{display:none}
+.comment-wrap.emph.edit .cl-edit{display:inline;color:#8a5a00}
+.comment-wrap.emph.del .cl-del{display:inline;color:#9d2b24}
+.comment-wrap.emph .comment-label{font-size:.8rem}
+.comment-wrap .comment-input{display:block;width:100%;min-height:44px;padding:9px 11px;font-size:.9rem;line-height:1.5;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);resize:none;overflow:hidden}
+.comment-wrap .comment-input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(43,127,174,.18)}
+.comment-wrap.emph.edit .comment-input{border-color:var(--edit);background:#fffaf0;box-shadow:0 0 0 3px rgba(168,101,0,.12)}
+.comment-wrap.emph.del .comment-input{border-color:var(--del);background:#fff7f6;box-shadow:0 0 0 3px rgba(179,38,30,.10)}
+
+/* ===================== FIELDS ===================== */
+.field-block{margin:0 0 14px}
+.field-block:last-child{margin-bottom:0}
+.field-label{font-size:.84rem;font-weight:800;color:var(--brand);margin:0 0 6px;letter-spacing:.01em}
+.text-input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:.95rem;background:#fff;color:var(--ink);min-height:var(--touch)}
+textarea.text-input{resize:vertical;min-height:88px;line-height:1.55}
+.text-input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(43,127,174,.18)}
+.other-wrap{margin-top:8px}
+.req-badge{display:inline-flex;align-items:center;flex:0 0 auto;margin-top:2px;font-size:.72rem;font-weight:800;line-height:1.3;color:#fff;background:var(--err);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.inline-err{margin:6px 0 0;font-size:.82rem;font-weight:700;color:var(--err);background:var(--err-bg);border:1px solid #f0c1bd;border-radius:10px;padding:7px 10px;line-height:1.45}
+/* textarea.comment-input 은 위 COMMENT 절의 .comment-wrap .comment-input 규칙(0,2,0)이 textarea.text-input(0,1,1) 보다 우선한다 */
+
+/* Reviewer role (radio list, 기존 6종 설문과 같은 .opt 스타일) */
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;min-height:var(--touch);padding:10px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;position:relative;transition:border-color .12s,background .12s,box-shadow .12s}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.opt-mark{flex:0 0 auto;width:20px;height:20px;border:2px solid #9fb2c6;border-radius:50%;background:#fff;display:inline-block;position:relative}
+.opt-wrap.on>.opt{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 1px var(--brand) inset}
+.opt-wrap.on>.opt .opt-mark{border-color:var(--brand);background:var(--brand)}
+.opt-wrap.on>.opt .opt-mark::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.opt:focus-within{outline:3px solid rgba(43,127,174,.35);outline-offset:2px}
+.opt-t{font-size:.95rem;line-height:1.42;flex:1}
+
+/* Phone4 */
+.phone4-wrap{display:flex;flex-direction:column;gap:7px}
+.phone4-input{max-width:210px;font-weight:800;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.phone4-input.invalid{border-color:var(--err);box-shadow:0 0 0 3px rgba(179,38,30,.14)}
+.phone4-msg{margin:0;font-size:.82rem;font-weight:700;color:var(--err);background:var(--err-bg);border:1px solid #f0c1bd;border-radius:10px;padding:7px 10px;line-height:1.45}
+
+/* ===================== INTRO ===================== */
+.intro-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 17px 18px;box-shadow:var(--shadow)}
+.intro-top{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.big-badge{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:40px;padding:0 10px;border-radius:12px;background:var(--brand);color:#fff;font-size:.92rem;font-weight:800;margin-bottom:6px;align-self:flex-start}
+.intro-top h1{font-size:1.42rem;letter-spacing:-.03em}
+.intro-top .subtitle{color:var(--sub);font-size:.86rem;margin-top:4px}
+.intro-block{font-size:.93rem}
+.intro-block p{margin:.4em 0}
+.sec-h{font-size:.95rem;color:var(--brand);margin:14px 0 4px;display:flex;align-items:center;gap:6px}
+.quote-box{background:var(--brand-soft);border-left:5px solid var(--brand);border-radius:12px;padding:13px 14px;margin:12px 0}
+.quote-box h3{font-size:.88rem;color:var(--brand);margin-bottom:6px}
+.quote-box ul{list-style:none;margin:0;padding:0}
+.quote-box li{font-size:.9rem;line-height:1.62}
+.src-group{margin:9px 0 0;padding-top:8px;border-top:1px dashed #b9d3e6}
+.src-group:first-of-type{border-top:0;padding-top:0;margin-top:4px}
+.src-name{font-size:.93rem;font-weight:800;color:var(--brand)}
+.src-name span{font-size:.75rem;font-weight:700;color:var(--brand-2);margin-left:4px}
+.src-group ul{margin:4px 0 0;padding-left:1.05em;list-style:disc}
+.src-group li{font-size:.86rem}
+.src-sub{font-size:.76rem;color:var(--sub);margin:6px 0 0}
+.notice{background:#f4f8fc;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:10px 0}
+.notice h3{font-size:.86rem;color:var(--brand);margin-bottom:4px}
+.notice ul{margin:0;padding-left:1.1em;font-size:.86rem;color:#35475a}
+.notice li{margin:3px 0}
+.fold{border:1px solid var(--line);border-radius:12px;margin:12px 0 0;background:#fff}
+.fold summary{cursor:pointer;padding:11px 13px;font-size:.88rem;font-weight:800;color:var(--brand);list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::before{content:"▸ ";font-size:.8em}
+.fold[open] summary::before{content:"▾ "}
+.fold-body{padding:0 14px 12px;font-size:.86rem;color:#35475a}
+.fold-body p{margin:.5em 0}
+.fold-body ol,.fold-body ul{margin:.4em 0;padding-left:1.2em}
+.fold-body li{margin:4px 0}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 16px 16px;margin-top:14px;box-shadow:var(--shadow)}
+.info-card.has-err{border-color:var(--err);box-shadow:0 0 0 3px rgba(179,38,30,.12), var(--shadow)}
+.card-h{font-size:1.08rem;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.src-note{font-size:.78rem;color:var(--sub);line-height:1.55;margin:8px 0}
+
+/* ===================== REVIEW / RESULT ===================== */
+.review-card, .result-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 16px;box-shadow:var(--shadow)}
+.review-card h1{font-size:1.3rem;margin-bottom:2px}
+.review-card .subtitle{color:var(--sub);font-size:.85rem;margin:0}
+.review-stats{margin:14px 0 4px;font-size:1.15rem;font-weight:800;color:var(--brand)}
+.review-stats b{font-size:1.7rem}
+.stat-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.chip{font-size:.76rem;font-weight:800;border-radius:999px;padding:3px 10px}
+.chip.keep{background:var(--ok-bg);color:var(--ok)}
+.chip.edit{background:var(--edit-bg);color:#8a5a00}
+.chip.del{background:var(--del-bg);color:#9d2b24}
+.chip.none{background:#eef3f9;color:var(--sub)}
+.rev-h{font-size:.95rem;color:var(--brand);margin:16px 0 6px;padding-top:12px;border-top:1px solid var(--line-soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rev-h .cnt{font-size:.76rem;font-weight:800;color:var(--brand-2);background:var(--brand-soft);border-radius:999px;padding:1px 8px}
+.unanswered{margin:8px 0 4px;border:1px solid var(--line);border-radius:10px;background:#fffdf5;padding:0 11px}
+.unanswered summary{font-size:.83rem;color:var(--warn);font-weight:800;cursor:pointer;padding:8px 0}
+.unanswered ul{margin:0 0 9px;padding-left:1.1em;font-size:.82rem;color:#415365}
+.unanswered li{margin:2px 0}
+.chg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.chg-item{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#fbfdff}
+.chg-item.edit{border-left:4px solid var(--edit)}
+.chg-item.del{border-left:4px solid var(--del)}
+.chg-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.82rem;font-weight:800}
+.chg-no{font-weight:800;color:var(--brand)}
+.chg-text{font-size:.86rem;font-weight:700;margin-top:2px;line-height:1.5}
+.chg-comment{font-size:.84rem;color:#35475a;margin-top:5px;background:#fff;border:1px solid var(--line-soft);border-radius:8px;padding:6px 9px;white-space:pre-wrap}
+.chg-comment.empty{color:var(--sub);font-style:italic}
+.ov-item{margin:0 0 9px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}
+.ov-item .ov-t{font-size:.82rem;font-weight:800;color:var(--brand)}
+.ov-item .ov-v{font-size:.86rem;margin-top:3px;white-space:pre-wrap;color:#2f4356}
+.ov-item .ov-v.empty{color:var(--sub);font-style:italic}
+.kv{margin:0 0 5px;font-size:.86rem}
+.kv b{color:var(--brand);display:inline-block;min-width:96px}
+.empty-msg{font-size:.85rem;color:var(--sub);margin:4px 0}
+.result-card.ok{border-color:#b9e2cc;background:linear-gradient(180deg,#f1fbf5,#fff)}
+.result-card.warn{border-color:#efd9a8}
+.result-card.err{border-color:#f0c1bd}
+.result-ico{font-size:2rem;line-height:1;display:block;margin-bottom:6px}
+.result-card h1{font-size:1.35rem;margin-bottom:4px}
+.result-card p{font-size:.9rem}
+.fb-box{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.fb-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+#fb-text{display:block;width:100%;min-height:220px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.78rem;line-height:1.5;background:#fbfdff;color:#2e3e4e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+.result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+/* ===================== BUTTONS / NAV ===================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:10px 16px;border-radius:14px;border:1.5px solid transparent;font-size:.98rem;font-weight:800;transition:transform .05s, box-shadow .12s, background .12s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand);color:#fff;flex:1;box-shadow:0 4px 14px rgba(22,80,111,.25)}
+.btn.primary:disabled{opacity:.55}
+.btn.ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn.small{min-height:40px;padding:6px 12px;font-size:.82rem;border-radius:10px;border-color:var(--line);background:#fff;color:var(--brand)}
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(6px)}
+.navbar-in{max-width:760px;margin:0 auto;display:flex;gap:10px}
+.navbar .btn.ghost{flex:0 0 auto;min-width:92px}
+
+/* ===================== TOAST ===================== */
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(8px);background:#1d2c3b;color:#fff;font-size:.83rem;font-weight:700;padding:10px 16px;border-radius:16px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:86vw;text-align:center;box-shadow:0 6px 20px rgba(10,20,30,.25)}
+#toast.show{opacity:.95;transform:translateX(-50%) translateY(0)}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width:420px){
+  .qopts,.qsub,.qnote{margin-left:0}
+  .vbtn{font-size:.82rem;min-height:48px}
+  .top-title{font-size:.95rem}
+}
+@media (min-width:640px){
+  .wrap{padding:22px 20px 130px}
+  .qcard{padding:18px 20px 16px}
+  .qtext{font-size:1.06rem}
+  .intro-top h1{font-size:1.7rem}
+}
+@media print{
+  .topbar,.navbar,.tabs,.sec-tools,.verdict{display:none}
+  body{background:#fff}
+  .wrap{padding:0}
+  .qcard,.intro-card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body data-theme="review">
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   설정: Google Apps Script 웹앱 URL
+   - 기존 6종 설문지와 같은 스프레드시트(또는 별도 스프레드시트)의
+     [확장 프로그램 → Apps Script]에 Code.gs를 붙여넣고
+     [배포 → 새 배포 → 웹 앱]으로 배포한 뒤 받은 URL(…/exec)을
+     아래 따옴표 안에 붙여넣으세요.
+   - 비어 있으면 자동 전송 대신 ‘응답 내역 복사/저장’ 화면이 나옵니다.
+   ===================================================================== */
+const APPS_SCRIPT_URL = "";
+
+const APP_NAME = "forten-health-screening-review-2026";
+const APP_VERSION = "2026-12-18";
+const SURVEY_TYPE = "7";
+const SURVEY_TITLE = "건강 스크리닝 1·2차 문항 검토";
+const SHEET_TAB = "7_스크리닝검토";
+
+const VERDICTS = ["유지(적절)", "수정 필요", "삭제 제안"];
+const PHONE4_MSG = "작성자 확인을 위해 휴대전화 뒷자리 4자리를 입력해 주세요.";
+
+const DATA = {
+ "reviewerRoles": [
+  "의사",
+  "한의사",
+  "치과의사",
+  "간호사",
+  "약사",
+  "청소년쉼터 실무자·기관장",
+  "연구자",
+  "기타"
+ ],
+ "overallFields": [
+  {
+   "id": "overall_add",
+   "no": "1",
+   "title": "추가가 필요한 문항이나 증상",
+   "hint": "2027년 문진표에 새로 넣었으면 하는 문항이나 증상이 있으면 적어 주세요.",
+   "placeholder": "예: ○○ 증상 관련 문항, ○○ 선별도구 문항 — 어떤 청소년에게 왜 필요한지 함께 적어 주세요.",
+   "rows": 4
+  },
+  {
+   "id": "overall_remove",
+   "no": "2",
+   "title": "현장에서 삭제·통합이 필요한 문항",
+   "hint": "중복되거나 현장에서 쓰기 어렵다고 보는 문항이 있으면 문항 번호와 이유를 적어 주세요.",
+   "placeholder": "예: 2차① 15·16은 의미가 겹쳐 통합이 좋겠다 / 1차 11은 현장에서 묻기 어렵다.",
+   "rows": 4
+  },
+  {
+   "id": "overall_age_gender",
+   "no": "3",
+   "title": "연령(초등/중고)·성별 구분에 대한 의견",
+   "hint": "초등학생용과 중·고등학생용을 나눌 필요가 있는지, 남자·여자 청소년 문항 구분이 적절한지에 대한 의견을 적어 주세요.",
+   "placeholder": "예: 초등학생은 어휘를 더 쉽게 바꿔 별도 구성 필요 / 남자 청소년 전용 문항 보완 필요 등.",
+   "rows": 4
+  }
+ ],
+ "sections": [
+  {
+   "id": "t1a",
+   "part": "1차",
+   "tab": "1차① 남·여 공통",
+   "prefix": "1차",
+   "kicker": "1차 문진표 · 원문 1쪽",
+   "title": "① 남·여 청소년 모두 작성 (1~18번)",
+   "note": "원문 「1. 다음과 같은 증상이 있으면 모두 ∨표를 해주십시오.」 · 응답 형식: 예 / 아니오",
+   "items": [
+    {
+     "no": "1",
+     "text": "현재 감기에 걸렸다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_1",
+     "label": "1차 1"
+    },
+    {
+     "no": "2",
+     "text": "지난 한 주간 속쓰림이나 복통이 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_2",
+     "label": "1차 2"
+    },
+    {
+     "no": "3",
+     "text": "지난 한 주간 잇몸에 염증이나 치통이 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_3",
+     "label": "1차 3"
+    },
+    {
+     "no": "4",
+     "text": "지난 한 주간 피부 염증으로 가려움이나 통증이 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_4",
+     "label": "1차 4"
+    },
+    {
+     "no": "5",
+     "text": "지난 한 주간 눈에 눈꼽이 자주 끼거나 빨갛게 충혈된 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_5",
+     "label": "1차 5"
+    },
+    {
+     "no": "6",
+     "text": "지난 한 주간 귀에 통증이 있거나 고름이 나온 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_6",
+     "label": "1차 6"
+    },
+    {
+     "no": "7",
+     "text": "지금 현재 다치거나 찢어진 부위가 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_7",
+     "label": "1차 7"
+    },
+    {
+     "no": "8",
+     "text": "지난 한 주간 소변을 볼 때 따끔거리거나 통증이 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_8",
+     "label": "1차 8"
+    },
+    {
+     "no": "9",
+     "text": "지난 한 주간 성기 주변에 사마귀가 있거나 고름이 나온 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_9",
+     "label": "1차 9"
+    },
+    {
+     "no": "10",
+     "text": "지난 한 달간 특별한 이유없이 슬프고 우울한 적이 많았다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_10",
+     "label": "1차 10"
+    },
+    {
+     "no": "11",
+     "text": "지난 1년간 특별한 이유 없이 과도하게 좋은 기분이 일주일 이상 지속된 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_11",
+     "label": "1차 11"
+    },
+    {
+     "no": "12",
+     "text": "지난 한 달간 특별한 이유 없이 불안해지거나, 숨이 막혀 질식할 것 같은 공포를 느낀 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_12",
+     "label": "1차 12"
+    },
+    {
+     "no": "13",
+     "text": "지난 한 달간 잠들기가 어렵거나 자다가 깰 때가 자주 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_13",
+     "label": "1차 13"
+    },
+    {
+     "no": "14",
+     "text": "지난 한 달간 주변에 사람이 없는데도 어떤 소리가 들리거나 헛것을 본 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_14",
+     "label": "1차 14"
+    },
+    {
+     "no": "15",
+     "text": "지난 한 달간 누군가가 나를 해치려 하거나, 사람들이 나에 대해 수군대는 것 같은 느낌이 들 때가 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_15",
+     "label": "1차 15"
+    },
+    {
+     "no": "16",
+     "text": "지난 1년 동안 심각하게 자살을 생각하거나 시도한 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_16",
+     "label": "1차 16"
+    },
+    {
+     "no": "17",
+     "text": "지난 1년 동안 칼이나 날카로운 물건으로 몸에 상처를 낸 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_17",
+     "label": "1차 17"
+    },
+    {
+     "no": "18",
+     "text": "지난 한 주간 참기 힘든 두통이 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t1a_18",
+     "label": "1차 18"
+    }
+   ]
+  },
+  {
+   "id": "t1b",
+   "part": "1차",
+   "tab": "1차② 여자 청소년",
+   "prefix": "1차",
+   "kicker": "1차 문진표 · 원문 1쪽",
+   "title": "② 여자 청소년만 작성 (19~22번)",
+   "note": "원문 왼쪽 칸 표기 「여자 청소년만 작성」 · 응답 형식: 예 / 아니오",
+   "items": [
+    {
+     "no": "19",
+     "text": "지금까지 3개월 이상 생리가 없다.",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t1b_19",
+     "label": "1차 19"
+    },
+    {
+     "no": "20",
+     "text": "항상 생리통이 심해 약을 먹지 않으면 견디기 힘들다.",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t1b_20",
+     "label": "1차 20"
+    },
+    {
+     "no": "21",
+     "text": "지난 한 달간 팬티에 냄새나는 분비물이 있고 생식기가 가려워 긁은 적이 있다.",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t1b_21",
+     "label": "1차 21"
+    },
+    {
+     "no": "22",
+     "text": "지난 한 달간 배변과 상관없이 아랫배가 아프거나 허리통증이 있었다.",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t1b_22",
+     "label": "1차 22"
+    }
+   ]
+  },
+  {
+   "id": "t2a",
+   "part": "2차",
+   "tab": "2차① 일반 증상",
+   "prefix": "2차①",
+   "kicker": "2차 문진표 · 원문 1쪽",
+   "title": "① 일반적인 증상 (1~29번)",
+   "note": "원문 「1. 다음은 일반적인 증상에 대한 내용입니다. 지난 한 주간 다음과 같은 증상이 있으면 모두 ∨표를 해주십시오.」 · 응답 형식: 예 / 아니오",
+   "items": [
+    {
+     "no": "1",
+     "text": "콧물, 코막힘이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_1",
+     "label": "2차① 1"
+    },
+    {
+     "no": "2",
+     "text": "목 안에 염증이 있고 부어있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_2",
+     "label": "2차① 2"
+    },
+    {
+     "no": "3",
+     "text": "몸에 열이 나고 으슬으슬 춥다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_3",
+     "label": "2차① 3"
+    },
+    {
+     "no": "4",
+     "text": "기침이 2주 이상 지속적으로 나온다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_4",
+     "label": "2차① 4"
+    },
+    {
+     "no": "5",
+     "text": "조금만 운동해도 숨이 차거나 가슴이 아프다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_5",
+     "label": "2차① 5"
+    },
+    {
+     "no": "6",
+     "text": "귀가 아프거나 고름이 난다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_6",
+     "label": "2차① 6"
+    },
+    {
+     "no": "7",
+     "text": "위에 가스가 차 있고 소화가 잘 되지 않는다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_7",
+     "label": "2차① 7"
+    },
+    {
+     "no": "8",
+     "text": "속이 쓰리고 아프다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_8",
+     "label": "2차① 8"
+    },
+    {
+     "no": "9",
+     "text": "아랫배가 아프고 며칠 동안 설사를 계속 하고 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_9",
+     "label": "2차① 9"
+    },
+    {
+     "no": "10",
+     "text": "배변 시 굳은 변을 보거나 배변 횟수가 일주일에 2회 미만이다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_10",
+     "label": "2차① 10"
+    },
+    {
+     "no": "11",
+     "text": "충치가 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_11",
+     "label": "2차① 11"
+    },
+    {
+     "no": "12",
+     "text": "차갑거나 뜨거운 음식을 먹을 때 치아가 쑤시고 욱신거린다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_12",
+     "label": "2차① 12"
+    },
+    {
+     "no": "13",
+     "text": "치아가 깨졌거나 빠져 없는 부분이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_13",
+     "label": "2차① 13"
+    },
+    {
+     "no": "14",
+     "text": "잇몸이 아프거나 피가 나고 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_14",
+     "label": "2차① 14"
+    },
+    {
+     "no": "15",
+     "text": "혀 또는 입 안쪽 뺨에 상처가 있어 욱신거리며 아프다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_15",
+     "label": "2차① 15"
+    },
+    {
+     "no": "16",
+     "text": "음식물을 씹을 때 턱 관절이 아프거나 입이 잘 벌어지지 않는다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_16",
+     "label": "2차① 16"
+    },
+    {
+     "no": "17",
+     "text": "습진이나 무좀이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_17",
+     "label": "2차① 17"
+    },
+    {
+     "no": "18",
+     "text": "피부가 심하게 가렵다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_18",
+     "label": "2차① 18"
+    },
+    {
+     "no": "19",
+     "text": "두드러기가 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_19",
+     "label": "2차① 19"
+    },
+    {
+     "no": "20",
+     "text": "소변을 볼 때 통증이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_20",
+     "label": "2차① 20"
+    },
+    {
+     "no": "21",
+     "text": "소변을 보아도 오줌이 남아있는 느낌이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_21",
+     "label": "2차① 21"
+    },
+    {
+     "no": "22",
+     "text": "(남자 청소년만 응답) 성기 주변에 사마귀 같은 것이 생겼다.",
+     "tag": "male",
+     "resp": "예 / 아니오",
+     "id": "t2a_22",
+     "label": "2차① 22"
+    },
+    {
+     "no": "23",
+     "text": "(남자 청소년만 응답) 성기에서 노란색 고름 같은 분비물이 나온다.",
+     "tag": "male",
+     "resp": "예 / 아니오",
+     "id": "t2a_23",
+     "label": "2차① 23"
+    },
+    {
+     "no": "24",
+     "text": "뼈나 관절 등 다친 부위의 통증이 심하고 많이 부어 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_24",
+     "label": "2차① 24"
+    },
+    {
+     "no": "25",
+     "text": "움직일 때 뼈나 관절 등 다친 부위가 흔들리는 느낌이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_25",
+     "label": "2차① 25"
+    },
+    {
+     "no": "26",
+     "text": "눈에 뭔가 들어간 느낌이 계속해서 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_26",
+     "label": "2차① 26"
+    },
+    {
+     "no": "27",
+     "text": "눈이 가렵고 충혈되어 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_27",
+     "label": "2차① 27"
+    },
+    {
+     "no": "28",
+     "text": "어지럽고 가끔 현기증이 난다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_28",
+     "label": "2차① 28"
+    },
+    {
+     "no": "29",
+     "text": "두통이나 편두통이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2a_29",
+     "label": "2차① 29"
+    }
+   ]
+  },
+  {
+   "id": "t2b",
+   "part": "2차",
+   "tab": "2차② 한 달 경험",
+   "prefix": "2차②",
+   "kicker": "2차 문진표 · 원문 2쪽",
+   "title": "② 지난 한 달 간 자신이 경험한 것 (1~16번)",
+   "note": "원문 「2. 다음 내용을 읽고 지난 한 달 간 자신이 경험한 것에 해당되면 ‘예’, 그렇지 않으면 ‘아니오’에 ∨표 해주십시오.」 · 응답 형식: 예 / 아니오",
+   "items": [
+    {
+     "no": "1",
+     "text": "매사에 의욕이 없거나 기운이 없다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_1",
+     "label": "2차② 1"
+    },
+    {
+     "no": "2",
+     "text": "다른 사람과 함께 있어도 혼자 있는 기분이 든다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_2",
+     "label": "2차② 2"
+    },
+    {
+     "no": "3",
+     "text": "가끔씩 초조하고 안절부절 못한다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_3",
+     "label": "2차② 3"
+    },
+    {
+     "no": "4",
+     "text": "심장이 빨리 뛰거나 숨이 차서 죽을 것 같은 경험을 한 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_4",
+     "label": "2차② 4"
+    },
+    {
+     "no": "5",
+     "text": "잠이 잘 안 오거나 자다가 자주 깬다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_5",
+     "label": "2차② 5"
+    },
+    {
+     "no": "6",
+     "text": "소화불량, 복통이 자주 있고 심할 때도 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_6",
+     "label": "2차② 6"
+    },
+    {
+     "no": "7",
+     "text": "원인모를 두통이 자주 있고 심할 때도 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_7",
+     "label": "2차② 7"
+    },
+    {
+     "no": "8",
+     "text": "스마트폰이나 인터넷에서 내 이야기를 하는 것 같다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_8",
+     "label": "2차② 8"
+    },
+    {
+     "no": "9",
+     "text": "누군가가 나를 감시하고 해칠 것 같은 느낌이 들 때가 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_9",
+     "label": "2차② 9"
+    },
+    {
+     "no": "10",
+     "text": "남들한테 들리지 않는 소리가 들릴 때가 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_10",
+     "label": "2차② 10"
+    },
+    {
+     "no": "11",
+     "text": "내 생각에 나는 다른 친구들보다 이해력이 부족한 것 같다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_11",
+     "label": "2차② 11"
+    },
+    {
+     "no": "12",
+     "text": "주의집중이 어려워 무엇이든 지속해서 할 수가 없다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_12",
+     "label": "2차② 12"
+    },
+    {
+     "no": "13",
+     "text": "최근 1년 동안 심각하게 자살을 생각해 본 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_13",
+     "label": "2차② 13"
+    },
+    {
+     "no": "14",
+     "text": "최근 1년 동안 언제 어떻게 자살할지 구체적으로 계획한 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_14",
+     "label": "2차② 14"
+    },
+    {
+     "no": "15",
+     "text": "최근 1년 동안 실제로 자살을 시도해 본 경험이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_15",
+     "label": "2차② 15"
+    },
+    {
+     "no": "16",
+     "text": "최근 1년 동안 날카로운 물건으로 내 몸 어딘가에 상처를 낸 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2b_16",
+     "label": "2차② 16"
+    }
+   ]
+  },
+  {
+   "id": "t2c",
+   "part": "2차",
+   "tab": "2차③ 여자 청소년",
+   "prefix": "2차③",
+   "kicker": "2차 문진표 · 원문 2쪽",
+   "title": "③ 여자 청소년만 작성 (1~10번)",
+   "note": "원문 「3. (여자 청소년만 작성) 다음 내용을 읽고 최근 한 달 간 자신이 경험한 증상에 해당되면 ‘예’, 그렇지 않으면 ‘아니오’에 ∨표하거나 응답해 주십시오.」 · 응답 형식: 예 / 아니오",
+   "items": [
+    {
+     "no": "1",
+     "text": "2개월 이상 생리가 없다.",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t2c_1",
+     "label": "2차③ 1"
+    },
+    {
+     "no": "2",
+     "text": "감기에 걸린 것처럼 열이 난다.",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t2c_2",
+     "label": "2차③ 2"
+    },
+    {
+     "no": "3",
+     "text": "음식냄새가 싫고 속이 답답하다.",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t2c_3",
+     "label": "2차③ 3"
+    },
+    {
+     "no": "4",
+     "text": "생리통이 심하여 약을 먹지 않으면 견디기 힘들다.",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t2c_4",
+     "label": "2차③ 4"
+    },
+    {
+     "no": "5",
+     "text": "생식기(외음부 및 질)가 가려워 손으로 만지거나 긁는 경우가 있다.",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t2c_5",
+     "label": "2차③ 5"
+    },
+    {
+     "no": "6",
+     "text": "팬티에 묻어 나오는 분비물의 양이 많아지고, 이상한 냄새가 난다.",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t2c_6",
+     "label": "2차③ 6"
+    },
+    {
+     "no": "7",
+     "text": "배변과 상관없이 아랫배가 아프거나 허리통증이 있다.",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t2c_7",
+     "label": "2차③ 7"
+    },
+    {
+     "no": "8",
+     "text": "갑자기 생리양이 많아지면서 생리 기간이 길어졌다.",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t2c_8",
+     "label": "2차③ 8"
+    },
+    {
+     "no": "9",
+     "text": "변비는 없는데 아랫배가 부어오른 것처럼 불룩하거나, 만져보면 덩어리가 만져진다.",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t2c_9",
+     "label": "2차③ 9"
+    },
+    {
+     "no": "10",
+     "text": "생식기 주변에 좁쌀여드름과 같은 물집 또는 사마귀 등이 생겼다",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t2c_10",
+     "label": "2차③ 10"
+    }
+   ]
+  },
+  {
+   "id": "t2d",
+   "part": "2차",
+   "tab": "2차④ 건강생활 행동",
+   "prefix": "2차④",
+   "kicker": "2차 문진표 · 원문 3쪽",
+   "title": "④ 건강생활 행동 (1~18번, 15-1 포함)",
+   "note": "원문 「※ 다음은 여러분의 건강생활행동에 대한 질문입니다. 각 영역을 읽고 해당되는 사항에 응답해주세요.」 · 「4. 아래 내용은 여러분의 건강생활과 관련된 행동을 나타낸 것입니다. 내용을 읽고 자신에게 해당되는 사항에 ∨표 하거나 응답해 주십시오.」",
+   "items": [
+    {
+     "no": "1",
+     "text": "하루 세끼 중 두 끼 이상 못 먹을 때가 많다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_1",
+     "label": "2차④ 1"
+    },
+    {
+     "no": "2",
+     "text": "주로 인스턴트음식(라면, 햄버거 등)이나 과자로 끼니를 해결한다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_2",
+     "label": "2차④ 2"
+    },
+    {
+     "no": "3",
+     "text": "콘택트렌즈(컬러, 써클)를 장시간 착용할 때가 많다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_3",
+     "label": "2차④ 3"
+    },
+    {
+     "no": "4",
+     "text": "샤워를 하고 싶어도 씻지 못해 불편하다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_4",
+     "label": "2차④ 4"
+    },
+    {
+     "no": "5",
+     "text": "옷을 세탁하지 못해 찝찝하다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_5",
+     "label": "2차④ 5"
+    },
+    {
+     "no": "6",
+     "text": "개인용품(칫솔, 속옷, 수저, 면도기 등)을 친구들과 함께 사용한다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_6",
+     "label": "2차④ 6"
+    },
+    {
+     "no": "7",
+     "text": "최근 한 달간 잠 잘 곳이 마땅치 않아 노숙을 할 때가 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_7",
+     "label": "2차④ 7"
+    },
+    {
+     "no": "8",
+     "text": "최근 일주일동안 술을 1잔 이상 마신 날은 며칠입니까?",
+     "tag": "common",
+     "resp": "주관식 ( )일",
+     "id": "t2d_8",
+     "label": "2차④ 8"
+    },
+    {
+     "no": "9",
+     "text": "최근 한 달 간 음주 후 토한 적이 있거나 술병이 난 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_9",
+     "label": "2차④ 9"
+    },
+    {
+     "no": "10",
+     "text": "현재 흡연을 하고 있습니까?",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_10",
+     "label": "2차④ 10"
+    },
+    {
+     "no": "11",
+     "text": "(담배를 피우는 경우) 하루에 피는 담배양은 얼마나 됩니까?",
+     "tag": "common",
+     "resp": "①~④ 선택",
+     "opts": [
+      "① 1~10개비",
+      "② 11~19개비",
+      "③ 한 갑에서 ~ 2갑 정도",
+      "④ 2갑 이상"
+     ],
+     "id": "t2d_11",
+     "label": "2차④ 11"
+    },
+    {
+     "no": "12",
+     "text": "최근 1년 동안 담배를 끊으려고 시도한 적이 있습니까?",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_12",
+     "label": "2차④ 12"
+    },
+    {
+     "no": "13",
+     "text": "성관계 시 임신을 예방하기 위해 피임을 하였습니까?",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_13",
+     "label": "2차④ 13"
+    },
+    {
+     "no": "14",
+     "text": "최근 1년 동안 본인 혹은 성관계를 한 상대가 임신한 경험이 있습니까?",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_14",
+     "label": "2차④ 14"
+    },
+    {
+     "no": "15",
+     "text": "최근 1년 동안 성관계로 인한 성기부위 가려움, 통증 등을 느껴본 적이 있습니까?",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_15",
+     "label": "2차④ 15"
+    },
+    {
+     "no": "15-1",
+     "text": "(있다면), 어떻게 치료하였습니까?",
+     "tag": "common",
+     "resp": "①~⑤ 선택",
+     "opts": [
+      "① 병원",
+      "② 보건소",
+      "③ 약국",
+      "④ 그냥 뒀다",
+      "⑤ 기타: ( )"
+     ],
+     "id": "t2d_15_1",
+     "label": "2차④ 15-1"
+    },
+    {
+     "no": "16",
+     "text": "최근 1년 동안 돈을 받고 성관계를 한 적이 있습니까?",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_16",
+     "label": "2차④ 16"
+    },
+    {
+     "no": "17",
+     "text": "성적(성폭력) 피해를 받은 경험이 있습니까?",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "id": "t2d_17",
+     "label": "2차④ 17"
+    },
+    {
+     "no": "18",
+     "text": "(여자 청소년만 응답) 최근 1년 동안 인공임신중절수술(낙태)을 해 본 적이 있습니까?",
+     "tag": "female",
+     "resp": "예 / 아니오",
+     "id": "t2d_18",
+     "label": "2차④ 18"
+    }
+   ]
+  },
+  {
+   "id": "t2e",
+   "part": "2차",
+   "tab": "2차⑤ 건강 상담 추가질문",
+   "prefix": "2차⑤",
+   "kicker": "2차 문진표 · 원문 3쪽",
+   "title": "⑤ 건강 상담을 위한 추가 질문 (1~5번, 하위 문항 포함)",
+   "note": "원문 「※ 다음은 건강 상담을 위한 추가 질문입니다. 해당되는 사항에 ∨표 하거나 응답해 주십시오.」",
+   "items": [
+    {
+     "no": "1",
+     "text": "가출 전 병원에서 진단 받고 치료 중이었던 질병이 있습니까?",
+     "tag": "common",
+     "resp": "① 있다 ② 없다",
+     "id": "t2e_1",
+     "label": "2차⑤ 1"
+    },
+    {
+     "no": "1-1",
+     "text": "있다면 질병 이름을 적어 주십시오.",
+     "tag": "common",
+     "resp": "주관식",
+     "sub": [
+      "(질병 이름: )"
+     ],
+     "id": "t2e_1_1",
+     "label": "2차⑤ 1-1"
+    },
+    {
+     "no": "2",
+     "text": "현재 병원에서 진단받고 치료 중인 질병이 있습니까?",
+     "tag": "common",
+     "resp": "① 있다 ② 없다",
+     "id": "t2e_2",
+     "label": "2차⑤ 2"
+    },
+    {
+     "no": "2-1",
+     "text": "있다면 질환 이름을 기록해 주세요.",
+     "tag": "common",
+     "resp": "주관식",
+     "sub": [
+      "(질병 이름: )"
+     ],
+     "id": "t2e_2_1",
+     "label": "2차⑤ 2-1"
+    },
+    {
+     "no": "3",
+     "text": "건강에 대해 걱정되거나 궁금한 것이 있습니까?",
+     "tag": "common",
+     "resp": "① 있다 ② 없다",
+     "id": "t2e_3",
+     "label": "2차⑤ 3"
+    },
+    {
+     "no": "3-1",
+     "text": "있다면 그 내용을 기록해 주세요.",
+     "tag": "common",
+     "resp": "주관식",
+     "sub": [
+      "( )"
+     ],
+     "id": "t2e_3_1",
+     "label": "2차⑤ 3-1"
+    },
+    {
+     "no": "4",
+     "text": "현재 자신의 몸 상태 중 가장 안 좋은 곳이나 치료가 필요한 곳이 있으면 기록해 주세요.",
+     "tag": "common",
+     "resp": "주관식",
+     "sub": [
+      "( )"
+     ],
+     "id": "t2e_4",
+     "label": "2차⑤ 4"
+    },
+    {
+     "no": "5",
+     "text": "설문지 작성 후 건강과 관련해 상담 받고 싶은가요?",
+     "tag": "common",
+     "resp": "① 예 ② 아니오",
+     "id": "t2e_5",
+     "label": "2차⑤ 5"
+    }
+   ]
+  },
+  {
+   "id": "t2f",
+   "part": "2차",
+   "tab": "2차⑥ 일반 사항",
+   "prefix": "2차⑥",
+   "kicker": "2차 문진표 · 원문 4쪽",
+   "title": "⑥ 일반적 사항 (1~6번, 하위 문항 포함)",
+   "note": "원문 「※ 다음은 여러분의 일반적 사항에 대한 질문입니다. 해당되는 사항에 ∨표 하거나 응답해 주십시오.」",
+   "items": [
+    {
+     "no": "1",
+     "text": "성 별",
+     "tag": "common",
+     "resp": "① 남자 ② 여자",
+     "id": "t2f_1",
+     "label": "2차⑥ 1"
+    },
+    {
+     "no": "2",
+     "text": "현재 나이",
+     "tag": "common",
+     "resp": "주관식",
+     "sub": [
+      "한국 나이로 ( )세"
+     ],
+     "id": "t2f_2",
+     "label": "2차⑥ 2"
+    },
+    {
+     "no": "3",
+     "text": "가출전 동거가족 (중복체크 가능)",
+     "tag": "common",
+     "resp": "①~⑪ 선택 · 중복 가능",
+     "opts": [
+      "① 친부모님 모두",
+      "② 친아버지(만)",
+      "③ 친어머니(만)",
+      "④ 할머니/할아버지",
+      "⑤ 친척",
+      "⑥ 형제(혹은 자매)",
+      "⑦ 본인 혼자 삼",
+      "⑧ 복지시설 거주",
+      "⑨ 친아버지, 새어머니",
+      "⑩ 친어머니, 새아버지",
+      "⑪ 기타( )"
+     ],
+     "id": "t2f_3",
+     "label": "2차⑥ 3"
+    },
+    {
+     "no": "4",
+     "text": "가족 경제 상황",
+     "tag": "common",
+     "resp": "①~④ 선택",
+     "opts": [
+      "① 상",
+      "② 중",
+      "③ 하",
+      "④ 기초생활보장 수급자"
+     ],
+     "id": "t2f_4",
+     "label": "2차⑥ 4"
+    },
+    {
+     "no": "5",
+     "text": "학업상태",
+     "tag": "common",
+     "resp": "①~⑨ 선택",
+     "opts": [
+      "① 초등학교 1~3학년 재학",
+      "② 초등학교 4~6학년 재학",
+      "③ 중학교 재학",
+      "④ 중학교 유예",
+      "⑤ 중학교 졸업",
+      "⑥ 고등학교 재학",
+      "⑦ 고등학교 중퇴",
+      "⑧ 고등학교 졸업",
+      "⑨ 기타( )"
+     ],
+     "id": "t2f_5",
+     "label": "2차⑥ 5"
+    },
+    {
+     "no": "6",
+     "text": "가출경험",
+     "tag": "common",
+     "resp": "① 있다 ② 없다",
+     "opts": [
+      "① 있다(☞ 6-1, 6-2, 6-3번으로)",
+      "② 없다(☞ 응답 종료)"
+     ],
+     "id": "t2f_6",
+     "label": "2차⑥ 6"
+    },
+    {
+     "no": "6-1",
+     "text": "가출경험이 있는 경우",
+     "tag": "common",
+     "resp": "주관식 3개",
+     "sub": [
+      "총 가출 횟수 ( )회",
+      "총 가출 기간 ( )년 ( )개월 ( )일",
+      "첫 가출 나이 한국 나이로 ( )세"
+     ],
+     "id": "t2f_6_1",
+     "label": "2차⑥ 6-1"
+    },
+    {
+     "no": "6-2",
+     "text": "현재 가출 여부",
+     "tag": "common",
+     "resp": "① 가출한 상태 ② 가출하지 않은 상태",
+     "opts": [
+      "① 가출한 상태이다(☞ 6-2-1, 6-3번으로)",
+      "② 가출하지 않은 상태이다(☞ 6-3번으로)"
+     ],
+     "id": "t2f_6_2",
+     "label": "2차⑥ 6-2"
+    },
+    {
+     "no": "6-2-1",
+     "text": "현재 가출한 상태인 경우",
+     "tag": "common",
+     "resp": "주관식 + 선택",
+     "sub": [
+      "현재 가출 기간 ( )년 ( )개월 ( )일",
+      "현재 가출한 친구들과 ① 함께 생활하고 있다 ② 함께 생활하고 있지 않다"
+     ],
+     "id": "t2f_6_2_1",
+     "label": "2차⑥ 6-2-1"
+    },
+    {
+     "no": "6-3",
+     "text": "가출 후 주로 거주한 곳 (중복체크 가능)",
+     "tag": "common",
+     "resp": "①~⑦ 선택 · 중복 가능",
+     "opts": [
+      "① 길거리(노숙)",
+      "② 모텔",
+      "③ 부모와 함께 사는 친구 집",
+      "④ 원룸(친구들과 함께)",
+      "⑤ 아르바이트 장소 내 거주",
+      "⑥ PC방",
+      "⑦ 청소년쉼터",
+      "⑦ 기타( )"
+     ],
+     "note": "원문에 ⑦이 두 번 표기되어 있습니다(⑦ 청소년쉼터 · ⑦ 기타).",
+     "id": "t2f_6_3",
+     "label": "2차⑥ 6-3"
+    }
+   ]
+  }
+ ],
+ "totalItems": 114
+};
+const SECTIONS = DATA.sections;
+const ITEMS = [];
+const ITEM = {};
+const SEC = {};
+SECTIONS.forEach(s => { SEC[s.id] = s; s.items.forEach(it => { it.secId = s.id; ITEM[it.id] = it; ITEMS.push(it); }); });
+const TOTAL_ITEMS = ITEMS.length;
+
+const STEPS = [{kind:"intro", title:"안내 및 검토자 기본 정보", sub:"검토 목적 · 검토자 기본 정보"}];
+SECTIONS.forEach(s => STEPS.push({kind:"section", sec:s.id, title:s.tab, sub:s.title}));
+STEPS.push({kind:"overall", title:"종합 의견", sub:"추가 · 삭제 · 연령·성별 구분"});
+STEPS.push({kind:"confirm", title:"마지막 확인", sub:"작성자 확인 (휴대전화 뒷자리 4자리)"});
+STEPS.push({kind:"review", title:"제출 전 확인", sub:""});
+
+const INTRO_STEP = 0;
+const STEP_OF_SEC = {};
+SECTIONS.forEach((s, i) => { STEP_OF_SEC[s.id] = i + 1; });
+const OVERALL_STEP = STEPS.findIndex(s => s.kind === "overall");
+const CONFIRM_STEP = STEPS.findIndex(s => s.kind === "confirm");
+const REVIEW_STEP  = STEPS.findIndex(s => s.kind === "review");
+
+const state = {
+  step: INTRO_STEP,
+  answers: {},
+  result: null,
+  submissionId: null,
+  finished: false,
+  submitting: false,
+  started: false,
+  bulk: null, // {secId, ids:[...]} — 방금 일괄 ‘유지’한 문항(되돌리기용)
+};
+
+/* ---------------- utils ---------------- */
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function $(sel, root){ return (root||document).querySelector(sel); }
+function $$(sel, root){ return Array.from((root||document).querySelectorAll(sel)); }
+function cssEsc(s){ if (window.CSS && CSS.escape) return CSS.escape(s); return String(s).replace(/"/g, '\\"'); }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2600); }
+function uuid(){
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10);
+}
+function pad2(n){ return String(n).padStart(2,"0"); }
+function kstNow(){
+  try { return new Date().toLocaleString("sv-SE", {timeZone:"Asia/Seoul"}); }
+  catch(e){ const d=new Date(); return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())+" "+pad2(d.getHours())+":"+pad2(d.getMinutes())+":"+pad2(d.getSeconds()); }
+}
+function fileStamp(){ return kstNow().replace(/[-: ]/g,"").slice(0,14); }
+function verdictKey(v){ return v === VERDICTS[0] ? "keep" : v === VERDICTS[1] ? "edit" : v === VERDICTS[2] ? "del" : ""; }
+function tagLabel(t){ return t === "female" ? "여자전용" : t === "male" ? "남자전용" : "남녀공통"; }
+function tagClass(t){ return t === "female" ? "tag-female" : t === "male" ? "tag-male" : "tag-common"; }
+
+/* ---------------- stats ---------------- */
+function verdictStats(){
+  const s = {keep:0, edit:0, del:0, answered:0};
+  ITEMS.forEach(it => {
+    const v = state.answers[it.id];
+    if (v === VERDICTS[0]){ s.keep++; s.answered++; }
+    else if (v === VERDICTS[1]){ s.edit++; s.answered++; }
+    else if (v === VERDICTS[2]){ s.del++; s.answered++; }
+  });
+  return s;
+}
+function overallDone(){ return DATA.overallFields.filter(f => String(state.answers[f.id] || "").trim() !== "").length; }
+function overallDoneTag(){ return overallDone() + "/" + DATA.overallFields.length; }
+function secDone(sid){ return SEC[sid].items.filter(it => state.answers[it.id]).length; }
+function roleValid(){ return !!(state.answers.reviewer_role && String(state.answers.reviewer_role).trim() !== ""); }
+function phone4Value(){
+  const input = $(".phone4-input");
+  return String(input ? input.value : (state.answers.respondent_phone_last4 || "")).trim();
+}
+function phone4Valid(){ return /^[0-9]{4}$/.test(phone4Value()); }
+
+/* ---------------- topbar / navbar ---------------- */
+function stepPct(){
+  if (state.result) return 100;
+  const total = STEPS.length;
+  if (total <= 1) return 100;
+  return Math.round(state.step / (total - 1) * 100);
+}
+function renderTopbar(){
+  const st = STEPS[state.step];
+  const pct = stepPct();
+  const titleLine = state.result ? `<b>제출 완료</b>` : (st.sub ? `<b>${esc(st.title)}</b><span>${esc(st.sub)}</span>` : `<b>${esc(st.title)}</b>`);
+  const stepNo = state.result ? "완료" : `단계 ${state.step+1} / ${STEPS.length} · ${pct}%`;
+  return `<header class="topbar"><div class="topbar-in">
+    <div class="top-row"><span class="top-brand">2027 거리청소년 건강 스크리닝 · 문진표 검토</span>
+      <span class="top-stepno">${stepNo}</span></div>
+    <div class="top-title"><span class="badge">검토</span><span>거리청소년 1·2차 문진표 문항 검토</span></div>
+    <div class="top-step">${titleLine}</div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="검토 진행률"><i style="width:${pct}%"></i></div>
+  </div></header>`;
+}
+function renderNavbar(){
+  if (state.result) return "";
+  const st = STEPS[state.step];
+  if (st.kind === "intro"){
+    return `<nav class="navbar"><div class="navbar-in"><button type="button" class="btn primary" id="btn-next">검토 시작 →</button></div></nav>`;
+  }
+  if (st.kind === "review"){
+    return `<nav class="navbar"><div class="navbar-in">
+      <button type="button" class="btn ghost" id="btn-prev">← 이전</button>
+      <button type="button" class="btn primary" id="btn-next">제출하기</button>
+    </div></nav>`;
+  }
+  return `<nav class="navbar"><div class="navbar-in">
+    <button type="button" class="btn ghost" id="btn-prev">← 이전</button>
+    <button type="button" class="btn primary" id="btn-next">${state.step + 1 === REVIEW_STEP ? "제출 확인으로 →" : "다음 →"}</button>
+  </div></nav>`;
+}
+
+/* ---------------- tabs ---------------- */
+function tabChip(idx, label, cnt){
+  const st = STEPS[idx];
+  let cls = "tab" + (state.step === idx ? " on" : "");
+  if (st.kind === "section" && secDone(st.sec) === SEC[st.sec].items.length) cls += " done";
+  return `<button type="button" class="${cls}" data-goto="${idx}"><span>${esc(label)}</span><span class="tab-cnt">${esc(cnt || "")}</span></button>`;
+}
+function renderTabs(){
+  const chips = [];
+  chips.push(tabChip(INTRO_STEP, "안내", ""));
+  SECTIONS.forEach(s => chips.push(tabChip(STEP_OF_SEC[s.id], s.tab, secDone(s.id) + "/" + s.items.length)));
+  chips.push(tabChip(OVERALL_STEP, "종합 의견", overallDoneTag()));
+  chips.push(tabChip(CONFIRM_STEP, "작성자 확인", phone4Valid() ? "✓" : ""));
+  chips.push(tabChip(REVIEW_STEP, "제출 확인", ""));
+  return `<nav class="tabs" aria-label="단계 바로가기">${chips.join("")}</nav>`;
+}
+function updateTabs(){
+  $$(".tab[data-goto]").forEach(t => {
+    const idx = Number(t.dataset.goto);
+    const st = STEPS[idx];
+    const c = t.querySelector(".tab-cnt");
+    if (st.kind === "section"){
+      const done = secDone(st.sec), total = SEC[st.sec].items.length;
+      if (c) c.textContent = done + "/" + total;
+      t.classList.toggle("done", done === total);
+    } else if (st.kind === "overall"){
+      if (c) c.textContent = overallDoneTag();
+    } else if (st.kind === "confirm"){
+      if (c) c.textContent = phone4Valid() ? "✓" : "";
+    }
+    t.classList.toggle("on", idx === state.step);
+  });
+}
+
+/* ---------------- intro ---------------- */
+function renderIntroStep(){
+  const n1 = SECTIONS.filter(s => s.part === "1차").reduce((a, s) => a + s.items.length, 0);
+  const n2 = TOTAL_ITEMS - n1;
+  return `<section class="intro-card">
+    <div class="intro-top">
+      <span class="big-badge">문항 검토</span>
+      <h1>거리청소년 1·2차 문진표<br>문항 검토</h1>
+      <p class="subtitle">2027년 거리·가정 밖 청소년 건강 스크리닝 · 의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’</p>
+    </div>
+    <div class="intro-block">
+      <h2 class="sec-h">검토 목적</h2>
+      <p>2027년 거리·가정 밖 청소년 건강 스크리닝에 활용할 <b>「거리청소년 1차·2차 문진표」</b>의 문항을 검토받기 위한 페이지입니다. 문항마다 <b>현장 적합성</b>(현장에서 쓰기 적절한지)과 <b>의학적 타당성</b>(의학적으로 타당한지)을 살펴, <b>유지(적절) · 수정 필요 · 삭제 제안</b> 중 하나로 표시해 주세요.</p>
+      <p class="src-note">문항마다 판정을 고르고, 고치거나 뺄 문항에는 의견(대체 문구)을 적어 주세요. 자세한 방법은 아래 <b>‘검토 방법 · 유의사항’</b>을 펼쳐 보실 수 있습니다.</p>
+    </div>
+    <div class="quote-box">
+      <h3>검토 대상 — 원문 그대로, 모두 ${TOTAL_ITEMS}문항</h3>
+      <div class="src-group">
+        <div class="src-name">거리청소년 1차 문진표 <span>1쪽 · ${n1}문항</span></div>
+        <ul>
+          <li>① 남·여 청소년 모두 작성 — 1~18번 (18문항)</li>
+          <li>② 여자 청소년만 작성 — 19~22번 (4문항)</li>
+        </ul>
+      </div>
+      <div class="src-group">
+        <div class="src-name">거리청소년 2차 문진표 <span>4쪽 · ${n2}문항</span></div>
+        <ul>
+          <li>① 일반적인 증상 — 1~29번 (29문항)</li>
+          <li>② 지난 한 달 간 자신이 경험한 것 — 1~16번 (16문항)</li>
+          <li>③ 여자 청소년만 작성 — 1~10번 (10문항)</li>
+          <li>④ 건강생활 행동 — 1~18번 + 15-1 (19문항)</li>
+          <li>⑤ 건강 상담을 위한 추가 질문 — 1~5번 + 1-1·2-1·3-1 (8문항)</li>
+          <li>⑥ 일반적 사항 — 1~6번 + 6-1·6-2·6-2-1·6-3 (10문항)</li>
+        </ul>
+        <p class="src-sub">15-1, 1-1·2-1·3-1, 6-1·6-2·6-2-1·6-3 같은 하위 문항은 원문 번호를 살려 각각 따로 셉니다.</p>
+      </div>
+    </div>
+
+    <details class="fold">
+      <summary>검토 방법 · 유의사항</summary>
+      <div class="fold-body">
+        <ol>
+          <li>아래 <b>검토자 기본 정보</b>에서 직군을 고르고, 소속·경력은 아시는 범위에서 적어 주세요. (소속·경력은 선택)</li>
+          <li>1차 → 2차 순서로 문항마다 <b>유지(적절) · 수정 필요 · 삭제 제안</b> 중 하나를 골라 주세요.</li>
+          <li>각 섹션 위의 <b>‘이 섹션 미응답 문항 일괄 유지(적절) 선택’</b> 버튼을 누르면, 고치지 않을 문항을 한 번에 ‘유지(적절)’로 채울 수 있습니다. <b>수정·삭제가 필요한 문항만 바꾸고</b> 의견이나 대체 문구를 적어 주세요.</li>
+          <li>마지막에 <b>추가·삭제·연령·성별 구분</b>에 대한 종합 의견을 자유롭게 적어 주세요.</li>
+          <li><b>작성자 확인(휴대전화 뒷자리 4자리)</b>을 입력하고 제출합니다. (숫자 4자리 · 필수)</li>
+        </ol>
+        <ul>
+          <li>문항은 건너뛰어도 됩니다. 검토하지 않은 문항은 ‘미검토’로 남으며, 제출 전 확인 화면에서 한눈에 볼 수 있습니다.</li>
+          <li>화면 위쪽의 <b>영역 탭</b>으로 원하는 영역을 바로 열 수 있습니다.</li>
+          <li>검토 의견은 2027년 문진표 개정에만 사용합니다.</li>
+          <li>입력 내용은 자동으로 임시 저장되지 않습니다. 제출 전에 창을 닫지 말아 주세요.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="info-card" id="reviewer-info">
+    <h2 class="card-h">검토자 기본 정보</h2>
+    <div class="field-block">
+      <div class="field-label" id="role-label">검토자 직군 <span class="req-badge" style="margin-top:0">* 필수</span></div>
+      <div class="opts" id="role-opts" role="radiogroup" aria-labelledby="role-label">
+        ${DATA.reviewerRoles.map(r => {
+          const on = state.answers.reviewer_role === r;
+          return `<div class="opt-wrap${on ? " on" : ""}"><label class="opt">
+            <input type="radio" name="reviewer_role" value="${esc(r)}" data-field="reviewer_role" ${on ? "checked" : ""}>
+            <span class="opt-mark" aria-hidden="true"></span><span class="opt-t">${esc(r)}</span></label></div>`;
+        }).join("")}
+      </div>
+      <div class="inline-err" id="role-err" role="alert" hidden>검토자 직군을 선택해 주세요. (필수)</div>
+      <div class="other-wrap" id="role-other-wrap" ${state.answers.reviewer_role === "기타" ? "" : "hidden"}>
+        <input class="text-input" type="text" data-field="reviewer_role_other" value="${esc(state.answers.reviewer_role_other || "")}" placeholder="직군을 직접 적어 주세요 (예: 사회복지학 연구자)" aria-label="검토자 직군 기타">
+      </div>
+    </div>
+    <div class="field-block">
+      <label class="field-label" for="affil-input">소속 / 경력 <span class="opt-tag">선택</span></label>
+      <input id="affil-input" class="text-input" type="text" data-field="reviewer_affiliation" value="${esc(state.answers.reviewer_affiliation || "")}" placeholder="예: ○○청소년쉼터 소장, 10년 / ○○병원 소아청소년과 전문의">
+    </div>
+    <p class="src-note">응답은 익명으로 정리하며, 검토자 정보는 검토 결과를 해석하는 데에만 사용합니다.</p>
+  </section>
+
+  <p class="site-foot"><b>의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’ · 사단법인 청소년문화공동체 십대지기</b><br>거리청소년 1차·2차 문진표 문항 검토 (2027년 건강 스크리닝)</p>`;
+}
+
+function refreshRoleUI(){
+  $$("#role-opts .opt-wrap").forEach(w => {
+    const i = w.querySelector("input"); w.classList.toggle("on", !!(i && i.checked));
+  });
+  const ow = $("#role-other-wrap"); if (ow) ow.hidden = state.answers.reviewer_role !== "기타";
+  const err = $("#role-err"); if (err) err.hidden = true;
+  const card = $("#reviewer-info"); if (card) card.classList.remove("has-err");
+}
+function showRoleError(){
+  state.step = INTRO_STEP; render();
+  const err = $("#role-err"); if (err) err.hidden = false;
+  const card = $("#reviewer-info");
+  if (card){ card.classList.add("has-err"); if (card.scrollIntoView) card.scrollIntoView({block:"center"}); }
+  toast("검토자 직군을 선택해 주세요. (* 필수)");
+}
+
+/* ---------------- item card ---------------- */
+function renderItemCard(it){
+  const v = state.answers[it.id] || "";
+  const c = state.answers[it.id + "__c"] || "";
+  const k = verdictKey(v);
+  const ph = k === "edit" ? "어떻게 고칠지, 대체 문구를 적어 주세요." : k === "del" ? "왜 삭제(또는 통합)가 필요한지 적어 주세요." : "수정 의견 / 대체 문구 (선택)";
+  return `<article class="qcard${k ? " v-" + k : ""}" data-qid="${esc(it.id)}" data-verdict="${esc(v)}">
+    <div class="qhead">
+      <span class="qno">${esc(it.no)}</span>
+      <div class="qmain">
+        <h3 class="qtext">${esc(it.text)}</h3>
+        <div class="qbadges">
+          <span class="tag ${tagClass(it.tag)}">${tagLabel(it.tag)}</span>
+          <span class="resp">${esc(it.resp)}</span>
+        </div>
+      </div>
+    </div>
+    ${it.opts && it.opts.length ? `<div class="qopts">${it.opts.map(o => `<span>${esc(o)}</span>`).join("")}</div>` : ""}
+    ${it.sub && it.sub.length ? `<ul class="qsub">${it.sub.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${it.note ? `<p class="qnote">${esc(it.note)}</p>` : ""}
+    <div class="verdict" role="radiogroup" aria-label="${esc(it.label)}번 문항 검토 판정">
+      ${VERDICTS.map(vd => {
+        const vk = verdictKey(vd);
+        return `<label class="vbtn ${vk}${v === vd ? " on" : ""}">
+          <input type="radio" class="verdict-radio" name="${esc(it.id)}" value="${esc(vd)}" data-field="${esc(it.id)}" data-verdict-radio="1" ${v === vd ? "checked" : ""}>
+          <span>${esc(vd)}</span></label>`;
+      }).join("")}
+    </div>
+    <div class="comment-wrap${k === "edit" ? " emph edit" : k === "del" ? " emph del" : ""}">
+      <label class="comment-label" for="c-${esc(it.id)}">
+        <span class="cl-normal">수정 의견 / 대체 문구 <span class="opt-tag">선택</span></span>
+        <span class="cl-emph cl-edit">꼭 적어 주세요 — 어떻게 고칠지, 대체 문구</span>
+        <span class="cl-emph cl-del">꼭 적어 주세요 — 왜 삭제·통합이 필요한지</span>
+      </label>
+      <textarea id="c-${esc(it.id)}" class="text-input comment-input" rows="1" data-field="${esc(it.id)}__c" placeholder="${esc(ph)}" aria-label="${esc(it.label)}번 문항 수정 의견 또는 대체 문구">${esc(c)}</textarea>
+    </div>
+  </article>`;
+}
+
+function autoGrow(ta){
+  if (!ta) return;
+  ta.style.height = "auto";
+  const h = Math.min(260, Math.max(44, ta.scrollHeight + 2));
+  ta.style.height = h + "px";
+}
+
+function updateCardState(id){
+  const v = state.answers[id] || "";
+  const k = verdictKey(v);
+  const card = $('.qcard[data-qid="' + cssEsc(id) + '"]');
+  if (!card) return;
+  card.dataset.verdict = v;
+  card.classList.remove("v-keep", "v-edit", "v-del");
+  if (k) card.classList.add("v-" + k);
+  card.querySelectorAll(".vbtn").forEach(l => {
+    const i = l.querySelector("input"); l.classList.toggle("on", !!(i && i.checked));
+  });
+  const cw = card.querySelector(".comment-wrap");
+  if (cw){
+    cw.classList.toggle("emph", k === "edit" || k === "del");
+    cw.classList.toggle("edit", k === "edit");
+    cw.classList.toggle("del", k === "del");
+  }
+  const ta = card.querySelector(".comment-input");
+  if (ta && !String(ta.value || "").trim()){
+    ta.placeholder = k === "edit" ? "어떻게 고칠지, 대체 문구를 적어 주세요." : k === "del" ? "왜 삭제(또는 통합)가 필요한지 적어 주세요." : "수정 의견 / 대체 문구 (선택)";
+  }
+}
+
+/* ---------------- section step ---------------- */
+function renderSectionStep(sid){
+  const s = SEC[sid];
+  const done = secDone(sid), total = s.items.length;
+  const allDone = done === total;
+  const bulkUndoVisible = !!(state.bulk && state.bulk.secId === sid);
+  return `<section>
+    ${renderTabs()}
+    <div class="step-head">
+      <div class="step-kicker">${esc(s.kicker)}</div>
+      <h2>${esc(s.title)}</h2>
+      <div class="step-note">${esc(s.note)}</div>
+    </div>
+    <div class="sec-tools">
+      <div class="sec-count">검토 완료 <b id="sec-done">${done}</b> / ${total} <span class="done-chip" id="sec-all-done" ${allDone ? "" : "hidden"}>✓ 모두 검토함</span></div>
+      <button type="button" class="btn-bulk js-bulk-keep" id="bulk-keep" ${allDone ? "disabled" : ""}>이 섹션 미응답 문항 일괄 ‘유지(적절)’ 선택 (${total - done}개)</button>
+      <button type="button" class="btn-undo" id="bulk-undo" ${bulkUndoVisible ? "" : "hidden"}>방금 일괄 선택 되돌리기</button>
+    </div>
+    ${s.items.map(renderItemCard).join("")}
+    <div class="sec-tools" style="margin-top:2px">
+      <button type="button" class="btn-bulk js-bulk-keep" ${allDone ? "disabled" : ""}>이 섹션 미응답 문항 일괄 ‘유지(적절)’ 선택 (${total - done}개)</button>
+    </div>
+  </section>`;
+}
+
+function updateSectionUI(){
+  const st = STEPS[state.step];
+  if (!st || st.kind !== "section"){ updateTabs(); return; }
+  const s = SEC[st.sec];
+  const done = secDone(st.sec), total = s.items.length;
+  const d = $("#sec-done"); if (d) d.textContent = done;
+  const chip = $("#sec-all-done"); if (chip) chip.hidden = (done !== total);
+  $$(".js-bulk-keep").forEach(btn => {
+    btn.disabled = (done === total);
+    btn.textContent = "이 섹션 미응답 문항 일괄 ‘유지(적절)’ 선택 (" + (total - done) + "개)";
+  });
+  updateTabs();
+}
+
+function bulkKeep(){
+  const st = STEPS[state.step];
+  if (!st || st.kind !== "section") return;
+  const s = SEC[st.sec];
+  const ids = s.items.filter(it => !state.answers[it.id]).map(it => it.id);
+  if (!ids.length) return;
+  ids.forEach(id => { state.answers[id] = VERDICTS[0]; });
+  state.bulk = {secId: s.id, ids: ids};
+  ids.forEach(id => {
+    const card = $('.qcard[data-qid="' + cssEsc(id) + '"]');
+    if (!card) return;
+    const r = card.querySelector('input.verdict-radio[value="' + VERDICTS[0] + '"]');
+    if (r) r.checked = true;
+    updateCardState(id);
+  });
+  updateSectionUI();
+  const ub = $("#bulk-undo"); if (ub) ub.hidden = false;
+  toast(ids.length + "문항을 ‘유지(적절)’로 선택했습니다.");
+}
+
+function bulkUndo(){
+  if (!state.bulk) return;
+  const ids = state.bulk.ids.slice();
+  ids.forEach(id => {
+    if (state.answers[id] === VERDICTS[0]) delete state.answers[id];
+    const card = $('.qcard[data-qid="' + cssEsc(id) + '"]');
+    if (card){
+      const r = card.querySelector('input.verdict-radio[value="' + VERDICTS[0] + '"]');
+      if (r && state.answers[id] !== VERDICTS[0]) r.checked = false;
+      updateCardState(id);
+    }
+  });
+  state.bulk = null;
+  const ub = $("#bulk-undo"); if (ub) ub.hidden = true;
+  updateSectionUI();
+  toast(ids.length + "문항의 일괄 선택을 되돌렸습니다.");
+}
+
+/* ---------------- overall step ---------------- */
+function renderOverallStep(){
+  const fields = DATA.overallFields.map(f => {
+    const v = state.answers[f.id] || "";
+    return `<article class="qcard">
+      <div class="qhead">
+        <span class="qno">${esc(f.no)}</span>
+        <div class="qmain"><h3 class="qtext">${esc(f.title)}</h3><p class="qhint">${esc(f.hint)}</p></div>
+      </div>
+      <div class="qbody">
+        <textarea class="text-input overall-input" rows="${f.rows || 3}" data-field="${esc(f.id)}" placeholder="${esc(f.placeholder)}" aria-label="${esc(f.title)}">${esc(v)}</textarea>
+      </div>
+    </article>`;
+  }).join("");
+  return `<section>
+    ${renderTabs()}
+    <div class="step-head">
+      <div class="step-kicker">종합 의견</div>
+      <h2>추가 · 삭제 · 연령·성별 구분에 대한 의견</h2>
+      <div class="step-note">문항별 검토에서 다 담지 못한 의견을 자유롭게 적어 주세요. 세 항목 모두 선택 사항이며, 적어 주신 내용은 2027년 문진표 개정에만 사용합니다.</div>
+    </div>
+    ${fields}
+  </section>`;
+}
+
+/* ---------------- confirm (phone4) step ---------------- */
+function renderConfirmStep(){
+  const v = state.answers.respondent_phone_last4 || "";
+  const st = verdictStats();
+  return `<section>
+    ${renderTabs()}
+    <div class="step-head">
+      <div class="step-kicker">마지막 확인</div>
+      <h2>작성자 확인 (휴대전화 뒷자리 4자리)</h2>
+    </div>
+    <article class="qcard phone-card" data-qid="respondent_phone_last4" data-required="1">
+      <div class="qhead">
+        <span class="qno">확인</span>
+        <h3 class="qtext">작성자 확인 (휴대전화 뒷자리 4자리)</h3>
+        <span class="req-badge">* 필수</span>
+      </div>
+      <p class="qhint">검토자 확인 및 중복 검토 확인을 위한 필수 항목입니다. (숫자 4자리 입력)</p>
+      <div class="qbody">
+        <div class="phone4-wrap">
+          <input class="text-input phone4-input" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" data-field="respondent_phone_last4" value="${esc(v)}" placeholder="숫자 4자리" aria-label="작성자 확인 — 휴대전화 뒷자리 4자리" aria-describedby="phone4-msg" required aria-required="true">
+          <div class="phone4-msg" id="phone4-msg" role="alert" hidden></div>
+        </div>
+        <p class="src-note" style="margin-top:8px">예: 010-1234-5678 → <b>5678</b>만 입력합니다.</p>
+      </div>
+    </article>
+    <div class="notice">
+      <h3>지금까지의 검토 현황</h3>
+      <ul>
+        <li>문항 검토: <b>${st.answered}</b> / ${TOTAL_ITEMS} (유지(적절) ${st.keep} · 수정 필요 ${st.edit} · 삭제 제안 ${st.del})</li>
+        <li>종합 의견: ${overallDoneTag()} 항목 작성</li>
+        <li>검토자 직군: ${esc(state.answers.reviewer_role || "미선택")}</li>
+      </ul>
+    </div>
+  </section>`;
+}
+
+function checkPhone4(input, opts){
+  if (!input) return true;
+  const msg = $("#phone4-msg");
+  const v = String(input.value == null ? "" : input.value).trim();
+  const ok = /^[0-9]{4}$/.test(v);
+  // 입력 중인 0~3자리에는 아직 오류를 띄우지 않는다(soft).
+  if (!ok && opts && opts.soft && v.length < 4){
+    if (msg){ msg.hidden = true; msg.textContent = ""; }
+    input.classList.remove("invalid"); input.removeAttribute("aria-invalid");
+    return true;
+  }
+  if (msg){
+    if (ok){ msg.hidden = true; msg.textContent = ""; }
+    else { msg.hidden = false; msg.textContent = PHONE4_MSG; }
+  }
+  input.classList.toggle("invalid", !ok);
+  if (ok) input.removeAttribute("aria-invalid"); else input.setAttribute("aria-invalid", "true");
+  return ok;
+}
+function stepPhoneValid(){
+  const input = $(".phone4-input");
+  const raw = phone4Value();
+  const okFormat = /^[0-9]{4}$/.test(raw);
+  if (!okFormat){
+    if (input){
+      state.answers.respondent_phone_last4 = String(input.value || "").trim();
+      checkPhone4(input);
+      input.focus(); if (input.scrollIntoView) input.scrollIntoView({block:"center"});
+    }
+    return false;
+  }
+  return checkPhone4(input);
+}
+function showPhone4Error(){
+  state.step = CONFIRM_STEP; render();
+  const input = $(".phone4-input"); checkPhone4(input);
+  if (input){ input.focus(); if (input.scrollIntoView) input.scrollIntoView({block:"center"}); }
+  toast(PHONE4_MSG);
+}
+
+/* ---------------- review step ---------------- */
+function renderReviewStep(){
+  const st = verdictStats();
+  const missing = ITEMS.filter(it => !state.answers[it.id]);
+  const changes = ITEMS.filter(it => state.answers[it.id] === VERDICTS[1] || state.answers[it.id] === VERDICTS[2]);
+  const commentOnly = ITEMS.filter(it => !(state.answers[it.id] === VERDICTS[1] || state.answers[it.id] === VERDICTS[2]) && String(state.answers[it.id + "__c"] || "").trim() !== "");
+  const role = state.answers.reviewer_role || "";
+  const roleOther = state.answers.reviewer_role_other || "";
+  const affil = state.answers.reviewer_affiliation || "";
+
+  let chgHtml = "";
+  if (!changes.length){
+    chgHtml = `<p class="empty-msg">‘수정 필요’ 또는 ‘삭제 제안’으로 표시한 문항이 없습니다.</p>`;
+  } else {
+    chgHtml = `<ul class="chg-list">` + changes.map(it => {
+      const v = state.answers[it.id], k = verdictKey(v);
+      const c = String(state.answers[it.id + "__c"] || "").trim();
+      return `<li class="chg-item ${k}">
+        <div class="chg-head"><span class="chg-no">${esc(it.label)}</span><span class="chip ${k}">${esc(v)}</span></div>
+        <div class="chg-text">${esc(it.text)}</div>
+        <div class="chg-comment${c ? "" : " empty"}">${c ? esc(c) : "의견이 적히지 않았습니다."}</div>
+      </li>`;
+    }).join("") + `</ul>`;
+  }
+
+  const ovHtml = DATA.overallFields.map(f => {
+    const v = String(state.answers[f.id] || "").trim();
+    return `<div class="ov-item"><div class="ov-t">${esc(f.no)}. ${esc(f.title)}</div><div class="ov-v${v ? "" : " empty"}">${v ? esc(v) : "작성하지 않음"}</div></div>`;
+  }).join("");
+
+  const commentOnlyHtml = commentOnly.length ? `<h2 class="rev-h">판정은 그대로 두고 의견만 적은 문항 <span class="cnt">${commentOnly.length}</span></h2>
+    <ul class="chg-list">` + commentOnly.map(it => `<li class="chg-item"><div class="chg-head"><span class="chg-no">${esc(it.label)}</span><span class="chip none">${esc(state.answers[it.id] || "미검토")}</span></div><div class="chg-text">${esc(it.text)}</div><div class="chg-comment">${esc(state.answers[it.id + "__c"])}</div></li>`).join("") + `</ul>` : "";
+
+  const missHtml = missing.length
+    ? `<details class="unanswered"><summary>아직 검토하지 않은 문항 ${missing.length}개 보기</summary><ul>${missing.map(it => `<li><b>${esc(it.label)}</b> ${esc(it.text)}</li>`).join("")}</ul></details>`
+    : `<p class="qhint" style="margin-top:8px">모든 문항을 검토했습니다. 수고하셨습니다.</p>`;
+
+  return `<section>
+    ${renderTabs()}
+    <div class="review-card">
+      <h1>제출 전 확인</h1>
+      <p class="subtitle">거리청소년 1·2차 문진표 문항 검토</p>
+      <div class="review-stats"><b>${st.answered}</b> / ${TOTAL_ITEMS} 문항 검토함</div>
+      <div class="stat-chips">
+        <span class="chip keep">유지(적절) ${st.keep}</span>
+        <span class="chip edit">수정 필요 ${st.edit}</span>
+        <span class="chip del">삭제 제안 ${st.del}</span>
+        ${missing.length ? `<span class="chip none">미검토 ${missing.length}</span>` : ""}
+      </div>
+      ${missHtml}
+
+      <h2 class="rev-h">수정 · 삭제 제안 <span class="cnt">${changes.length}</span></h2>
+      ${chgHtml}
+      ${commentOnlyHtml}
+
+      <h2 class="rev-h">종합 의견 <span class="cnt">${overallDoneTag()}</span></h2>
+      ${ovHtml}
+
+      <h2 class="rev-h">검토자 정보</h2>
+      <p class="kv"><b>검토자 직군</b> ${esc(role || "(미선택)")}${roleOther ? " — " + esc(roleOther) : ""}</p>
+      <p class="kv"><b>소속 / 경력</b> ${esc(affil || "(작성하지 않음)")}</p>
+
+      <h2 class="rev-h">작성자 확인</h2>
+      <p class="kv"><b>휴대전화 뒷자리 4자리</b> ${phone4Valid() ? "입력됨 ✓" : "<span style='color:var(--err);font-weight:800'>미입력 — ‘마지막 확인’ 단계에서 입력해 주세요</span>"}</p>
+
+      <p class="src-note" style="margin-top:12px">답하지 않은 문항이 있어도 그대로 제출할 수 있습니다. ‘이전’ 버튼이나 위쪽 탭으로 돌아가 고칠 수 있으며, <b>제출 후에는 수정할 수 없습니다.</b></p>
+    </div>
+  </section>`;
+}
+
+/* ---------------- navigation ---------------- */
+function render(){
+  if (state.result){ renderResult(); window.scrollTo(0, 0); return; }
+  const st = STEPS[state.step];
+  let body = "";
+  if (st.kind === "intro") body = renderIntroStep();
+  else if (st.kind === "section") body = renderSectionStep(st.sec);
+  else if (st.kind === "overall") body = renderOverallStep();
+  else if (st.kind === "confirm") body = renderConfirmStep();
+  else if (st.kind === "review") body = renderReviewStep();
+  $("#app").innerHTML = renderTopbar() + `<main class="wrap" id="main">${body}</main>` + renderNavbar();
+  $$("textarea.comment-input").forEach(autoGrow);
+  window.scrollTo(0, 0);
+}
+function gotoStep(idx){
+  if (idx < 0 || idx >= STEPS.length) return;
+  if (idx === REVIEW_STEP && !phone4Valid()){ showPhone4Error(); return; }
+  state.step = idx; render();
+}
+function handleNext(){
+  const st = STEPS[state.step];
+  if (st.kind === "intro"){
+    if (!roleValid()){ showRoleError(); return; }
+    state.started = true;
+    state.step = state.step + 1; render(); return;
+  }
+  if (st.kind === "confirm"){
+    if (!stepPhoneValid()){ toast(PHONE4_MSG); return; }
+    state.step = REVIEW_STEP; render(); return;
+  }
+  if (st.kind === "review"){ doSubmit(); return; }
+  if (state.step < STEPS.length - 1){ state.step++; render(); }
+}
+function handlePrev(){
+  if (state.step > 0){ state.step--; render(); }
+}
+
+/* ---------------- payload ---------------- */
+function buildColumns(){
+  const cols = [
+    {id:"reviewer_role", label:"검토자_직군"},
+    {id:"reviewer_role_other", label:"검토자_직군_기타"},
+    {id:"reviewer_affiliation", label:"검토자_소속_경력"},
+  ];
+  SECTIONS.forEach(s => s.items.forEach(it => {
+    cols.push({id: it.id, label: it.label + " 판정"});
+    cols.push({id: it.id + "__c", label: it.label + " 의견"});
+  }));
+  cols.push({id:"overall_add", label:"종합의견_추가가_필요한_문항·증상"});
+  cols.push({id:"overall_remove", label:"종합의견_삭제·통합이_필요한_문항"});
+  cols.push({id:"overall_age_gender", label:"종합의견_연령·성별_구분"});
+  cols.push({id:"summary_changes", label:"수정·삭제_제안_요약"});
+  cols.push({id:"respondent_phone_last4", label:"작성자_휴대전화_뒷자리"});
+  return cols;
+}
+function summaryChanges(){
+  const parts = [];
+  SECTIONS.forEach(s => s.items.forEach(it => {
+    const v = state.answers[it.id];
+    if (v === VERDICTS[1] || v === VERDICTS[2]) parts.push(it.label + "(" + v + ")");
+  }));
+  return parts.join(", ");
+}
+function buildPayload(){
+  const columns = buildColumns();
+  const answers = {};
+  columns.forEach(c => {
+    let v;
+    if (c.id === "summary_changes") v = summaryChanges();
+    else v = state.answers[c.id];
+    if (v === undefined || v === null) return;
+    const s = Array.isArray(v) ? v.join("; ") : String(v).trim();
+    if (s === "") return;
+    answers[c.id] = s;
+  });
+  if (!state.submissionId) state.submissionId = uuid();
+  return {
+    app: APP_NAME,
+    version: APP_VERSION,
+    survey_type: SURVEY_TYPE,
+    survey_title: SURVEY_TITLE,
+    sheet_tab: SHEET_TAB,
+    submission_id: state.submissionId,
+    submitted_at: kstNow(),
+    submitted_at_iso: new Date().toISOString(),
+    page_url: location.href,
+    locale: navigator.language || "",
+    columns: columns,
+    answers: answers,
+  };
+}
+
+async function sendToSheet(payload){
+  if (!APPS_SCRIPT_URL) return {status:"unconfigured"};
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify(payload),
+    });
+    return {status:"sent"};
+  } catch (err){
+    return {status:"error", message: String(err && err.message ? err.message : err)};
+  }
+}
+
+async function doSubmit(){
+  if (state.submitting) return;
+  // 작성자 확인(휴대전화 뒷자리 4자리)은 필수다. 비어 있거나 숫자 4자리가 아니면
+  // 제출하지 않고 마지막 확인 단계로 돌아가 안내를 띄우고 입력칸으로 포커스를 옮긴다.
+  if (!phone4Valid()){ showPhone4Error(); return; }
+  if (!roleValid()){ showRoleError(); return; }
+  state.submitting = true;
+  const nb = $("#btn-next");
+  if (nb){ nb.disabled = true; nb.textContent = "전송 중…"; }
+  const payload = buildPayload();
+  const res = await sendToSheet(payload);
+  state.submitting = false;
+  state.finished = true;
+  state.result = {status: res.status, message: res.message || "", payload: payload};
+  render();
+}
+
+function payloadToText(p){
+  const st = verdictStats();
+  const L = [];
+  L.push("[거리청소년 건강 스크리닝 1·2차 문진표 문항 검토 — 응답 내역]");
+  L.push("검토: " + p.survey_type + " · " + p.survey_title);
+  L.push("제출시각: " + p.submitted_at + " (KST)");
+  L.push("응답ID: " + p.submission_id);
+  L.push("──────────────────────────────");
+  L.push("검토자 직군: " + (p.answers.reviewer_role || "(미선택)") + (p.answers.reviewer_role_other ? " — " + p.answers.reviewer_role_other : ""));
+  L.push("소속/경력: " + (p.answers.reviewer_affiliation || "(작성하지 않음)"));
+  L.push("작성자 확인(휴대전화 뒷자리): " + (p.answers.respondent_phone_last4 || "(미입력)"));
+  L.push("──────────────────────────────");
+  L.push("문항 검토: " + st.answered + " / " + TOTAL_ITEMS + " (유지(적절) " + st.keep + " · 수정 필요 " + st.edit + " · 삭제 제안 " + st.del + " · 미검토 " + (TOTAL_ITEMS - st.answered) + ")");
+  L.push("");
+  L.push("[수정 · 삭제 제안 문항]");
+  const ch = ITEMS.filter(it => state.answers[it.id] === VERDICTS[1] || state.answers[it.id] === VERDICTS[2]);
+  if (!ch.length) L.push("  (없음)");
+  ch.forEach(it => {
+    L.push("- " + it.label + " (" + state.answers[it.id] + ") " + it.text);
+    const c = String(state.answers[it.id + "__c"] || "").trim();
+    L.push("    의견: " + (c || "(없음)"));
+  });
+  L.push("");
+  L.push("[종합 의견]");
+  DATA.overallFields.forEach(f => {
+    const v = String(state.answers[f.id] || "").trim();
+    L.push(f.no + ". " + f.title + ": " + (v || "(작성하지 않음)"));
+  });
+  L.push("");
+  L.push("[미검토 문항] " + (ITEMS.filter(it => !state.answers[it.id]).map(it => it.label).join(", ") || "(없음)"));
+  L.push("──────────────────────────────");
+  L.push("※ 문항별 전체 판정·의견은 ‘JSON 파일 저장’으로 담당자에게 전달할 수 있습니다.");
+  return L.join("\n");
+}
+function download(filename, text, mime){
+  const blob = new Blob([text], {type: mime || "text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 400);
+}
+async function copyText(text){
+  try {
+    if (navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); toast("복사했습니다. 담당자에게 붙여넣어 보내 주세요."); return; }
+  } catch(e){}
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); toast("복사했습니다. 담당자에게 붙여넣어 보내 주세요."); }
+  catch(e){ toast("복사가 어렵습니다. 아래 내용을 길게 눌러 직접 복사해 주세요."); }
+  ta.remove();
+}
+
+function renderResult(){
+  const r = state.result;
+  const p = r.payload;
+  const pretty = payloadToText(p);
+  const jsonTxt = JSON.stringify(p, null, 2);
+  const stamp = fileStamp();
+  let cls = "ok", ico = "✓", h1 = "제출되었습니다. 감사합니다.", desc = "";
+  if (r.status === "sent"){
+    desc = "검토 의견이 안전하게 전송되어 저장되었습니다. 검토해 주셔서 감사합니다.";
+  } else if (r.status === "unconfigured"){
+    cls = "warn"; ico = "!";
+    h1 = "자동 저장이 아직 연결되지 않았습니다";
+    desc = "이 페이지는 구글 시트 전송 주소(APPS_SCRIPT_URL)가 설정되지 않아 응답이 서버로 보내지지 않았습니다. 번거롭지만 아래의 <b>응답 내역 복사</b> 또는 <b>파일 저장</b>으로 응답을 담당자에게 보내 주세요.";
+  } else {
+    cls = "err"; ico = "!"; h1 = "자동 전송에 실패했습니다";
+    desc = "응답이 서버로 전송되지 않았습니다(" + esc(r.message || "오류") + "). 아래의 <b>응답 내역 복사</b> 또는 <b>파일 저장</b>으로 응답을 담당자에게 보내 주세요.";
+  }
+  $("#app").innerHTML = renderTopbar() + `<main class="wrap" id="main">
+    <section class="result-card ${cls}">
+      <span class="result-ico">${ico}</span>
+      <h1>${h1}</h1>
+      <p>${desc}</p>
+      <p class="src-note">거리청소년 1·2차 문진표 문항 검토 · 응답 유형 7 (7_스크리닝검토)</p>
+
+      <details class="fold" ${r.status === "sent" ? "" : "open"}>
+        <summary>응답 내역 복사 · 파일 저장 (담당자에게 보낼 때)</summary>
+        <div class="fold-body">
+          <div class="fb-actions">
+            <button type="button" class="btn small" id="fb-copy">응답 내역 복사</button>
+            <button type="button" class="btn small" id="fb-json">JSON 파일 저장</button>
+            <button type="button" class="btn small" id="fb-txt">텍스트 파일 저장</button>
+            ${r.status === "error" ? '<button type="button" class="btn small" id="fb-retry">다시 전송</button>' : ""}
+          </div>
+          <textarea id="fb-text" readonly aria-label="응답 내역">${esc(pretty)}</textarea>
+        </div>
+      </details>
+
+      <div class="result-actions">
+        <button type="button" class="btn small" id="btn-restart">처음부터 다시 작성</button>
+      </div>
+    </section>
+    <p class="site-foot"><b>의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’ · 사단법인 청소년문화공동체 십대지기</b></p>
+  </main>`;
+
+  const ta = $("#fb-text");
+  $("#fb-copy").addEventListener("click", () => copyText(pretty));
+  $("#fb-json").addEventListener("click", () => download("건강스크리닝_문진표검토_응답_" + stamp + ".json", jsonTxt, "application/json;charset=utf-8"));
+  $("#fb-txt").addEventListener("click", () => download("건강스크리닝_문진표검토_응답_" + stamp + ".txt", pretty, "text/plain;charset=utf-8"));
+  const rb = $("#fb-retry");
+  if (rb) rb.addEventListener("click", async () => {
+    rb.disabled = true; rb.textContent = "전송 중…";
+    const res = await sendToSheet(p);
+    state.result.status = res.status; state.result.message = res.message || "";
+    render();
+  });
+  $("#btn-restart").addEventListener("click", () => {
+    if (!confirm("지금까지 입력한 내용이 사라집니다. 처음부터 다시 작성할까요?")) return;
+    state.step = INTRO_STEP; state.answers = {}; state.started = false; state.finished = false;
+    state.result = null; state.submissionId = null; state.bulk = null;
+    render();
+  });
+  if (ta) ta.scrollTop = 0;
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (!t || !t.dataset || !t.dataset.field) return;
+  if (t.type === "radio"){
+    state.answers[t.dataset.field] = t.value;
+    if (t.dataset.field === "reviewer_role"){ refreshRoleUI(); }
+    else if (t.dataset.verdictRadio === "1"){ updateCardState(t.dataset.field); updateSectionUI(); }
+    return;
+  }
+});
+
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (!t || !t.dataset || !t.dataset.field) return;
+  if (t.classList && t.classList.contains("phone4-input")){
+    const digits = String(t.value || "").replace(/[^0-9]/g, "").slice(0, 4);
+    if (t.value !== digits) t.value = digits;
+    state.answers.respondent_phone_last4 = digits;
+    checkPhone4(t, {soft: true});
+    const tc = document.querySelector('.tab[data-goto="' + CONFIRM_STEP + '"] .tab-cnt');
+    if (tc) tc.textContent = /^[0-9]{4}$/.test(digits) ? "✓" : "";
+    return;
+  }
+  state.answers[t.dataset.field] = t.value;
+  if (t.classList && t.classList.contains("comment-input")) autoGrow(t);
+});
+
+document.addEventListener("focusout", (e) => {
+  const t = e.target;
+  if (t && t.classList && t.classList.contains("phone4-input")){
+    checkPhone4(t);
+  }
+});
+
+document.addEventListener("click", (e) => {
+  const tab = e.target.closest(".tab[data-goto]");
+  if (tab){ gotoStep(Number(tab.dataset.goto)); return; }
+  if (e.target.closest("#btn-next")){ handleNext(); return; }
+  if (e.target.closest("#btn-prev")){ handlePrev(); return; }
+  if (e.target.closest("#bulk-keep")){ bulkKeep(); return; }
+  if (e.target.closest(".js-bulk-keep")){ bulkKeep(); return; }
+  if (e.target.closest("#bulk-undo")){ bulkUndo(); return; }
+});
+
+window.addEventListener("beforeunload", (e) => {
+  if (state.started && !state.finished && !state.result){
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
+
+/* ---------------- boot ---------------- */
+render();
+</script>
+</body>
+</html>
