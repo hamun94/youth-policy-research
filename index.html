@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16506f">
+<title>2026년 건강특화 연구 · 6종 웹 설문 — 의정부시일시청소년쉼터(이동형) 포텐</title>
+<meta name="description" content="의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’ 2026년 건강특화 연구 6종 웹 설문지 — 청소년 2종, 실무자 3종, 의료 검수 1종.">
+<style>
+:root{
+  --bg:#f3f6fb; --card:#fff; --ink:#13202c; --sub:#586a7c; --line:#d8e0eb; --line-soft:#e9eef5;
+  --brand:#16506f; --brand-2:#2b7fae; --brand-soft:#e7f1f8; --accent:#f2b33d;
+  --ok:#1f7a53; --ok-bg:#e8f6ef; --warn:#8a5a00; --warn-bg:#fff5df; --err:#b3261e; --err-bg:#fdeceb;
+  --radius:16px; --shadow:0 1px 2px rgba(16,40,70,.05), 0 10px 26px rgba(16,40,70,.06);
+  --touch:48px;
+}
+body[data-theme="kid"]{ --brand:#2a6f4e; --brand-2:#3f9a65; --brand-soft:#e7f4ec; --accent:#f4b63f; font-size:17px; }
+body[data-theme="youth"]{ --brand:#1c4f86; --brand-2:#3f86c9; --brand-soft:#e9f1fb; }
+body[data-theme="staff"]{ --brand:#14595e; --brand-2:#2b8f96; --brand-soft:#e5f2f3; }
+body[data-theme="med"]{ --brand:#363b78; --brand-2:#5d64b3; --brand-soft:#eceef9; }
+body[data-theme="home"]{ --brand:#16506f; --brand-2:#2b7fae; }
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:16px;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4{margin:0;line-height:1.35;letter-spacing:-.02em}
+p{margin:.45em 0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+code{background:#eef3f9;padding:1px 5px;border-radius:5px;font-size:.88em;word-break:break-all}
+.esc{overflow-wrap:anywhere}
+
+/* ===================== TOP BAR ===================== */
+.topbar{position:sticky;top:0;z-index:60;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 2px 12px rgba(10,36,60,.2)}
+.topbar-in{max-width:760px;margin:0 auto;padding:10px 16px 0}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.72rem;opacity:.9;letter-spacing:.01em}
+.top-brand{font-weight:700}
+.top-stepno{white-space:nowrap;font-variant-numeric:tabular-nums}
+.top-title{display:flex;align-items:center;gap:8px;font-size:1.02rem;font-weight:800;margin-top:2px;line-height:1.35}
+.top-title .badge{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.2);font-size:.95rem;font-weight:800;flex:0 0 auto}
+.top-step{font-size:.78rem;opacity:.92;margin-top:1px;display:flex;flex-wrap:wrap;gap:4px 8px}
+.top-step b{font-weight:700}
+.progress{height:6px;border-radius:999px;background:rgba(255,255,255,.25);margin:8px 0 10px;overflow:hidden}
+.progress>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffe08a,var(--accent));transition:width .25s ease}
+
+/* ===================== LAYOUT ===================== */
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 120px}
+.step-head{margin:4px 2px 12px}
+.step-head .step-kicker{font-size:.8rem;font-weight:800;color:var(--brand-2);letter-spacing:.02em}
+.step-head h2{font-size:1.18rem;margin-top:2px}
+.step-head .step-sub{color:var(--sub);font-size:.86rem;margin-top:2px}
+.step-head .step-note{font-size:.79rem;color:var(--sub);background:var(--brand-soft);border-radius:10px;padding:8px 11px;margin:8px 0 0}
+
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 15px 14px;margin:0 0 14px;box-shadow:var(--shadow)}
+.qhead{display:flex;align-items:flex-start;gap:10px}
+.qno{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 7px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:.86rem;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.qtext{font-size:1.06rem;font-weight:800;flex:1}
+.qmeta{display:inline-block;margin:7px 0 0 40px;font-size:.7rem;color:var(--brand-2);background:var(--brand-soft);border-radius:999px;padding:2px 9px;font-weight:700}
+.qhint{margin:8px 0 0 40px;font-size:.83rem;color:var(--sub)}
+.qprobes{margin:8px 0 0 40px;font-size:.83rem;color:#3b4c5e;background:#f4f7fb;border-left:3px solid var(--brand-2);padding:6px 10px;border-radius:0 8px 8px 0}
+.qprobes b{color:var(--brand)}
+.qbody{margin-top:12px}
+body[data-theme="kid"] .qno{min-width:38px;height:38px;font-size:1.05rem;border-radius:12px}
+body[data-theme="kid"] .qtext{font-size:1.3rem}
+body[data-theme="kid"] .qmeta{display:none}
+body[data-theme="kid"] .qbody{margin-top:16px}
+
+/* ===================== OPTIONS ===================== */
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt-wrap{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;min-height:var(--touch);padding:10px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:border-color .12s,background .12s,box-shadow .12s;position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.opt-mark{flex:0 0 auto;width:20px;height:20px;border:2px solid #9fb2c6;border-radius:50%;background:#fff;display:inline-block;position:relative}
+.opts[data-kind="multi"] .opt-mark, .check-opt .opt-mark{border-radius:6px}
+.opt-wrap.on>.opt, .opt.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 1px var(--brand) inset}
+.on>.opt .opt-mark, .opt.on .opt-mark{border-color:var(--brand);background:var(--brand)}
+.on>.opt .opt-mark::after, .opt.on .opt-mark::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.opts[data-kind="multi"] .on>.opt .opt-mark::after, .check-opt.on .opt-mark::after{width:10px;height:6px;border-radius:0;background:transparent;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:translate(-50%,-65%) rotate(-45deg)}
+.opt:focus-within{outline:3px solid rgba(43,127,174,.35);outline-offset:2px}
+.opt-t{font-size:.97rem;line-height:1.42;flex:1}
+.extra{display:none;padding:2px 2px 4px 30px}
+.opt-wrap.on>.extra{display:block}
+.extra .text-input{margin-top:2px}
+.sub>.field-label{font-size:.78rem;font-weight:700;color:var(--brand);margin-bottom:4px}
+body[data-theme="kid"] .opt{min-height:60px;padding:14px 16px;border-radius:18px;gap:12px}
+body[data-theme="kid"] .opt-t{font-size:1.1rem}
+body[data-theme="kid"] .opt-mark{width:26px;height:26px}
+body[data-theme="kid"] .opts{gap:11px}
+
+/* ===================== FIELDS ===================== */
+.field-block{margin:0 0 14px}
+.field-block:last-child{margin-bottom:0}
+.field-label{font-size:.82rem;font-weight:800;color:var(--brand);margin:0 0 6px;letter-spacing:.01em}
+.text-input, .num-input, .other-input, .area-name{
+  width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:.95rem;background:#fff;color:var(--ink);min-height:var(--touch)}
+textarea.text-input{resize:vertical;min-height:88px;line-height:1.55}
+.text-input:focus, .num-input:focus, .other-input:focus, .area-name:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(43,127,174,.18)}
+.other-input{margin-top:2px}
+.num-wrap{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.num-wrap .num-pre, .num-wrap .num-unit{font-size:.9rem;color:var(--sub);font-weight:700}
+.num-input{width:110px;flex:0 0 auto}
+
+/* ===================== SEGMENTED / SCALE ===================== */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:.84rem;font-weight:700;color:#3a4b5d;cursor:pointer;position:relative;text-align:center;line-height:1.25}
+.seg-btn input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seg-btn.on{border-color:var(--brand);background:var(--brand);color:#fff}
+.seg-btn:focus-within{outline:3px solid rgba(43,127,174,.35);outline-offset:2px}
+.seg-btn.refuse{font-size:.78rem;padding:6px 8px}
+.scale-legend, .dual-legend, .rate-legend{font-size:.79rem;color:var(--sub);background:#f4f7fb;border:1px solid var(--line-soft);border-radius:10px;padding:8px 11px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.scale-legend b, .dual-legend b, .rate-legend b{color:var(--brand)}
+.scale-row{border-top:1px solid var(--line-soft);padding:10px 0 11px}
+.scale-row:first-child{border-top:0}
+.scale-label{font-size:.92rem;font-weight:700;margin-bottom:7px;line-height:1.45}
+.scale-row .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.scale-row .seg .seg-btn{padding:6px 4px}
+.scale-row .seg .seg-btn.refuse{grid-column:1/-1;min-height:40px}
+.dual-row{border-top:1px solid var(--line-soft);padding:10px 0 11px}
+.dual-row:first-child{border-top:0}
+.dual-line{display:flex;align-items:center;gap:8px;margin-top:6px}
+.dual-tag{flex:0 0 46px;font-size:.76rem;font-weight:800;color:var(--brand)}
+.dual-line .seg{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dual-line .seg-btn{padding:6px 2px}
+.dual-line .seg-btn small{display:block;font-size:.66rem;font-weight:600;opacity:.85}
+@media (max-width:420px){ .dual-line .seg-btn small{display:none} }
+
+/* ===================== AREAS4 / RATING / CHECK ===================== */
+.area-card, .rate-card{border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;margin:0 0 10px;background:#fbfdff}
+.area-head{font-size:.88rem;font-weight:800;color:var(--brand);margin-bottom:7px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.area-name{flex:1;min-width:150px;font-size:.85rem;font-weight:600;min-height:40px;padding:7px 10px}
+.area-card .seg{margin-bottom:7px}
+.area-card .seg.row3{display:grid;grid-template-columns:repeat(3,1fr)}
+.rate-head{display:flex;align-items:flex-start;gap:8px;margin-bottom:5px}
+.rate-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--brand);color:#fff;font-size:.75rem;font-weight:800}
+.rate-head h3{font-size:.96rem}
+.rate-desc{font-size:.82rem;color:#415365;margin:0 0 9px;line-height:1.55}
+.rate-desc b{color:var(--brand)}
+.rate-seg{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:8px}
+.rate-seg .seg-btn{padding:5px 2px;font-size:.8rem}
+.rate-seg .seg-btn:last-child{grid-column:auto;font-size:.74rem}
+.chk-row{border-top:1px solid var(--line-soft);padding:9px 0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.chk-row:first-child{border-top:0}
+.chk-text{flex:1;min-width:200px;font-size:.9rem;line-height:1.5}
+.chk-no{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:7px;background:var(--brand-soft);color:var(--brand);font-size:.72rem;font-weight:800;margin-right:4px}
+.seg.yn{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,64px);gap:5px}
+.seg.yn .seg-btn{padding:4px 6px;font-size:.82rem}
+
+/* ===================== RANKING ===================== */
+.rank-list{display:flex;flex-direction:column;gap:7px}
+.rank-opt{display:flex;align-items:center;gap:10px;min-height:var(--touch);padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-align:left;font:inherit;font-size:.95rem;color:var(--ink)}
+.rank-opt.on{border-color:var(--brand);background:var(--brand-soft)}
+.rank-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;border-radius:99px;background:#eef3f9;color:var(--sub);font-size:.72rem;font-weight:800}
+.rank-opt.on .rank-num{background:var(--brand);color:#fff}
+
+/* ===================== INTRO ===================== */
+.intro-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 17px 18px;box-shadow:var(--shadow)}
+.intro-top{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
+.big-badge{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;font-size:1.15rem;font-weight:800;margin-bottom:6px}
+.intro-top h1{font-size:1.4rem}
+.intro-top .subtitle{color:var(--sub);font-size:.86rem;margin-top:2px}
+.intro-block{font-size:.93rem}
+.intro-block p{margin:.4em 0}
+.quote-box{background:var(--brand-soft);border-left:5px solid var(--brand);border-radius:12px;padding:13px 14px;margin:12px 0}
+.quote-box h3{font-size:.86rem;color:var(--brand);margin-bottom:5px}
+.quote-box ul{list-style:none;margin:0;padding:0}
+.quote-box li{font-size:.93rem;line-height:1.65}
+.notice{background:#f4f8fc;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:10px 0}
+.notice h3{font-size:.86rem;color:var(--brand);margin-bottom:4px}
+.notice ul{margin:0;padding-left:1.1em;font-size:.86rem;color:#35475a}
+.notice li{margin:3px 0}
+.fold{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fff}
+.fold summary{cursor:pointer;padding:11px 13px;font-size:.87rem;font-weight:800;color:var(--brand);list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::before{content:"▸ ";font-size:.8em}
+.fold[open] summary::before{content:"▾ "}
+.fold-body{padding:0 13px 12px;font-size:.85rem;color:#35475a}
+.fold-body p{margin:.5em 0}
+.src-note{font-size:.78rem;color:var(--sub);line-height:1.55;margin:8px 0}
+.step-note{margin:2px 0 14px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:10px;padding:9px 11px}
+.step-foot{margin:4px 0 10px;text-align:right}
+.linkbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:700;color:var(--brand)}
+.linkbtn:active{background:var(--brand-soft)}
+
+/* ===================== REVIEW / RESULT ===================== */
+.review-card, .result-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 17px;box-shadow:var(--shadow)}
+.review-card h1{font-size:1.3rem;margin-bottom:2px}
+.review-stats{margin:14px 0 6px;font-size:1.25rem;font-weight:800;color:var(--brand)}
+.review-stats b{font-size:1.7rem}
+.unanswered{margin:8px 0 4px}
+.unanswered summary{font-size:.82rem;color:var(--warn);font-weight:700;cursor:pointer}
+.unanswered ul{margin:6px 0 0;padding-left:1.1em;font-size:.82rem;color:#415365}
+.review-list{margin-top:10px;font-size:.82rem;color:var(--sub)}
+.result-card.ok{border-color:#b9e2cc;background:linear-gradient(180deg,#f1fbf5,#fff)}
+.result-card.warn{border-color:#efd9a8}
+.result-card.err{border-color:#f0c1bd}
+.result-ico{font-size:2rem;line-height:1;display:block;margin-bottom:6px}
+.result-card h1{font-size:1.35rem;margin-bottom:4px}
+.result-card p{font-size:.9rem}
+.fb-box{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.fb-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.fb-box textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.78rem;line-height:1.5;background:#fbfdff;color:#2e3e4e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+/* ===================== BUTTONS / NAV ===================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:10px 16px;border-radius:14px;border:1.5px solid transparent;font-size:.98rem;font-weight:800;transition:transform .05s, box-shadow .12s, background .12s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand);color:#fff;flex:1;box-shadow:0 4px 14px rgba(22,80,111,.25)}
+body[data-theme="kid"] .btn.primary{background:linear-gradient(135deg,#2a6f4e,#3f9a65)}
+.btn.primary:disabled{opacity:.55}
+.btn.ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn.small{min-height:40px;padding:6px 12px;font-size:.82rem;border-radius:10px;border-color:var(--line);background:#fff;color:var(--brand)}
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(6px)}
+.navbar-in{max-width:760px;margin:0 auto;display:flex;gap:10px}
+.navbar .btn.ghost{flex:0 0 auto;min-width:92px}
+
+/* ===================== TOAST ===================== */
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(8px);background:#1d2c3b;color:#fff;font-size:.83rem;font-weight:700;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:86vw;text-align:center}
+#toast.show{opacity:.95;transform:translateX(-50%) translateY(0)}
+
+/* ===================== LANDING ===================== */
+.hero{background:linear-gradient(140deg,#123a58,#1d5f88 55%,#2b7fae);color:#fff;padding:34px 16px 30px}
+.hero-in{max-width:760px;margin:0 auto}
+.hero-kicker{font-size:.8rem;font-weight:800;letter-spacing:.06em;opacity:.85}
+.hero h1{font-size:1.7rem;margin:4px 0 6px;letter-spacing:-.03em}
+.hero-org{font-size:.88rem;opacity:.92;margin:0}
+.hero-desc{font-size:.86rem;opacity:.86;margin-top:8px;line-height:1.55}
+.landing{padding-top:18px}
+.cards{display:flex;flex-direction:column;gap:11px}
+.card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--brand);border-radius:16px;padding:14px 14px;text-decoration:none;box-shadow:var(--shadow);transition:transform .08s,box-shadow .12s}
+.card:active{transform:scale(.995)}
+.card.theme-kid{border-left-color:#3f9a65}
+.card.theme-youth{border-left-color:#3f86c9}
+.card.theme-staff{border-left-color:#2b8f96}
+.card.theme-med{border-left-color:#5d64b3}
+.card-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand);font-size:1.2rem;font-weight:800}
+.card-main{display:flex;flex-direction:column;flex:1;min-width:0}
+.card-title{font-size:1.02rem;font-weight:800;line-height:1.35}
+.card-sub{font-size:.78rem;font-weight:700;color:var(--brand-2);margin-top:1px}
+.card-who{font-size:.79rem;color:var(--sub);margin-top:4px;line-height:1.45}
+.card-method{font-size:.72rem;color:var(--sub);margin-top:1px}
+.card-arrow{flex:0 0 auto;color:var(--brand-2);font-size:1.2rem;font-weight:800}
+.landing-info{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.landing-info h2{font-size:.95rem;color:var(--brand);margin-bottom:4px}
+.landing-info ul{margin:4px 0 0;padding-left:1.1em;font-size:.83rem;color:#35475a}
+.landing-info li{margin:4px 0}
+.landing .fold{margin-top:12px}
+.landing .fold-body ul{margin:.3em 0;padding-left:1.1em}
+.site-foot{max-width:760px;margin:0 auto;padding:8px 16px 40px;font-size:.75rem;color:var(--sub);text-align:center;line-height:1.6}
+.site-foot b{color:#3c4f62}
+
+@media (min-width:640px){
+  .wrap{padding:22px 20px 130px}
+  .qcard{padding:20px 20px 18px}
+  .qtext{font-size:1.12rem}
+  .hero h1{font-size:2.1rem}
+}
+@media print{
+  .topbar,.navbar,.step-foot{display:none}
+  body{background:#fff}
+  .wrap{padding:0}
+  .qcard,.intro-card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body data-theme="home">
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   설정: Google Apps Script 웹앱 URL
+   - Google 시트에 Code.gs를 붙여넣고 [배포 → 새 배포 → 웹 앱]으로 배포한 뒤,
+     받은 URL(https://script.google.com/macros/s/…/exec)을 아래 따옴표 안에 붙여넣으세요.
+   - 비어 있으면 자동 전송 대신 ‘응답 내역 복사/저장’ 화면이 나옵니다.
+   ===================================================================== */
+const APPS_SCRIPT_URL = "";
+
+const APP_NAME = "forten-health-survey-2026";
+const APP_VERSION = "2026-12-18";
+const REFUSE = "말하고 싶지 않아요";
+
+const SURVEYS = [{"id":1,"badge":"①","theme":"kid","cardTitle":"청소년용 — 초등학생","cardSub":"만 9~12세 · 16문항 · 약 12분","cardWho":"초등학생(만 9~12세)이 편하게 읽고 답하는 눈높이판","cardMethod":"대면 · 실무자가 한 문항씩 읽어 주기","title":"청소년용 — 초등학생(만 9~12세)","subtitle":"안내문 + 눈높이 문항 16문항 · 약 12분 · 전 문항 ‘말하고 싶지 않아요’ 선택지","sheetTab":"1_청소년_초등","introHtml":"<div class='intro-block'><p><b>대상<\/b> — 최근 1년 안에 포텐의 건강지원(건강 체크·상비약·병원 동행·진료비 지원·물품 지원)을 이용한 만 9~12세 청소년 2명.<\/p><p><b>방법<\/b> — 1:1 대면, 조용한 공간, 실무자 1명 배석, 약 12분. 실무자가 한 문항씩 읽어 주고, 청소년이 말로 답하면 실무자가 표시한다.<\/p><p><b>기록<\/b> — 동의 후 필기. 녹음은 하지 않는 것을 원칙으로 하되, 보호자와 청소년이 모두 동의한 경우에만 예외로 한다.<\/p><p class='src-note'>※ 이 판은 만 9~12세 전용이다. 만 13세 이상에게는 2번(중2 수준)을 쓴다. 두 판을 섞어 쓰면 민감 문항의 수위가 달라져 윤리·심의 기준이 흔들리므로, 연령이 경계에 있으면 연구책임자(소장)가 판을 지정한다. 이 판에는 자살·자해를 직접 묻는 문항을 두지 않는다.<\/p><\/div><div class=\"quote-box\"><h3>1-0. 시작 안내문 (읽어 주는 문장)<\/h3><ul><li>“오늘은 편하게 이야기하는 시간이에요. 정답은 없고, 하고 싶은 말만 하면 돼요. 여기서 한 이야기는 다른 사람에게 알려지지 않아요. 다만 네가 많이 아프거나, 누가 너를 아프게 하고 있다고 생각되면, 너를 도우려고 선생님이 같이 방법을 찾아볼 거예요. 그럴 때는 먼저 너한테 말할게요. 하기 싫은 질문은 ‘말하고 싶지 않아요’라고 하면 되고, 중간에 그만둬도 전혀 문제없어요. 대신 오늘 이야기해 준 것에 대한 고마움으로 작은 선물을 준비했어요. 이야기를 하든 안 하든 드려요.”<\/li><\/ul><\/div><div class='intro-block'><p><b>읽는 방법<\/b> — ①한 문장씩 읽고 청소년이 고개를 끄덕이거나 ‘네’라고 한 뒤 다음으로 넘어간다. ②‘말하고 싶지 않아요’가 선택지에 있다는 것을 처음에 한 번, 첫 문항에서 다시 한 번 알려 준다. ③보호자·또래가 같은 공간에 있으면 민감한 문항(6·9·10번)은 그 자리에서 묻지 않고, 따로 자리를 바꿔 묻는다.<\/p><\/div><div class=\"notice\"><h3>개인정보 보호 안내<\/h3><ul><li><b>비밀보장과 한계<\/b> — “여기서 한 이야기는 다른 사람에게 알려지지 않아요. 다만 네가 많이 아프거나, 누가 너를 아프게 하고 있다고 생각되면, 너를 도우려고 선생님이 같이 방법을 찾아볼 거예요. 그럴 때는 먼저 너한테 말할게요.”<\/li><li><b>거부권<\/b> — “하기 싫은 질문은 ‘말하고 싶지 않아요’라고 하면 되고, 중간에 그만둬도 전혀 문제없어요.”<\/li><li><b>최소 수집<\/b> — 이름·학교·사는 곳은 꼭 받지 않아요.<\/li><li><b>보관·파기<\/b> — “응답은 연구 목적으로만 사용하고, 연구 종료 후 정한 기간 보관 뒤 파기합니다. 통계는 이름 없이 정리됩니다.”<\/li><li><b>선물<\/b> — “오늘 이야기해 준 것에 대한 고마움으로 작은 선물을 준비했어요. 이야기를 하든 안 하든 드려요.”<\/li><\/ul><\/div><details class=\"fold\"><summary>1-2. 읽어 주는 방식과 안전 (실무자용 안내)<\/summary><div class=\"fold-body\"><p><b>읽는 순서<\/b> — 1~2번으로 시작해 말하기 편한 분위기를 만든 뒤, 5~7번(몸·마음)으로 들어간다. 11~12번(경로)은 보호자·또래가 없는 자리에서 묻는다. 마지막 16번에서 자유롭게 말할 시간을 2~3분 준다.<\/p><p><b>답을 고르기 어려워하면<\/b> — 선택지를 다시 읽어 주고, 그래도 고르지 못하면 ‘말하고 싶지 않아요’로 표시한다. 선택지를 유도하거나 ‘그럼 이거지?’라고 확인하지 않는다.<\/p><p><b>‘말하고 싶지 않아요’가 나오면<\/b> — 다시 묻지 않는다. 표시만 하고 다음 문항으로 넘어간다. 같은 답이 세 번 이어지면 남은 문항을 줄이고 마무리한다(응답률을 채우는 것이 목적이 아니다).<\/p><p><b>위험 신호<\/b> — 이 판에는 자살·자해를 직접 묻는 문항이 없으므로, 7번 답변과 관찰(표정·말투·멈춤·상처)로 확인한다. 위험 신호가 보이면 면접을 멈추고 ①현재 안전 확인 ②혼자 두지 않기 ③매뉴얼의 위기 SOP ④보호자·아동보호 체계 연계 여부 판단 순서로 움직인다.<\/p><p><b>보호자 연락<\/b> — 면접 전에 보호자 연락 가능 여부를 확인한다. 연락이 불가능하거나 학대·방임이 의심되면 아동보호전문기관 신고를 우선 검토하고, 보호자에게 알리지 않는 경우의 근거와 절차는 법률 자문 전에는 확정하지 않는다(v4 Ⅴ장 9절·Ⅶ장 8번).<\/p><p><b>기록<\/b> — 면접 기록지 첫 줄에 ‘처음 만난 경로(R1~R5)’와 ‘가장 편했던 경로’를 적는다. 이름·학교명·거주지는 기록지에 남기지 않고, 코드(청소년 A~B)로 관리한다.<\/p><p><b>마무리<\/b> — 고마움을 말하고, 오늘 이야기로 힘들어지면 담당 실무자에게 바로 말하도록 안내한다. 선물은 이야기 내용과 상관없이 드린다. 종료 후 담당 실무자와 10분 디브리핑한다.<\/p><\/div><\/details><p class=\"src-note\">※ 이 설문의 모든 문항에는 ‘말하고 싶지 않아요’ 선택지가 있습니다. 답하기 어려운 문항은 건너뛰어도 됩니다.<\/p>","questions":[{"id":"t1q1","no":"1","text":"지금 몇 살이에요?","type":"single","options":[{"t":"9"},{"t":"10"},{"t":"11"},{"t":"12"},{"t":"말하고 싶지 않아요"}],"stage":"—","fieldIds":["t1q1"]},{"id":"t1q2","no":"2","text":"요즘 몸이 아프거나 불편한 곳이 있어요?","type":"single","options":[{"t":"머리가 아파요"},{"t":"배가 아파요"},{"t":"이가 아파요"},{"t":"피부가 가려워요"},{"t":"다친 곳이 있어요"},{"t":"없어요"},{"t":"말하고 싶지 않아요"}],"stage":"3","fieldIds":["t1q2"]},{"id":"t1q3","no":"3","text":"요즘 밥은 잘 먹고 있어요?","type":"single","options":[{"t":"잘 먹어요"},{"t":"가끔 못 먹어요"},{"t":"자주 못 먹어요"},{"t":"말하고 싶지 않아요"}],"stage":"3","fieldIds":["t1q3"]},{"id":"t1q4","no":"4","text":"요즘 잠은 잘 자요?","type":"single","options":[{"t":"잘 자요"},{"t":"자다가 자주 깨요"},{"t":"잠이 잘 안 와요"},{"t":"말하고 싶지 않아요"}],"stage":"3","fieldIds":["t1q4"]},{"id":"t1q5","no":"5","text":"몸이 아플 때 어떻게 해요?","type":"single","options":[{"t":"병원에 가요"},{"t":"약국에 가요"},{"t":"그냥 참아요"},{"t":"어떻게 해야 할지 몰라요"},{"t":"말하고 싶지 않아요"}],"stage":"3","fieldIds":["t1q5"]},{"id":"t1q6","no":"6","text":"아파도 병원에 못 간 적이 있어요? 못 갔다면 왜 못 갔어요?","type":"single","options":[{"t":"돈이 없어서"},{"t":"어른이 안 데려가 줘서"},{"t":"무서워서"},{"t":"어떻게 가는지 몰라서"},{"t":"아파서 간 적 없어요"},{"t":"말하고 싶지 않아요"}],"stage":"3~4","fieldIds":["t1q6"]},{"id":"t1q7","no":"7","text":"몸이나 기분이 안 좋을 때, 누구한테 말하고 싶어요?","type":"single","options":[{"t":"포텐 선생님"},{"t":"엄마·아빠"},{"t":"친구"},{"t":"아무한테도 말하고 싶지 않아요"},{"t":"말하고 싶지 않아요"}],"stage":"4","fieldIds":["t1q7"]},{"id":"t1q8","no":"8","text":"몸이나 기분 이야기를 할 때, 어떤 게 제일 편해요?","type":"single","options":[{"t":"짧은 종이에 표시하기"},{"t":"선생님이랑 말로 하기"},{"t":"휴대폰으로 하기"},{"t":"잘 모르겠어요"},{"t":"말하고 싶지 않아요"}],"stage":"2","fieldIds":["t1q8"]},{"id":"t1q9","no":"9","text":"선생님이 물어보면 싫은 게 있어요?","type":"single","options":[{"t":"이름"},{"t":"학교"},{"t":"사는 곳"},{"t":"몸을 자세히 묻는 것"},{"t":"없어요"},{"t":"말하고 싶지 않아요"}],"stage":"2~3","fieldIds":["t1q9"]},{"id":"t1q10","no":"10","text":"선생님이 꼭 지켜줬으면 하는 게 있어요?","type":"single","options":[{"t":"자유롭게 말하기 (예: 다른 사람 앞에서 묻지 않기, 기록 남기지 않기)","sub":{"kind":"text","id":"t1q10_txt","placeholder":"하고 싶은 말을 적어 주세요","rows":2}},{"t":"말하고 싶지 않아요"}],"stage":"2~3","fieldIds":["t1q10","t1q10__t1q10_txt"]},{"id":"t1q11","no":"11","text":"포텐(버스·선생님·길에 차려놓은 자리)을 어떻게 알게 되었어요?","type":"single","options":[{"t":"버스가 와서"},{"t":"길에서 선생님이 말을 걸어서"},{"t":"길에 차려놓은 자리에서"},{"t":"학교나 기관 선생님이 알려줘서"},{"t":"친구가 알려줘서"},{"t":"인터넷·SNS"},{"t":"기억이 안 나요"},{"t":"말하고 싶지 않아요"}],"stage":"1 · R1~R5","fieldIds":["t1q11"]},{"id":"t1q12","no":"12","text":"처음 만났을 때 어땠어요?","type":"single","options":[{"t":"편했어요"},{"t":"조금 무서웠어요"},{"t":"그냥 괜찮았어요"},{"t":"기억이 안 나요"},{"t":"말하고 싶지 않아요"}],"stage":"1~2","fieldIds":["t1q12"]},{"id":"t1q13","no":"13","text":"아픈 이야기를 한 뒤에 선생님을 다시 만났어요?","type":"single","options":[{"t":"다시 만났어요"},{"t":"만나고 싶었는데 못 만났어요"},{"t":"만나고 싶지 않았어요"},{"t":"말하고 싶지 않아요"}],"stage":"6~7","fieldIds":["t1q13"]},{"id":"t1q14","no":"14","text":"다음에 또 만난다면, 어디서 만나면 좋아요?","type":"single","options":[{"t":"버스에서"},{"t":"길에서"},{"t":"학교 근처에서"},{"t":"휴대폰으로"},{"t":"만나고 싶지 않아요"},{"t":"말하고 싶지 않아요"}],"stage":"7 · R1~R4","fieldIds":["t1q14"]},{"id":"t1q15","no":"15","text":"아픈 친구가 선생님한테 이야기를 안 하는 이유는 뭐라고 생각해요?","type":"single","options":[{"t":"혼날까 봐"},{"t":"부모님께 알려질까 봐"},{"t":"창피해서"},{"t":"말해도 안 변할 것 같아서"},{"t":"잘 모르겠어요"},{"t":"말하고 싶지 않아요"}],"stage":"3","fieldIds":["t1q15"]},{"id":"t1q16","no":"16","text":"선생님한테 물어보고 싶은 게 있어요? (몸이나 기분에 대해)","type":"single","options":[{"t":"자유롭게 말하기","sub":{"kind":"text","id":"t1q16_txt","placeholder":"물어보고 싶은 것을 적어 주세요","rows":2}},{"t":"없어요"},{"t":"말하고 싶지 않아요"}],"stage":"4","fieldIds":["t1q16","t1q16__t1q16_txt"]}],"steps":[{"kind":"intro","title":"시작 안내"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q1"],"small":"1 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q2"],"small":"2 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q3"],"small":"3 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q4"],"small":"4 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q5"],"small":"5 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q6"],"small":"6 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q7"],"small":"7 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q8"],"small":"8 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q9"],"small":"9 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q10"],"small":"10 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q11"],"small":"11 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q12"],"small":"12 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q13"],"small":"13 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q14"],"small":"14 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q15"],"small":"15 / 16"},{"kind":"questions","title":"1-1. 문항 (16문항)","ids":["t1q16"],"small":"16 / 16"},{"kind":"review"}],"footerNote":"원문: 2026년 건강특화 연구 — 6종 설문지·면접 가이드·의료 검수지 (v4 방향 반영판) · 1장","columns":[{"id":"t1q1","label":"1. 지금 몇 살이에요?"},{"id":"t1q2","label":"2. 요즘 몸이 아프거나 불편한 곳이 있어요?"},{"id":"t1q3","label":"3. 요즘 밥은 잘 먹고 있어요?"},{"id":"t1q4","label":"4. 요즘 잠은 잘 자요?"},{"id":"t1q5","label":"5. 몸이 아플 때 어떻게 해요?"},{"id":"t1q6","label":"6. 아파도 병원에 못 간 적이 있어요? 못 갔다면 왜 못 갔어요?"},{"id":"t1q7","label":"7. 몸이나 기분이 안 좋을 때, 누구한테 말하고 싶어요?"},{"id":"t1q8","label":"8. 몸이나 기분 이야기를 할 때, 어떤 게 제일 편해요?"},{"id":"t1q9","label":"9. 선생님이 물어보면 싫은 게 있어요?"},{"id":"t1q10","label":"10. 선생님이 꼭 지켜줬으면 하는 게 있어요?"},{"id":"t1q10__t1q10_txt","label":"10. 선생님이 꼭 지켜줬으면 하는 게 있어요? — 자유롭게 말하기 (예: 다른 사람 앞에서 묻지 않기"},{"id":"t1q11","label":"11. 포텐(버스·선생님·길에 차려놓은 자리)을 어떻게 알게 되었어요?"},{"id":"t1q12","label":"12. 처음 만났을 때 어땠어요?"},{"id":"t1q13","label":"13. 아픈 이야기를 한 뒤에 선생님을 다시 만났어요?"},{"id":"t1q14","label":"14. 다음에 또 만난다면, 어디서 만나면 좋아요?"},{"id":"t1q15","label":"15. 아픈 친구가 선생님한테 이야기를 안 하는 이유는 뭐라고 생각해요?"},{"id":"t1q16","label":"16. 선생님한테 물어보고 싶은 게 있어요? (몸이나 기분에 대해)"},{"id":"t1q16__t1q16_txt","label":"16. 선생님한테 물어보고 싶은 게 있어요? (몸이나 기분에 대해) — 자유롭게 말하기"}],"fieldCount":18,"questionCount":16},{"id":2,"badge":"②","theme":"youth","cardTitle":"청소년용 — 중2 수준","cardSub":"만 13~24세 · 사전 19 + 면접 14 · 40~50분","cardWho":"만 13~24세 청소년이 편하게 읽는 중2 수준 어휘의 판","cardMethod":"대면 · 사전 설문 작성 후 면접","title":"청소년용 — 중2 수준(만 13~24세)","subtitle":"안내문 + 사전 설문 19문항 + 면접 질문 14문항 · 40~50분","sheetTab":"2_청소년_중2","introHtml":"<div class='intro-block'><p><b>대상<\/b> — 최근 1년 안에 포텐의 건강지원을 이용한 만 13~24세 청소년 4명(13~18세 2명, 19~24세 2명).<\/p><p><b>방법<\/b> — 1:1 대면, 조용한 공간, 실무자 1명 배석, 40~50분(사전 설문 약 20분 + 면접 약 30분).<\/p><p><b>기록<\/b> — 동의 후 필기 또는 녹음(녹음은 따로 동의).<\/p><p class='src-note'>※ 이 판은 만 13~24세가 함께 쓴다. 연령 폭이 넓으므로 문항의 어휘를 중학교 2학년이 편하게 읽는 수준에 맞췄다. ‘충족도’는 ‘얼마나 도움이 됐나요’, ‘연계’는 ‘병원이나 상담에 연결해 주는 것’, ‘낙인’은 ‘창피하거나 안 좋게 볼까 봐’처럼 풀어 썼다. 어른·행정 용어를 다시 넣지 않는다. 만 9~12세는 1번(초등학생용)을 쓴다.<\/p><\/div><div class=\"quote-box\"><h3>2-0. 시작 안내문 (읽어 주는 문장)<\/h3><ul><li>“오늘은 포텐을 어떻게 알게 됐는지, 그 자리에서 어떤 점이 편했는지, 그리고 도움이 필요한 친구가 어디서 멈추는지를 묻겠습니다. 정답은 없습니다. 답은 연구 목적으로만 쓰고, 이름 없이 정리합니다. 체크할 때 이름 대신 번호가 붙는데, 그 번호는 그때 체크한 내용과 오늘 이야기를 이어 보기 위한 표시입니다. 같은 사람이 두 번 했는지 확인하는 장치는 아니고, 그렇게 쓰지도 않습니다. 답하기 어려운 문항은 ‘말하고 싶지 않아요’를 고르면 되고, 중간에 그만둬도 서비스 이용에 아무 불이익이 없습니다. 다만 본인이나 다른 사람의 안전이 걱정되는 이야기가 나오면, 도와주기 위해 필요한 만큼만 함께 보고, 그때는 먼저 알려 드립니다. 선물은 이야기 내용과 상관없이 드립니다.”<\/li><\/ul><\/div><p class='src-note'>※ ‘번호는 1·2차를 이어 보기 위한 표시이고, 중복 확인 장치가 아니다’라는 설명은 v4 Ⅴ장 9절의 원칙을 그대로 읽는 것이다. 이 설명을 빼면 청소년은 번호를 ‘나를 세는 표시’로 오해하고, 그 오해가 한 번 더 자세히 묻는 자리(3→4단계)를 거부하는 이유가 될 수 있다. 설명을 들었는지는 2-1의 13번에서 다시 확인한다.<\/p><div class=\"notice\"><h3>1차 익명·식별번호 안내<\/h3><ul><li>체크할 때 이름 대신 번호가 붙는 것은 <b>그때 체크한 내용과 오늘 이야기를 이어 보기 위한 표시<\/b>입니다. 같은 사람이 두 번 했는지 확인하는 장치는 아니고, 그렇게 쓰지도 않습니다. 번호 형식은 연도 2자리-경로코드-일련 3자리(예: 26-R2-014)입니다.<\/li><\/ul><\/div><div class=\"notice\"><h3>개인정보 보호 안내<\/h3><ul><li><b>비밀보장과 한계<\/b> — “응답 내용은 비밀이 보장됩니다. 다만 본인이나 다른 사람의 안전이 걱정되는 경우(자해·학대 등)에는 도움을 연결하기 위해 필요한 범위에서 공유될 수 있고, 그럴 때는 먼저 알려 드립니다.”<\/li><li><b>거부권<\/b> — “답하기 어려운 문항은 건너뛰어도 됩니다. 참여를 중간에 그만두어도 서비스 이용에 아무런 불이익이 없습니다.”<\/li><li><b>최소 수집<\/b> — 이름·연락처·학교명은 필수로 받지 않습니다. 연락처는 연결·재접촉을 희망하는 경우에만 별도 칸으로 받습니다.<\/li><li><b>보관·파기<\/b> — “응답은 연구 목적으로만 사용하고, 연구 종료 후 정한 기간 보관 뒤 파기합니다. 통계는 이름 없이 정리됩니다.”<\/li><li><b>강화물 분리<\/b> — 간식·기프티콘 등은 설문 완료와 무관하게 제공합니다.<\/li><\/ul><\/div><details class=\"fold\"><summary>2-3. 면접 진행 가이드 (실무자용 안내)<\/summary><div class=\"fold-body\"><p><b>준비<\/b> — 조용한 방, 물·간식, 2018년 문진표 사본, 2026년 18문항 QR 화면(태블릿), 1분 체크카드 시안. 청소년이 원하면 친구·동행인 1명이 면접실 밖에서 기다릴 수 있게 한다.<\/p><p><b>순서<\/b> — ①안내문 낭독 ②동의(참여·녹음 따로) ③사전 설문(2-1) ④양식을 보여 주며 면접(2-2) ⑤마무리(고마움, 연락 방법, 오늘 이야기로 힘들어지면 바로 말하도록 안내).<\/p><p><b>만난 곳을 따로 적는다<\/b> — 기록지 첫 줄에 ‘처음 만난 곳(R1~R5)’과 ‘가장 편했던 곳’을 적는다. 이 두 칸이 비어 있으면 2-2의 11번 답은 집계에 쓸 수 없다.<\/p><p><b>하지 말 것<\/b> — 생활방식 비난, ‘왜 그때 병원에 안 갔냐’는 추궁, 문진표 문항을 그 자리에서 다시 채점하는 행동, 다른 청소년의 사례 언급, ‘말하고 싶지 않아요’를 고른 뒤 다시 묻기.<\/p><p><b>안전<\/b> — 자해·자살·폭력 이야기가 나오면 면접을 멈추고 ①지금 안전한지 확인 ②혼자 두지 않기 ③매뉴얼의 위기 대응 절차 ④보호자·전문기관 연결 여부 판단. 면접 뒤 담당 실무자와 15분 디브리핑.<\/p><p><b>사례비·기록<\/b> — 사례비 5만 원은 현금·상품권·계좌 중 고르게 하고 확인서를 받는다(이야기 내용과 무관). 기록은 당일 정리해 코드(청소년 C~F)로 관리하고, 이름·학교명·거주지는 남기지 않으며 연락처는 따로 동의한 칸에만 적는다.<\/p><\/div><\/details>","questions":[{"id":"t2p1","no":"1","text":"나이와 성별","type":"compound","fields":[{"id":"age","kind":"number","label":"만 나이","placeholder":"예: 15","unit":"세"},{"id":"gender","kind":"single","label":"성별","options":[{"t":"여자"},{"t":"남자"},{"t":"밝히지 않음"}]}],"refuse":true,"stage":"—","fieldIds":["t2p1__age","t2p1__gender","t2p1__refuse"]},{"id":"t2p2","no":"2","text":"포텐을 처음 어떻게 알게 됐나요?","type":"single","options":[{"t":"버스가 와서"},{"t":"길에서 선생님이 먼저 말을 걸어서"},{"t":"학교나 기관에서 알려줘서"},{"t":"인터넷·SNS에서"},{"t":"친구나 아는 사람이 알려줘서"},{"t":"길에 차려놓은 자리(행사)에서"},{"t":"기억이 안 나요"},{"t":"말하고 싶지 않아요"}],"stage":"1","fieldIds":["t2p2"]},{"id":"t2p3","no":"3","text":"처음 만난 곳과 시간은 어땠나요?","type":"single","options":[{"t":"길(낮)"},{"t":"길(밤)"},{"t":"학교·기관"},{"t":"행사 자리"},{"t":"인터넷·SNS"},{"t":"그 밖의 곳"},{"t":"말하고 싶지 않아요"}],"stage":"1","fieldIds":["t2p3"]},{"id":"t2p4","no":"4","text":"두 곳 이상에서 만난 적이 있다면, 어디서 만난 쪽이 이야기하기 편했나요? 이 이유는요?","type":"compound","fields":[{"id":"place","kind":"single","label":"편했던 곳","options":[{"t":"① 버스·부스"},{"t":"② 길에서"},{"t":"③ 인터넷·SNS"},{"t":"④ 학교·기관"},{"t":"⑤ 비슷했다"},{"t":"⑥ 한 곳에서만 만났다"},{"t":"말하고 싶지 않아요"}]},{"id":"reason","kind":"single","label":"이유","options":[{"t":"사람이 적어서"},{"t":"물건을 줘서"},{"t":"짧아서"},{"t":"내가 가서 만나서"},{"t":"기록을 안 남겨서"},{"t":"그 밖의 이유","other":true},{"t":"말하고 싶지 않아요"}]}],"stage":"1~2 · R1~R5","fieldIds":["t2p4__place","t2p4__reason","t2p4__reason__other"]},{"id":"t2p5","no":"5","text":"그때 누가 먼저 말을 걸었나요?","type":"single","options":[{"t":"선생님이 먼저"},{"t":"내가 먼저"},{"t":"친구를 통해서"},{"t":"그 밖","other":true},{"t":"말하고 싶지 않아요"}],"stage":"1~2","fieldIds":["t2p5","t2p5__other"]},{"id":"t2p6","no":"6","text":"포텐에서 받은 도움 (여러 개 골라도 돼요)","type":"multi","options":[{"t":"건강 체크"},{"t":"병원에 같이 가주기"},{"t":"병원비·검사비"},{"t":"약·위생용품"},{"t":"상담 연결"},{"t":"그 밖","other":true},{"t":"말하고 싶지 않아요","exclusive":true}],"stage":"2","fieldIds":["t2p6","t2p6__other"]},{"id":"t2p7","no":"7","text":"아팠는데 병원에 못 간 적이 있다면, 가장 큰 이유 두 가지는요?","type":"multi","max":2,"options":[{"t":"돈이 없어서"},{"t":"보호자 동의나 연락이 안 돼서"},{"t":"어떻게 가는지 몰라서"},{"t":"혼자 가기 무서워서"},{"t":"기록이 남을까 봐"},{"t":"시간이 없어서"},{"t":"그 밖","other":true},{"t":"그런 적 없어요","exclusive":true},{"t":"말하고 싶지 않아요","exclusive":true}],"stage":"2~3","fieldIds":["t2p7","t2p7__other"]},{"id":"t2p8","no":"8","text":"아래 10가지가 얼마나 필요한가요?","type":"scale","items":[{"id":"i1","label":"상비약·구급키트 등 즉시 물품 — 아플 때 바로 받을 수 있는 약·밴드 같은 것"},{"id":"i2","label":"위생용품(생리대·칫솔 등) — 씻고 다닐 수 있는 물건"},{"id":"i3","label":"식사·영양 지원 — 밥·간식"},{"id":"i4","label":"병원 동행 — 선생님이 병원에 같이 가주는 것"},{"id":"i5","label":"진료비·검사비 지원 — 병원비·약값"},{"id":"i6","label":"치과 진료 — 이가 아플 때 치료"},{"id":"i7","label":"안과·안경 — 눈이 안 보일 때 안경"},{"id":"i8","label":"마음건강 상담 — 마음이 힘들 때 이야기 상대"},{"id":"i9","label":"여성건강(생리통·산부인과) — 생리통·여성 질환 진료"},{"id":"i10","label":"건강검진·예방접종 — 건강검진 받아보기"}],"scale":[{"v":"1","t":"1","full":"전혀 필요 없어요"},{"v":"2","t":"2","full":"별로 필요 없어요"},{"v":"3","t":"3","full":"조금 필요해요"},{"v":"4","t":"4","full":"아주 필요해요"}],"allowRefuse":true,"hint":"4점(전혀 필요 없어요~아주 필요해요). 항목마다 ‘말하고 싶지 않아요’를 고를 수 있어요.","stage":"3","fieldIds":["t2p8__i1","t2p8__i2","t2p8__i3","t2p8__i4","t2p8__i5","t2p8__i6","t2p8__i7","t2p8__i8","t2p8__i9","t2p8__i10"]},{"id":"t2p9","no":"9","text":"그 10가지 가운데, 실제로 얼마나 도움을 받았나요?","type":"scale","items":[{"id":"i1","label":"상비약·구급키트 등 즉시 물품 — 아플 때 바로 받을 수 있는 약·밴드 같은 것"},{"id":"i2","label":"위생용품(생리대·칫솔 등) — 씻고 다닐 수 있는 물건"},{"id":"i3","label":"식사·영양 지원 — 밥·간식"},{"id":"i4","label":"병원 동행 — 선생님이 병원에 같이 가주는 것"},{"id":"i5","label":"진료비·검사비 지원 — 병원비·약값"},{"id":"i6","label":"치과 진료 — 이가 아플 때 치료"},{"id":"i7","label":"안과·안경 — 눈이 안 보일 때 안경"},{"id":"i8","label":"마음건강 상담 — 마음이 힘들 때 이야기 상대"},{"id":"i9","label":"여성건강(생리통·산부인과) — 생리통·여성 질환 진료"},{"id":"i10","label":"건강검진·예방접종 — 건강검진 받아보기"}],"scale":[{"v":"1","t":"1","full":"전혀 도움 안 됐어요"},{"v":"2","t":"2","full":"별로 도움 안 됐어요"},{"v":"3","t":"3","full":"조금 도움 됐어요"},{"v":"4","t":"4","full":"아주 많이 도움 됐어요"}],"allowRefuse":true,"hint":"4점(전혀 도움 안 됐어요~아주 많이 도움 됐어요). 항목마다 ‘말하고 싶지 않아요’를 고를 수 있어요.","stage":"3","fieldIds":["t2p9__i1","t2p9__i2","t2p9__i3","t2p9__i4","t2p9__i5","t2p9__i6","t2p9__i7","t2p9__i8","t2p9__i9","t2p9__i10"]},{"id":"t2p10","no":"10","text":"그중에서 가장 먼저 갖춰야 할 것 3개는요?","type":"multi","max":3,"options":[{"t":"1. 상비약·구급키트 등 즉시 물품"},{"t":"2. 위생용품(생리대·칫솔 등)"},{"t":"3. 식사·영양 지원"},{"t":"4. 병원 동행"},{"t":"5. 진료비·검사비 지원"},{"t":"6. 치과 진료"},{"t":"7. 안과·안경"},{"t":"8. 마음건강 상담"},{"t":"9. 여성건강(생리통·산부인과)"},{"t":"10. 건강검진·예방접종"}],"hint":"10가지 중 3개 고르기","stage":"3","fieldIds":["t2p10"]},{"id":"t2p11","no":"11","text":"건강 체크를 다시 한다면 어떤 방법이 편한가요?","type":"single","options":[{"t":"1분 체크카드"},{"t":"선생님과 이야기하기"},{"t":"휴대폰으로 혼자 하기"},{"t":"종이 설문지"},{"t":"말하고 싶지 않아요"}],"stage":"2","fieldIds":["t2p11"]},{"id":"t2p12","no":"12","text":"이야기로 상담하는 것과 건강 체크, 어느 쪽이 말 꺼내기 쉬웠나요? 왜요?","type":"single","options":[{"t":"① 건강 체크","sub":{"kind":"single","id":"t2p12_sub","label":"이유","options":[{"t":"짧아서"},{"t":"물건을 받아서"},{"t":"기록을 안 남겨서"},{"t":"병원 이야기라서"}]}},{"t":"② 상담"},{"t":"③ 비슷했다"},{"t":"④ 둘 다 어려웠다"},{"t":"말하고 싶지 않아요"}],"stage":"2","fieldIds":["t2p12","t2p12__t2p12_sub"]},{"id":"t2p13","no":"13","text":"체크할 때 이름 대신 번호가 붙는다는 설명을 들었나요? 그 방식은 어땠나요?","type":"single","options":[{"t":"① 설명을 들었고, 더 솔직하게 답하게 됐다"},{"t":"② 설명을 들었고, 별 차이 없었다"},{"t":"③ 설명을 들었고, 오히려 불안했다","sub":{"kind":"text","id":"t2p13_sub","placeholder":"이유를 적어 주세요","rows":2}},{"t":"④ 설명을 못 들었다"},{"t":"⑤ 번호가 뭘 세는 표시인 줄 알았다"},{"t":"말하고 싶지 않아요"}],"stage":"2~3","fieldIds":["t2p13","t2p13__t2p13_sub"]},{"id":"t2p14","no":"14","text":"체크에서 ‘도움이 필요하다’고 나와서 선생님이 한 번 더 자세히 물은 적이 있나요? 그때 어땠어요?","type":"single","options":[{"t":"① 괜찮았다"},{"t":"② 부담스러웠다","sub":{"kind":"single","id":"t2p14_sub","label":"이유","options":[{"t":"다른 사람이 물어서"},{"t":"처음부터 다시 말해야 해서"},{"t":"기록이 남을까 봐"},{"t":"가족에게 알려질까 봐"},{"t":"그 밖","other":true}]}},{"t":"③ 그런 자리가 없었다"},{"t":"④ 그 자리에서 말하지 않았다"},{"t":"말하고 싶지 않아요"}],"stage":"3→4","fieldIds":["t2p14","t2p14__t2p14_sub","t2p14__t2p14_sub__other"]},{"id":"t2p15","no":"15","text":"병원이나 상담에 연결해 준다고 했을 때, 망설여진 건 뭐였나요?","type":"single","options":[{"t":"① 돈"},{"t":"② 보호자에게 알려질까 봐"},{"t":"③ 기록이 남을까 봐"},{"t":"④ 어디인지 몰라서"},{"t":"⑤ 혼자 가기 무서워서"},{"t":"⑥ 망설이지 않았다"},{"t":"⑦ 연결해 준다는 말을 들은 적이 없다"},{"t":"말하고 싶지 않아요"}],"stage":"4→5","fieldIds":["t2p15"]},{"id":"t2p16","no":"16","text":"연결된 병원이나 기관에 실제로 갔나요?","type":"single","options":[{"t":"① 갔다","sub":{"kind":"text","id":"sub1","placeholder":"언제 갔나요?","rows":1,"single_line":true}},{"t":"② 예약했지만 못 갔다","sub":{"kind":"text","id":"sub2","placeholder":"이유를 적어 주세요","rows":2}},{"t":"③ 가기로 했는데 연락이 끊겼다"},{"t":"④ 연결되지 않았다"},{"t":"말하고 싶지 않아요"}],"stage":"5→6","fieldIds":["t2p16","t2p16__sub1","t2p16__sub2"]},{"id":"t2p17","no":"17","text":"그 뒤에 선생님을 다시 만났거나 연락을 받았나요?","type":"single","options":[{"t":"① 다시 만났다","sub":{"kind":"single","id":"sub1","label":"어디서","options":[{"t":"버스·부스"},{"t":"전화·문자"},{"t":"SNS"},{"t":"그 밖","other":true}]}},{"t":"② 연락이 왔지만 답하지 않았다","sub":{"kind":"text","id":"sub2","placeholder":"이유를 적어 주세요","rows":2}},{"t":"③ 연락이 없었다"},{"t":"④ 연락처를 남기지 않았다"},{"t":"말하고 싶지 않아요"}],"stage":"6→7","fieldIds":["t2p17","t2p17__sub1","t2p17__sub1__other","t2p17__sub2"]},{"id":"t2p18","no":"18","text":"다시 만난다면 어떤 방법이 좋나요?","type":"single","options":[{"t":"① 같은 자리에서 다시"},{"t":"② 전화·문자"},{"t":"③ SNS 메시지"},{"t":"④ 쉼터·기관에 와서"},{"t":"⑤ 만나고 싶지 않다"},{"t":"말하고 싶지 않아요"}],"stage":"7","fieldIds":["t2p18"]},{"id":"t2p19","no":"19","text":"아픈 친구들이나 주변 청소년이 도움을 안 받는 이유는 뭐라고 생각하나요? (여러 개 골라도 돼요)","type":"multi","options":[{"t":"① 어디에 말해야 할지 몰라서"},{"t":"② 부모·기관에 알려질까 봐"},{"t":"③ 창피하거나 안 좋게 볼까 봐"},{"t":"④ 돈이 없어서"},{"t":"⑤ 도움을 받아도 달라지지 않을 것 같아서"},{"t":"⑥ 그 밖","other":true},{"t":"말하고 싶지 않아요","exclusive":true}],"stage":"3","fieldIds":["t2p19","t2p19__other"]},{"id":"t2m1","no":"1","text":"그때 가장 힘들었던 건 뭐였어요? 그때 어디서 자고 있었어요?","type":"text","rows":4,"probes":"언제부터 아팠는지, 그때 도와줄 사람이 있었는지","stage":"2~3","fieldIds":["t2m1"]},{"id":"t2m2","no":"2","text":"병원에 가는 데 가장 걸림돌이 된 건 뭐였어요?","type":"text","rows":4,"probes":"돈·보호자·무서움·정보 중에 실제로 결정적이었던 것 하나","stage":"2~3","fieldIds":["t2m2"]},{"id":"t2m3","no":"3","text":"선생님이 병원에 같이 가줬을 때 어땠어요? 안 좋았던 점은 없었어요?","type":"text","rows":4,"probes":"기다리는 동안, 설명해 준 방식, 진료실 안과 밖에서의 일, 불편했던 순간","stage":"5~6","fieldIds":["t2m3"]},{"id":"t2m4","no":"4","text":"[2018년 문진표와 2026년 체크카드를 보여주며] 이 중에 대답하기 싫은 질문이 있어요? 왜요?","type":"text","rows":4,"probes":"어느 문항인지, 이유(부끄러움·창피함·이해가 안 됨), 바꿨으면 하는 말","stage":"2","fieldIds":["t2m4"]},{"id":"t2m5","no":"5","text":"체크하다가 그만두고 싶어지는 순간은 언제예요?","type":"text","rows":4,"probes":"문항 수, 불편한 문항이 나오는 위치, 옆에 누가 있을 때","stage":"2","fieldIds":["t2m5"]},{"id":"t2m6","no":"6","text":"받은 도움 중에 진짜 도움이 된 것과, 겉으로만 그런 것을 나눈다면요?","type":"text","rows":4,"probes":"1·2순위와 이유","stage":"4~5","fieldIds":["t2m6"]},{"id":"t2m7","no":"7","text":"지금 아파도 참는 친구들에게 포텐이 어떻게 다가가면 좋을까요?","type":"text","rows":4,"probes":"다가가는 방식, 말투, 물건, 장소, 시간","stage":"1~2","fieldIds":["t2m7"]},{"id":"t2m8","no":"8","text":"건강 체크에서 선생님이 꼭 지켜줬으면 하는 건 뭐예요?","type":"text","rows":4,"probes":"비밀, 기록, 친구들의 시선, 다시 만나기","stage":"2~3","fieldIds":["t2m8"]},{"id":"t2m9","no":"9","text":"포텐을 처음 만난 게 언제, 어떤 상황이었어요? 그때 어떤 사람이 어떤 말을 했으면 더 빨리 마음을 열었을까요?","type":"text","rows":4,"probes":"그날의 장소·시간·함께 있던 사람, 다가온 사람의 말투·물건·행동","stage":"1~2","fieldIds":["t2m9"]},{"id":"t2m10","no":"10","text":"상담 선생님과 이야기하는 것과 건강 체크, 어느 쪽이 편했어요? 왜 그랬을까요?","type":"text","rows":4,"probes":"문항 수, 묻는 방식, 받은 물건, 기록 여부, ‘병원’이라는 말이 주는 부담","stage":"2","fieldIds":["t2m10"]},{"id":"t2m11","no":"11","text":"버스에서 만났을 때, 길에서 선생님이 다가왔을 때, SNS로 연락이 왔을 때, 학교나 기관에서 소개받았을 때 — 각각 뭐가 달랐어요? 어느 쪽이 마음을 열기 쉬웠고 왜였어요?","type":"text","rows":5,"probes":"첫 한마디, 만난 자리와 시간, 내가 고른 만남이었는지, 거절했을 때의 반응","stage":"1~2 · R1~R4","fieldIds":["t2m11"]},{"id":"t2m12","no":"12","text":"‘도움이 필요하다’고 표시된 뒤에 선생님이 더 자세히 묻는 자리가 있었어요? 그 자리에서 뭐가 편했고 뭐가 싫었어요? 그 자리가 없었다면 달라졌을까요?","type":"text","rows":5,"probes":"묻는 사람이 바뀌었는지, 같은 자리였는지, 어디까지 말했는지, 기록·보호자 걱정","stage":"3→4","fieldIds":["t2m12"]},{"id":"t2m13","no":"13","text":"병원이나 기관에 연결하자고 했을 때, 결심하게 한 말이나 사람이 있었어요? 반대로 실제로 가는 길에 막힌 건 뭐였어요?","type":"text","rows":5,"probes":"연결을 결정한 계기, 같이 가줬는지, 예약·비용·보호자·교통, 못 간 사연","stage":"4→5→6","fieldIds":["t2m13"]},{"id":"t2m14","no":"14","text":"그 뒤에 다시 만난 적이 있어요? 연락이 닿지 않았던 적은요? 연락처를 남긴다는 건 그때 어떤 의미였어요?","type":"text","rows":5,"probes":"다시 만난 방법(버스·부스·전화·SNS), 답하지 않은 이유, 다시 만나고 싶은 조건","stage":"6→7","fieldIds":["t2m14"]}],"steps":[{"kind":"intro","title":"시작 안내"},{"kind":"questions","title":"2-1. 사전 설문 (19문항)","sub":"1~5번","ids":["t2p1","t2p2","t2p3","t2p4","t2p5"]},{"kind":"questions","title":"2-1. 사전 설문 (19문항)","sub":"6~10번","ids":["t2p6","t2p7","t2p8","t2p9","t2p10"],"note":"※ 8·9번은 공통 건강지원 10항목(표 8)을 그대로 씁니다. 응답하지 않으려는 항목은 비워 두어도 되고, 빈칸을 0점으로 채우지 않습니다."},{"kind":"questions","title":"2-1. 사전 설문 (19문항)","sub":"11~15번","ids":["t2p11","t2p12","t2p13","t2p14","t2p15"]},{"kind":"questions","title":"2-1. 사전 설문 (19문항)","sub":"16~19번","ids":["t2p16","t2p17","t2p18","t2p19"],"note":"※ 4·13~18번이 v4 원안에 없던 문항이다. 4번은 만난 곳별로 이야기하기 편한 정도(축 ①), 13번은 이름 대신 붙는 번호에 대한 이해(축 ③), 14~17번은 7단계 가운데 3→4→5→6→7이 끊기는 지점(축 ②)을 묻는다. 4번에서 ‘한 곳에서만 만났다’를 고른 사람은 만난 곳 비교 대상이 아니므로 2번 답으로만 집계한다."},{"kind":"questions","title":"2-2. 면접 질문 (14문항)","sub":"1~7번 · 면접관이 묻고 기록합니다","ids":["t2m1","t2m2","t2m3","t2m4","t2m5","t2m6","t2m7"]},{"kind":"questions","title":"2-2. 면접 질문 (14문항)","sub":"8~14번 · 면접관이 묻고 기록합니다","ids":["t2m8","t2m9","t2m10","t2m11","t2m12","t2m13","t2m14"],"note":"※ 4번은 종이 양식을 실제로 보여 주는 방식이다. 기억을 두루뭉술하게 말하게 두면 ‘불편했다’는 결론만 남는다. 11~14번이 이번 판본에서 올린 문항이고, 답이 길어지면 더 물어볼 것을 2~3개로 제한하고 다음으로 넘어간다(전체 30분을 넘기면 뒤 문항이 부실해진다)."},{"kind":"review"}],"footerNote":"원문: 2026년 건강특화 연구 — 6종 설문지·면접 가이드·의료 검수지 (v4 방향 반영판) · 2장","columns":[{"id":"t2p1__age","label":"1. 나이와 성별 — 만 나이"},{"id":"t2p1__gender","label":"1. 나이와 성별 — 성별"},{"id":"t2p1__refuse","label":"1. 나이와 성별 — 말하고 싶지 않아요"},{"id":"t2p2","label":"2. 포텐을 처음 어떻게 알게 됐나요?"},{"id":"t2p3","label":"3. 처음 만난 곳과 시간은 어땠나요?"},{"id":"t2p4__place","label":"4. 두 곳 이상에서 만난 적이 있다면, 어디서 만난 쪽이 이야기하기 편했나요? 이 이유는요? — 편했던 곳"},{"id":"t2p4__reason","label":"4. 두 곳 이상에서 만난 적이 있다면, 어디서 만난 쪽이 이야기하기 편했나요? 이 이유는요? — 이유"},{"id":"t2p4__reason__other","label":"4. 두 곳 이상에서 만난 적이 있다면, 어디서 만난 쪽이 이야기하기 편했나요? 이 이유는요? — 이유 (그 밖)"},{"id":"t2p5","label":"5. 그때 누가 먼저 말을 걸었나요?"},{"id":"t2p5__other","label":"5. 그때 누가 먼저 말을 걸었나요? (그 밖)"},{"id":"t2p6","label":"6. 포텐에서 받은 도움 (여러 개 골라도 돼요)"},{"id":"t2p6__other","label":"6. 포텐에서 받은 도움 (여러 개 골라도 돼요) (그 밖)"},{"id":"t2p7","label":"7. 아팠는데 병원에 못 간 적이 있다면, 가장 큰 이유 두 가지는요?"},{"id":"t2p7__other","label":"7. 아팠는데 병원에 못 간 적이 있다면, 가장 큰 이유 두 가지는요? (그 밖)"},{"id":"t2p8__i1","label":"8. 아래 10가지가 얼마나 필요한가요? · 상비약·구급키트 등 즉시 물품 — 아플 때 바로 받을 수 있는 약·밴드 같은 것"},{"id":"t2p8__i2","label":"8. 아래 10가지가 얼마나 필요한가요? · 위생용품(생리대·칫솔 등) — 씻고 다닐 수 있는 물건"},{"id":"t2p8__i3","label":"8. 아래 10가지가 얼마나 필요한가요? · 식사·영양 지원 — 밥·간식"},{"id":"t2p8__i4","label":"8. 아래 10가지가 얼마나 필요한가요? · 병원 동행 — 선생님이 병원에 같이 가주는 것"},{"id":"t2p8__i5","label":"8. 아래 10가지가 얼마나 필요한가요? · 진료비·검사비 지원 — 병원비·약값"},{"id":"t2p8__i6","label":"8. 아래 10가지가 얼마나 필요한가요? · 치과 진료 — 이가 아플 때 치료"},{"id":"t2p8__i7","label":"8. 아래 10가지가 얼마나 필요한가요? · 안과·안경 — 눈이 안 보일 때 안경"},{"id":"t2p8__i8","label":"8. 아래 10가지가 얼마나 필요한가요? · 마음건강 상담 — 마음이 힘들 때 이야기 상대"},{"id":"t2p8__i9","label":"8. 아래 10가지가 얼마나 필요한가요? · 여성건강(생리통·산부인과) — 생리통·여성 질환 진료"},{"id":"t2p8__i10","label":"8. 아래 10가지가 얼마나 필요한가요? · 건강검진·예방접종 — 건강검진 받아보기"},{"id":"t2p9__i1","label":"9. 그 10가지 가운데, 실제로 얼마나 도움을 받았나요? · 상비약·구급키트 등 즉시 물품 — 아플 때 바로 받을 수 있는 약·밴드 같은 것"},{"id":"t2p9__i2","label":"9. 그 10가지 가운데, 실제로 얼마나 도움을 받았나요? · 위생용품(생리대·칫솔 등) — 씻고 다닐 수 있는 물건"},{"id":"t2p9__i3","label":"9. 그 10가지 가운데, 실제로 얼마나 도움을 받았나요? · 식사·영양 지원 — 밥·간식"},{"id":"t2p9__i4","label":"9. 그 10가지 가운데, 실제로 얼마나 도움을 받았나요? · 병원 동행 — 선생님이 병원에 같이 가주는 것"},{"id":"t2p9__i5","label":"9. 그 10가지 가운데, 실제로 얼마나 도움을 받았나요? · 진료비·검사비 지원 — 병원비·약값"},{"id":"t2p9__i6","label":"9. 그 10가지 가운데, 실제로 얼마나 도움을 받았나요? · 치과 진료 — 이가 아플 때 치료"},{"id":"t2p9__i7","label":"9. 그 10가지 가운데, 실제로 얼마나 도움을 받았나요? · 안과·안경 — 눈이 안 보일 때 안경"},{"id":"t2p9__i8","label":"9. 그 10가지 가운데, 실제로 얼마나 도움을 받았나요? · 마음건강 상담 — 마음이 힘들 때 이야기 상대"},{"id":"t2p9__i9","label":"9. 그 10가지 가운데, 실제로 얼마나 도움을 받았나요? · 여성건강(생리통·산부인과) — 생리통·여성 질환 진료"},{"id":"t2p9__i10","label":"9. 그 10가지 가운데, 실제로 얼마나 도움을 받았나요? · 건강검진·예방접종 — 건강검진 받아보기"},{"id":"t2p10","label":"10. 그중에서 가장 먼저 갖춰야 할 것 3개는요?"},{"id":"t2p11","label":"11. 건강 체크를 다시 한다면 어떤 방법이 편한가요?"},{"id":"t2p12","label":"12. 이야기로 상담하는 것과 건강 체크, 어느 쪽이 말 꺼내기 쉬웠나요? 왜요?"},{"id":"t2p12__t2p12_sub","label":"12. 이야기로 상담하는 것과 건강 체크, 어느 쪽이 말 꺼내기 쉬웠나요? 왜요? — ① 건강 체크 · 이유"},{"id":"t2p13","label":"13. 체크할 때 이름 대신 번호가 붙는다는 설명을 들었나요? 그 방식은 어땠나요?"},{"id":"t2p13__t2p13_sub","label":"13. 체크할 때 이름 대신 번호가 붙는다는 설명을 들었나요? 그 방식은 어땠나요? — ③ 설명을 들었고, 오히려 불안했다"},{"id":"t2p14","label":"14. 체크에서 ‘도움이 필요하다’고 나와서 선생님이 한 번 더 자세히 물은 적이 있나요? 그때 어땠어요?"},{"id":"t2p14__t2p14_sub","label":"14. 체크에서 ‘도움이 필요하다’고 나와서 선생님이 한 번 더 자세히 물은 적이 있나요? 그때 어땠어요? — ② 부담스러웠다 · 이유"},{"id":"t2p14__t2p14_sub__other","label":"14. 체크에서 ‘도움이 필요하다’고 나와서 선생님이 한 번 더 자세히 물은 적이 있나요? 그때 어땠어요? — ② 부담스러웠다 · 이유 (그 밖)"},{"id":"t2p15","label":"15. 병원이나 상담에 연결해 준다고 했을 때, 망설여진 건 뭐였나요?"},{"id":"t2p16","label":"16. 연결된 병원이나 기관에 실제로 갔나요?"},{"id":"t2p16__sub1","label":"16. 연결된 병원이나 기관에 실제로 갔나요? — ① 갔다"},{"id":"t2p16__sub2","label":"16. 연결된 병원이나 기관에 실제로 갔나요? — ② 예약했지만 못 갔다"},{"id":"t2p17","label":"17. 그 뒤에 선생님을 다시 만났거나 연락을 받았나요?"},{"id":"t2p17__sub1","label":"17. 그 뒤에 선생님을 다시 만났거나 연락을 받았나요? — ① 다시 만났다 · 어디서"},{"id":"t2p17__sub1__other","label":"17. 그 뒤에 선생님을 다시 만났거나 연락을 받았나요? — ① 다시 만났다 · 어디서 (그 밖)"},{"id":"t2p17__sub2","label":"17. 그 뒤에 선생님을 다시 만났거나 연락을 받았나요? — ② 연락이 왔지만 답하지 않았다"},{"id":"t2p18","label":"18. 다시 만난다면 어떤 방법이 좋나요?"},{"id":"t2p19","label":"19. 아픈 친구들이나 주변 청소년이 도움을 안 받는 이유는 뭐라고 생각하나요? (여러 개 골라도 돼요)"},{"id":"t2p19__other","label":"19. 아픈 친구들이나 주변 청소년이 도움을 안 받는 이유는 뭐라고 생각하나요? (여러 개 골라도 돼요) (그 밖)"},{"id":"t2m1","label":"1. 그때 가장 힘들었던 건 뭐였어요? 그때 어디서 자고 있었어요?"},{"id":"t2m2","label":"2. 병원에 가는 데 가장 걸림돌이 된 건 뭐였어요?"},{"id":"t2m3","label":"3. 선생님이 병원에 같이 가줬을 때 어땠어요? 안 좋았던 점은 없었어요?"},{"id":"t2m4","label":"4. [2018년 문진표와 2026년 체크카드를 보여주며] 이 중에 대답하기 싫은 질문이 있어요? 왜요?"},{"id":"t2m5","label":"5. 체크하다가 그만두고 싶어지는 순간은 언제예요?"},{"id":"t2m6","label":"6. 받은 도움 중에 진짜 도움이 된 것과, 겉으로만 그런 것을 나눈다면요?"},{"id":"t2m7","label":"7. 지금 아파도 참는 친구들에게 포텐이 어떻게 다가가면 좋을까요?"},{"id":"t2m8","label":"8. 건강 체크에서 선생님이 꼭 지켜줬으면 하는 건 뭐예요?"},{"id":"t2m9","label":"9. 포텐을 처음 만난 게 언제, 어떤 상황이었어요? 그때 어떤 사람이 어떤 말을 했으면 더 빨리 마음을 열었을까요?"},{"id":"t2m10","label":"10. 상담 선생님과 이야기하는 것과 건강 체크, 어느 쪽이 편했어요? 왜 그랬을까요?"},{"id":"t2m11","label":"11. 버스에서 만났을 때, 길에서 선생님이 다가왔을 때, SNS로 연락이 왔을 때, 학교나 기관에서 소개받았을 때 — 각각 뭐가 달랐어요? 어느 쪽이 마음을 열기 쉬웠고 왜였어요?"},{"id":"t2m12","label":"12. ‘도움이 필요하다’고 표시된 뒤에 선생님이 더 자세히 묻는 자리가 있었어요? 그 자리에서 뭐가 편했고 뭐가 싫었어요? 그 자리가 없었다면 달라졌을까요?"},{"id":"t2m13","label":"13. 병원이나 기관에 연결하자고 했을 때, 결심하게 한 말이나 사람이 있었어요? 반대로 실제로 가는 길에 막힌 건 뭐였어요?"},{"id":"t2m14","label":"14. 그 뒤에 다시 만난 적이 있어요? 연락이 닿지 않았던 적은요? 연락처를 남긴다는 건 그때 어떤 의미였어요?"}],"fieldCount":68,"questionCount":33},{"id":3,"badge":"③","theme":"staff","cardTitle":"실무자용 — 학교·교육청","cardSub":"기본 5 + 설문 16 + 면접 10 · 45분","cardWho":"담임·보건·상담·교육복지사·Wee클래스·Wee센터·학생맞춤통합지원 담당 5명","cardMethod":"사전 이메일 송부 뒤 대면·유선","title":"실무자용 — 학교·교육청","subtitle":"요청 문안 + 기본 정보 5문항 + 설문 16문항 + 면접 질문 10문항 · 45분","sheetTab":"3_학교_교육청","introHtml":"<div class='intro-block'><p><b>대상<\/b> — 학교에서 위기청소년의 건강 문제를 가장 먼저 보는 사람과, 교육청에서 그 지원을 묶는 사람 5명. 학교는 담임·보건교사·상담교사(전문상담)·교육복지사·Wee클래스 담당, 교육청은 Wee센터·학생맞춤통합지원·교육복지 담당으로 나눠 유형이 겹치지 않게 배분한다.<\/p><p><b>방법<\/b> — 구조화 설문을 미리 보내고 개별 면접(대면 우선, 유선 허용), 45분.<\/p><p><b>기록<\/b> — 기관명·성함은 보고서에 쓰지 않는다. 소속은 ‘초등학교 / 중학교 / 고등학교 / 교육청’ 수준으로만 적는다.<\/p><p class='src-note'>※ 이 집단은 v4 원안의 ‘유관기관·학교’를 학교와 교육청으로 좁힌 것이다. 상담복지센터·드림스타트·지역아동센터 등 다른 유관 기관은 이번 6종에 포함하지 않았다. 그 기관들의 시각이 필요하면 2027년 조사에서 별도로 다루고, 이번 보고서에는 ‘학교·교육청 밖 기관은 조사하지 않았다’는 한계를 적는다.<\/p><\/div><div class=\"quote-box\"><h3>3-0. 요청 문안<\/h3><ul><li>“안녕하십니까. 의정부시일시청소년쉼터(이동형) ‘포텐’ 연구책임자(소장)입니다. 저희는 2012년부터 건강특화형 이동형쉼터로 거리와 가정 밖 청소년의 건강을 지원해 왔습니다. 내년 사업 방향을 정하기 위해, 학교와 교육청에서 위기청소년의 건강 문제를 가장 먼저 발견하시는 선생님들의 의견을 듣고자 합니다. 설문은 15분, 면접은 30분 정도이며, 응답은 연구 목적으로만 사용하고 기관명·성함은 보고서에 쓰지 않습니다. 특히 ①방과 후·야간·주말에 학교 밖에서 건강 문제가 드러나는 경우 ②보호자 동의 때문에 의뢰가 멈추는 경우 ③학생맞춤통합지원·Wee센터와 저희 역할이 겹치거나 비는 지점을 솔직하게 말씀해 주시면 큰 도움이 되겠습니다. 소정의 사례비를 준비하였습니다.”<\/li><\/ul><\/div><p class=\"src-note\">※ 요청 문안에 실명을 넣지 않는다(대외 배포용). 기관명은 의정부시일시청소년쉼터(이동형) ‘포텐’으로 빠짐없이 적는다. 학교에 보낼 때는 기관 공문 없이 개인 자격으로 부탁하는 것이 아니라는 점(연구 과업·사례비 지급 근거)을 함께 밝힌다.<\/p><div class=\"notice\"><h3>개인정보 보호 안내<\/h3><ul><li><b>비밀보장과 한계<\/b> — “응답 내용은 비밀이 보장됩니다. 다만 본인이나 다른 사람의 안전이 걱정되는 경우(자해·학대 등)에는 도움을 연결하기 위해 필요한 범위에서 공유될 수 있고, 그럴 때는 먼저 알려 드립니다.”<\/li><li><b>거부권<\/b> — “답하기 어려운 문항은 건너뛰어도 됩니다. 참여를 중간에 그만두어도 서비스 이용에 아무런 불이익이 없습니다.”<\/li><li><b>최소 수집<\/b> — 이름·연락처·학교명은 필수로 받지 않습니다. 기관명·응답자 성함은 보고서에 쓰지 않습니다.<\/li><li><b>보관·파기<\/b> — “응답은 연구 목적으로만 사용하고, 연구 종료 후 정한 기간 보관 뒤 파기합니다. 통계는 이름 없이 정리됩니다.”<\/li><li><b>강화물 분리<\/b> — 간식·기프티콘 등은 설문 완료와 무관하게 제공합니다. 사례비·자문비는 지급 신청서로 분리하며, 응답서 안에 계좌·주민등록번호를 넣지 않습니다.<\/li><\/ul><\/div><div class=\"notice\"><h3>1차 익명·식별번호 안내<\/h3><ul><li><b>1차 익명·식별번호 안내<\/b> — 1차 건강 체크의 번호(연도 2자리-경로코드-일련 3자리, 예: 26-R2-014)는 1차 체크와 2차 확인을 이어 보기 위한 <b>연결용<\/b> 번호입니다. 같은 사람이 두 번 참여했는지 확인하는 <b>중복 확인 장치가 아니며<\/b>, 그렇게 쓰지 않습니다. 2차 문진은 동의를 받아 별도로 진행하고, 두 응답은 이 번호로만 연결합니다.<\/li><\/ul><\/div><details class=\"fold\"><summary>3-4. 학교·교육청 조사에서 지킬 것<\/summary><div class=\"fold-body\"><p><b>학생 정보는 받지 않는다<\/b> — 면접·설문에서 특정 학생의 이름·학년·출결을 적지 않는다. 사례는 ‘중학교 2학년 남학생, 병원 방문 3회 미완’처럼 최소한으로 서술하고, 학교·지역이 드러나는 표현은 뺀다.<\/p><p><b>기관 기록과 연구 기록을 분리한다<\/b> — 학교가 가진 학생 기록을 연구 자료로 넘기지 않는다. 연구 기록은 이 문서의 기록지(7-2절)에만 남기고, 학교에는 결과 요약만 비식별로 제공한다.<\/p><p><b>보호자 동의의 주체를 혼동하지 않는다<\/b> — 학교·교육청의 사례관리 동의와 연구 참여 동의는 다르다. 면접 참여는 교사 본인의 동의로 하고, 학생 사례는 비식별로만 언급한다.<\/p><p><b>의뢰 약속을 하지 않는다<\/b> — 면접 중 ‘이 학생을 보내겠다’는 약속이나 ‘꼭 받아 주겠다’는 답을 하지 않는다. 제도·절차·창구를 설명하고, 실제 의뢰는 정식 절차로 진행한다.<\/p><\/div><\/details>","questions":[{"id":"t3b1","no":"1","text":"소속 유형","type":"compound","fields":[{"id":"so","kind":"single","label":"소속","options":[{"t":"초등학교"},{"t":"중학교"},{"t":"고등학교"},{"t":"특수·대안학교"},{"t":"교육청"}]},{"id":"role","kind":"single","label":"담당 유형","options":[{"t":"담임"},{"t":"보건교사"},{"t":"상담교사(전문상담)"},{"t":"교육복지사"},{"t":"Wee클래스 담당"},{"t":"Wee센터"},{"t":"학생맞춤통합지원"},{"t":"교육복지 담당"},{"t":"그 밖","other":true}]}],"fieldIds":["t3b1__so","t3b1__role","t3b1__role__other"]},{"id":"t3b2","no":"2","text":"담당 업무","type":"text","rows":2,"placeholder":"주 업무 기재","fieldIds":["t3b2"]},{"id":"t3b3","no":"3","text":"청소년 분야 경력","type":"number","unit":"년","prefix":"약","placeholder":"예: 7","fieldIds":["t3b3"]},{"id":"t3b4","no":"4","text":"위기청소년의 건강 문제를 다룬 경험","type":"compound","fields":[{"id":"count","kind":"number","label":"월 ( )건 수준","unit":"건","placeholder":"예: 2"},{"id":"none","kind":"check","label":"해당 없음","text":"거의 없음"}],"fieldIds":["t3b4__count","t3b4__none"]},{"id":"t3b5","no":"5","text":"건강 문제가 주로 드러나는 자리 (복수)","type":"multi","options":[{"t":"① 교내 상담실·Wee클래스"},{"t":"② 보건실"},{"t":"③ 수업·생활지도 중"},{"t":"④ 방과 후·야간 돌봄·자습"},{"t":"⑤ 주말·방학"},{"t":"⑥ 학교 밖(거리·PC방·편의점 등)"},{"t":"⑦ 온라인·SNS"},{"t":"⑧ 거의 없다","exclusive":true}],"fieldIds":["t3b5"]},{"id":"t3q1","no":"1","text":"귀 기관(학교)의 사례 중, 공적 지원(보건소·의료급여·교육복지·학생맞춤통합지원)만으로 해결되지 않아 의료 사각지대에 놓이는 가장 주된 이유 2개","type":"multi","max":2,"options":[{"t":"① 보호자 방임·연락 두절로 동의 불가"},{"t":"② 비급여 진료비(치과·안경·심리검사)"},{"t":"③ 병원 동행 인력 부재"},{"t":"④ 행정 절차·신청 서류의 복잡성"},{"t":"⑤ 학생의 두려움·창피함"},{"t":"⑥ 야간·주말에 문의할 곳 없음"},{"t":"⑦ 학생맞춤통합지원 신청 요건에 맞지 않음"},{"t":"⑧ 그 밖","other":true}],"fieldIds":["t3q1","t3q1__other"]},{"id":"t3q2","no":"2","text":"포텐에 학생을 의뢰한다면 가장 시급히 연결하고 싶은 지원 1~3순위","type":"ranking","options":[{"t":"① 치과"},{"t":"② 안과·안경"},{"t":"③ 정신건강의학과"},{"t":"④ 산부인과·여성건강"},{"t":"⑤ 건강검진·예방접종"},{"t":"⑥ 내과·외과·피부과"},{"t":"⑦ 생활 건강 키트"}],"hint":"1순위부터 차례로 눌러 주세요. 최대 3개까지 고를 수 있습니다.","fieldIds":["t3q2__r1","t3q2__r2","t3q2__r3"]},{"id":"t3q3","no":"3","text":"공통 10항목 필요도·충족도","type":"dual_scale","items":[{"id":"i1","label":"1. 상비약·구급키트 등 즉시 물품"},{"id":"i2","label":"2. 위생용품(생리대·칫솔 등)"},{"id":"i3","label":"3. 식사·영양 지원"},{"id":"i4","label":"4. 병원 동행"},{"id":"i5","label":"5. 진료비·검사비 지원"},{"id":"i6","label":"6. 치과 진료"},{"id":"i7","label":"7. 안과·안경"},{"id":"i8","label":"8. 마음건강 상담"},{"id":"i9","label":"9. 여성건강(생리통·산부인과)"},{"id":"i10","label":"10. 건강검진·예방접종"}],"scaleA":[{"v":"1","t":"1","full":"전혀 필요 없음"},{"v":"2","t":"2","full":"별로 필요 없음"},{"v":"3","t":"3","full":"다소 필요함"},{"v":"4","t":"4","full":"매우 필요함"}],"scaleB":[{"v":"1","t":"1","full":"전혀 충족되지 않음"},{"v":"2","t":"2","full":"별로 충족되지 않음"},{"v":"3","t":"3","full":"다소 충족됨"},{"v":"4","t":"4","full":"매우 충족됨"}],"hint":"각 4점 척도입니다. 응답하지 않으려는 항목은 비워 두어도 됩니다(빈칸을 0점으로 채우지 않습니다).","fieldIds":["t3q3__i1__need","t3q3__i1__sat","t3q3__i2__need","t3q3__i2__sat","t3q3__i3__need","t3q3__i3__sat","t3q3__i4__need","t3q3__i4__sat","t3q3__i5__need","t3q3__i5__sat","t3q3__i6__need","t3q3__i6__sat","t3q3__i7__need","t3q3__i7__sat","t3q3__i8__need","t3q3__i8__sat","t3q3__i9__need","t3q3__i9__sat","t3q3__i10__need","t3q3__i10__sat"]},{"id":"t3q4","no":"4","text":"가장 먼저 갖춰야 할 것 3개","type":"multi","max":3,"options":[{"t":"1. 상비약·구급키트 등 즉시 물품"},{"t":"2. 위생용품(생리대·칫솔 등)"},{"t":"3. 식사·영양 지원"},{"t":"4. 병원 동행"},{"t":"5. 진료비·검사비 지원"},{"t":"6. 치과 진료"},{"t":"7. 안과·안경"},{"t":"8. 마음건강 상담"},{"t":"9. 여성건강(생리통·산부인과)"},{"t":"10. 건강검진·예방접종"}],"hint":"10항목 중 3개","fieldIds":["t3q4"]},{"id":"t3q5","no":"5","text":"의뢰 방식으로 가장 적절한 것 1개","type":"single","options":[{"t":"① 1쪽 간이 의뢰서"},{"t":"② 유선 상담 후 쉼터가 심층 문진"},{"t":"③ 온라인(QR) 접수(개인정보 보호 조치 전제)"},{"t":"④ 기존 종합 문진표"},{"t":"⑤ 학교에서 직접 연결하지 않고 학생·보호자에게 안내만"}],"fieldIds":["t3q5"]},{"id":"t3q6","no":"6","text":"의뢰 후 환류받고 싶은 정보 (복수)","type":"multi","options":[{"t":"① 진료 완료 여부"},{"t":"② 진단·처방 요약(학생 동의 범위 내)"},{"t":"③ 추가 치료 일정"},{"t":"④ 진료비 지원 내역"},{"t":"⑤ 고위험 사례 공동 사례회의"}],"fieldIds":["t3q6"]},{"id":"t3q7","no":"7","text":"지난 1년간 의뢰를 망설였거나 하지 못한 사례가 있었습니까? 있었다면 이유는?","type":"single","options":[{"t":"있음","sub":{"kind":"text","id":"sub1","placeholder":"이유를 적어 주세요","rows":2}},{"t":"없음"}],"fieldIds":["t3q7","t3q7__sub1"]},{"id":"t3q8","no":"8","text":"포텐의 홍보·의뢰 절차에서 개선할 점","type":"text","rows":3,"placeholder":"자유 서술(3줄)","fieldIds":["t3q8"]},{"id":"t3q9","no":"9","text":"위기 신호가 보이는데도 쉼터·의료 연계로 이어지지 않고 누락되는 사례가 있습니까? 주로 어느 지점에서, 왜 누락됩니까?","type":"single","options":[{"t":"① 교내 기준·역할 불명확"},{"t":"② 보호자 동의 문제"},{"t":"③ 연계 창구·담당자 부재"},{"t":"④ 학생 거부"},{"t":"⑤ 진료비·재원"},{"t":"⑥ 야간·주말"},{"t":"⑦ 방학·졸업 후 연락 두절"},{"t":"⑧ 그 밖","other":true}],"fieldIds":["t3q9","t3q9__other"]},{"id":"t3q10","no":"10","text":"이동형 건강 접점(버스·부스에서의 건강 체크)이 보완할 수 있는 발굴 지점은 무엇이라고 보십니까?","type":"text","rows":3,"hint":"자유 서술(2~3줄) — 학교가 닿지 못하는 시간·장소·집단(야간, 주말, 방학, 학교 밖 생활권, 온라인)","fieldIds":["t3q10"]},{"id":"t3q11","no":"11","text":"학교·교육청을 통해 만나는 학생과, 거리·부스·SNS 접점에서 만나는 청소년은 의뢰와 실제 방문 과정이 어떻게 다릅니까?","type":"compound","fields":[{"id":"speed","kind":"single","label":"어느 쪽이 빠른가요","options":[{"t":"① 학교·교육청 쪽이 빠르다","sub":{"kind":"text","id":"sub1","placeholder":"이유를 적어 주세요","rows":2}},{"t":"② 거리·부스·SNS 쪽이 빠르다","sub":{"kind":"text","id":"sub2","placeholder":"이유를 적어 주세요","rows":2}},{"t":"③ 차이 없다"},{"t":"④ 비교할 사례가 없다"}]},{"id":"stages","kind":"multi","label":"경로별로 끊기는 단계 (해당하는 곳 모두)","options":[{"t":"접촉"},{"t":"체크"},{"t":"확인"},{"t":"동의"},{"t":"의뢰"},{"t":"방문"}]},{"id":"stages_note","kind":"text","label":"어느 경로에서 끊기는지","placeholder":"예: 거리·부스 접점에서 동의 단계","rows":1,"single_line":true}],"fieldIds":["t3q11__speed","t3q11__speed__sub1","t3q11__speed__sub2","t3q11__stages","t3q11__stages_note"]},{"id":"t3q12","no":"12","text":"교육청·학교에서 의뢰할 때 보호자 동의 문제로 멈추는 경우가 있습니까? 그때 어떤 방법을 씁니까?","type":"compound","fields":[{"id":"freq","kind":"single","label":"보호자 동의로 멈추는 경우","options":[{"t":"① 자주 멈춘다"},{"t":"② 가끔 멈춘다"},{"t":"③ 거의 없다"}]},{"id":"alt","kind":"multi","label":"그때 쓰는 대안 (해당하는 것 모두)","options":[{"t":"학생 본인 동의"},{"t":"학생맞춤통합지원 사례관리 동의"},{"t":"긴급지원·보호체계 연계"},{"t":"보호자 연락 재시도"},{"t":"그 밖","other":true}]}],"fieldIds":["t3q12__freq","t3q12__alt","t3q12__alt__other"]},{"id":"t3q13","no":"13","text":"학생맞춤통합지원·Wee센터와 포텐의 역할이 겹치거나 비는 지점은 무엇입니까?","type":"compound","hint":"특히 건강·의료 영역에서","fields":[{"id":"overlap","kind":"text","label":"겹치는 것","rows":3,"placeholder":"겹치는 부분을 적어 주세요"},{"id":"gap","kind":"text","label":"비는 것","rows":3,"placeholder":"비어 있는 부분을 적어 주세요"}],"fieldIds":["t3q13__overlap","t3q13__gap"]},{"id":"t3q14","no":"14","text":"위기 신호를 확인한 뒤 ‘한 번 더 자세히 묻는 자리(동의 기반 심층 문진)’로 넘기는 일을 학교가 하기 어려운 이유는 무엇입니까?","type":"single","options":[{"t":"① 이미 여러 기관이 물어 학생이 지친다"},{"t":"② 학교 기록과 연구 기록이 섞일까 봐"},{"t":"③ 보호자에게 알려질 수 있어"},{"t":"④ 담당 인력·시간 부족"},{"t":"⑤ 넘길 곳이 명확하지 않아"},{"t":"⑥ 그 밖","other":true}],"fieldIds":["t3q14","t3q14__other"]},{"id":"t3q15","no":"15","text":"의뢰한 학생이 실제로 병원·기관에 도착했는지, 그 뒤에도 이어졌는지는 누가 어떻게 확인합니까?","type":"compound","fields":[{"id":"method","kind":"single","label":"확인 방법","options":[{"t":"① 포텐이 알려 준다"},{"t":"② 학교가 학생에게 직접 확인한다"},{"t":"③ 확인하지 못한다"},{"t":"④ 연계 대장·환류 양식이 필요하다"}]},{"id":"rate","kind":"text","label":"현재 확인 비율","placeholder":"예: 거의 확인하지 못함 / 10명 중 2명","rows":1,"single_line":true}],"fieldIds":["t3q15__method","t3q15__rate"]},{"id":"t3q16","no":"16","text":"1차 건강 체크를 이름 없이(번호만 붙여) 받는 방식에 대해 어떻게 보십니까? 학교가 받아들이기 어렵다면 그 조건은 무엇입니까?","type":"single","options":[{"t":"① 받아들일 수 있다"},{"t":"② 학생에게 유리하다","sub":{"kind":"text","id":"sub1","placeholder":"이유를 적어 주세요","rows":2}},{"t":"③ 어렵다","sub":{"kind":"single","id":"sub2","label":"이유","options":[{"t":"학교 기록·출결과 맞춰야 해서"},{"t":"보호자 보고"},{"t":"재학생 확인 필요"},{"t":"그 밖","other":true}]}},{"t":"④ 조건부 찬성","sub":{"kind":"text","id":"sub3","placeholder":"조건을 적어 주세요","rows":2}}],"fieldIds":["t3q16","t3q16__sub1","t3q16__sub2","t3q16__sub2__other","t3q16__sub3"]},{"id":"t3m1","no":"1","text":"최근에 ‘이 학생은 어디로 보내야 하지’ 판단이 서지 않았던 사례가 있습니까? 그때 무엇이 막혔습니까?","type":"text","rows":4,"fieldIds":["t3m1"]},{"id":"t3m2","no":"2","text":"보건소·의료급여·교육복지·학생맞춤통합지원으로 해결되는 경우와, 안 되는 경우의 차이는 무엇입니까?","type":"text","rows":4,"fieldIds":["t3m2"]},{"id":"t3m3","no":"3","text":"학생이 병원 가기를 거부할 때, 어떤 말이 통합니까?","type":"text","rows":4,"fieldIds":["t3m3"]},{"id":"t3m4","no":"4","text":"포텐에 의뢰했을 때 잘 된 사례와 잘 안 된 사례가 있다면, 차이는 무엇이었습니까?","type":"text","rows":4,"fieldIds":["t3m4"]},{"id":"t3m5","no":"5","text":"이동형 쉼터가 반드시 해야 할 고유한 역할(학교와 다른 기관이 대신할 수 없는 부분)은 무엇이라고 보십니까?","type":"text","rows":4,"fieldIds":["t3m5"]},{"id":"t3m6","no":"6","text":"2027년 사업이 활성화되려면 의뢰 절차·홍보에서 무엇을 바꿔야 합니까?","type":"text","rows":4,"fieldIds":["t3m6"]},{"id":"t3m7","no":"7","text":"‘이 학생은 어디에도 연결되지 않았다’고 느끼는 순간은 언제입니까? 그 학생을 포텐이 만나려면 어디서, 어떻게 만나야 합니까?","type":"text","rows":4,"fieldIds":["t3m7"]},{"id":"t3m8","no":"8","text":"거점(버스·부스)과 패트롤(순회·거리상담)이 함께 움직이는 방식이 학교·교육청과 어떻게 맞물리면 좋겠습니까? 학교가 닿지 못하는 야간·주말·방학·학교 밖 생활권을 누가 어떻게 채워야 합니까?","type":"text","rows":5,"fieldIds":["t3m8"]},{"id":"t3m9","no":"9","text":"위기 신호를 확인한 학생을 ‘한 번 더 자세히 묻는 자리’와 ‘연결 동의’로 넘길 때, 실제로 어디서 가장 자주 끊깁니까? 어떤 조건(사람·자리·문구·시간)이 갖춰지면 넘길 수 있습니까?","type":"text","rows":5,"fieldIds":["t3m9"]},{"id":"t3m10","no":"10","text":"의뢰한 학생이 실제로 병원에 도착했는지, 그 뒤에도 이어졌는지를 어떻게 알게 됩니까? 환류가 없을 때 학교에서는 무슨 일이 생깁니까?","type":"text","rows":5,"fieldIds":["t3m10"]}],"steps":[{"kind":"intro","title":"시작 안내"},{"kind":"questions","title":"3-1. 기본 정보 (5문항)","ids":["t3b1","t3b2","t3b3","t3b4","t3b5"],"note":"※ 5번은 이번에 새로 넣은 문항이다. 학교 안 어느 자리에서 건강 문제가 드러나는지에 따라, 거점·패트롤 아웃리치가 학교와 맞물릴 지점이 달라진다. ‘학교 밖’이나 ‘주말·방학’을 고른 응답자는 3-2의 9·10·11번에서 그 내용을 구체적으로 적는다."},{"kind":"questions","title":"3-2. 설문 (16문항)","sub":"1~8번","ids":["t3q1","t3q2","t3q3","t3q4","t3q5","t3q6","t3q7","t3q8"]},{"kind":"questions","title":"3-2. 설문 (16문항)","sub":"9~16번","ids":["t3q9","t3q10","t3q11","t3q12","t3q13","t3q14","t3q15","t3q16"],"note":"※ 11~16번이 이번 판본에서 새로 들어간 문항이다. 11번은 경로별 의뢰·방문 차이(축 ①), 12번은 보호자 동의가 멈추는 지점(축 ③의 학교판), 13번은 학생맞춤통합지원·Wee센터와의 역할 경계, 14번은 3→4단계, 15번은 6→7단계, 16번은 1차 익명 구조의 수용 조건이다. 12·13번은 교육청 담당자에게 특히 깊게 묻는다."},{"kind":"questions","title":"3-3. 면접 질문 (10문항)","sub":"1~5번 · 면접관이 묻고 기록합니다","ids":["t3m1","t3m2","t3m3","t3m4","t3m5"]},{"kind":"questions","title":"3-3. 면접 질문 (10문항)","sub":"6~10번 · 면접관이 묻고 기록합니다","ids":["t3m6","t3m7","t3m8","t3m9","t3m10"],"note":"※ 7번과 면접 1번은 ‘의뢰하지 않은 사례’를 묻는 문항이다. 서비스를 이용한 청소년만 인터뷰하는 선택 편향을 학교 쪽에서 보완하는 장치다. 8~10번은 거점·패트롤 병행 모형을 학교·교육청의 언어로 확인하는 문항으로, 3-2의 11·14·15번 답과 함께 읽는다."},{"kind":"review"}],"footerNote":"원문: 2026년 건강특화 연구 — 6종 설문지·면접 가이드·의료 검수지 (v4 방향 반영판) · 3장","columns":[{"id":"t3b1__so","label":"1. 소속 유형 — 소속"},{"id":"t3b1__role","label":"1. 소속 유형 — 담당 유형"},{"id":"t3b1__role__other","label":"1. 소속 유형 — 담당 유형 (그 밖)"},{"id":"t3b2","label":"2. 담당 업무"},{"id":"t3b3","label":"3. 청소년 분야 경력"},{"id":"t3b4__count","label":"4. 위기청소년의 건강 문제를 다룬 경험 — 월 ( )건 수준"},{"id":"t3b4__none","label":"4. 위기청소년의 건강 문제를 다룬 경험 — 해당 없음"},{"id":"t3b5","label":"5. 건강 문제가 주로 드러나는 자리 (복수)"},{"id":"t3q1","label":"1. 귀 기관(학교)의 사례 중, 공적 지원(보건소·의료급여·교육복지·학생맞춤통합지원)만으로 해결되지 않아 의료 사각지대에 놓이는 가장 주된 이유 2개"},{"id":"t3q1__other","label":"1. 귀 기관(학교)의 사례 중, 공적 지원(보건소·의료급여·교육복지·학생맞춤통합지원)만으로 해결되지 않아 의료 사각지대에 놓이는 가장 주된 이유 2개 (그 밖)"},{"id":"t3q2__r1","label":"2. 포텐에 학생을 의뢰한다면 가장 시급히 연결하고 싶은 지원 1~3순위 — 1순위"},{"id":"t3q2__r2","label":"2. 포텐에 학생을 의뢰한다면 가장 시급히 연결하고 싶은 지원 1~3순위 — 2순위"},{"id":"t3q2__r3","label":"2. 포텐에 학생을 의뢰한다면 가장 시급히 연결하고 싶은 지원 1~3순위 — 3순위"},{"id":"t3q3__i1__need","label":"3. 공통 10항목 필요도·충족도 · 1. 상비약·구급키트 등 즉시 물품 (필요도)"},{"id":"t3q3__i1__sat","label":"3. 공통 10항목 필요도·충족도 · 1. 상비약·구급키트 등 즉시 물품 (충족도)"},{"id":"t3q3__i2__need","label":"3. 공통 10항목 필요도·충족도 · 2. 위생용품(생리대·칫솔 등) (필요도)"},{"id":"t3q3__i2__sat","label":"3. 공통 10항목 필요도·충족도 · 2. 위생용품(생리대·칫솔 등) (충족도)"},{"id":"t3q3__i3__need","label":"3. 공통 10항목 필요도·충족도 · 3. 식사·영양 지원 (필요도)"},{"id":"t3q3__i3__sat","label":"3. 공통 10항목 필요도·충족도 · 3. 식사·영양 지원 (충족도)"},{"id":"t3q3__i4__need","label":"3. 공통 10항목 필요도·충족도 · 4. 병원 동행 (필요도)"},{"id":"t3q3__i4__sat","label":"3. 공통 10항목 필요도·충족도 · 4. 병원 동행 (충족도)"},{"id":"t3q3__i5__need","label":"3. 공통 10항목 필요도·충족도 · 5. 진료비·검사비 지원 (필요도)"},{"id":"t3q3__i5__sat","label":"3. 공통 10항목 필요도·충족도 · 5. 진료비·검사비 지원 (충족도)"},{"id":"t3q3__i6__need","label":"3. 공통 10항목 필요도·충족도 · 6. 치과 진료 (필요도)"},{"id":"t3q3__i6__sat","label":"3. 공통 10항목 필요도·충족도 · 6. 치과 진료 (충족도)"},{"id":"t3q3__i7__need","label":"3. 공통 10항목 필요도·충족도 · 7. 안과·안경 (필요도)"},{"id":"t3q3__i7__sat","label":"3. 공통 10항목 필요도·충족도 · 7. 안과·안경 (충족도)"},{"id":"t3q3__i8__need","label":"3. 공통 10항목 필요도·충족도 · 8. 마음건강 상담 (필요도)"},{"id":"t3q3__i8__sat","label":"3. 공통 10항목 필요도·충족도 · 8. 마음건강 상담 (충족도)"},{"id":"t3q3__i9__need","label":"3. 공통 10항목 필요도·충족도 · 9. 여성건강(생리통·산부인과) (필요도)"},{"id":"t3q3__i9__sat","label":"3. 공통 10항목 필요도·충족도 · 9. 여성건강(생리통·산부인과) (충족도)"},{"id":"t3q3__i10__need","label":"3. 공통 10항목 필요도·충족도 · 10. 건강검진·예방접종 (필요도)"},{"id":"t3q3__i10__sat","label":"3. 공통 10항목 필요도·충족도 · 10. 건강검진·예방접종 (충족도)"},{"id":"t3q4","label":"4. 가장 먼저 갖춰야 할 것 3개"},{"id":"t3q5","label":"5. 의뢰 방식으로 가장 적절한 것 1개"},{"id":"t3q6","label":"6. 의뢰 후 환류받고 싶은 정보 (복수)"},{"id":"t3q7","label":"7. 지난 1년간 의뢰를 망설였거나 하지 못한 사례가 있었습니까? 있었다면 이유는?"},{"id":"t3q7__sub1","label":"7. 지난 1년간 의뢰를 망설였거나 하지 못한 사례가 있었습니까? 있었다면 이유는? — 있음"},{"id":"t3q8","label":"8. 포텐의 홍보·의뢰 절차에서 개선할 점"},{"id":"t3q9","label":"9. 위기 신호가 보이는데도 쉼터·의료 연계로 이어지지 않고 누락되는 사례가 있습니까? 주로 어느 지점에서, 왜 누락됩니까?"},{"id":"t3q9__other","label":"9. 위기 신호가 보이는데도 쉼터·의료 연계로 이어지지 않고 누락되는 사례가 있습니까? 주로 어느 지점에서, 왜 누락됩니까? (그 밖)"},{"id":"t3q10","label":"10. 이동형 건강 접점(버스·부스에서의 건강 체크)이 보완할 수 있는 발굴 지점은 무엇이라고 보십니까?"},{"id":"t3q11__speed","label":"11. 학교·교육청을 통해 만나는 학생과, 거리·부스·SNS 접점에서 만나는 청소년은 의뢰와 실제 방문 과정이 어떻게 다릅니까? — 어느 쪽이 빠른가요"},{"id":"t3q11__speed__sub1","label":"11. 학교·교육청을 통해 만나는 학생과, 거리·부스·SNS 접점에서 만나는 청소년은 의뢰와 실제 방문 과정이 어떻게 다릅니까? — 어느 쪽이 빠른가요 — ① 학교·교육청 쪽이 빠르다"},{"id":"t3q11__speed__sub2","label":"11. 학교·교육청을 통해 만나는 학생과, 거리·부스·SNS 접점에서 만나는 청소년은 의뢰와 실제 방문 과정이 어떻게 다릅니까? — 어느 쪽이 빠른가요 — ② 거리·부스·SNS 쪽이 빠르다"},{"id":"t3q11__stages","label":"11. 학교·교육청을 통해 만나는 학생과, 거리·부스·SNS 접점에서 만나는 청소년은 의뢰와 실제 방문 과정이 어떻게 다릅니까? — 경로별로 끊기는 단계 (해당하는 곳 모두)"},{"id":"t3q11__stages_note","label":"11. 학교·교육청을 통해 만나는 학생과, 거리·부스·SNS 접점에서 만나는 청소년은 의뢰와 실제 방문 과정이 어떻게 다릅니까? — 어느 경로에서 끊기는지"},{"id":"t3q12__freq","label":"12. 교육청·학교에서 의뢰할 때 보호자 동의 문제로 멈추는 경우가 있습니까? 그때 어떤 방법을 씁니까? — 보호자 동의로 멈추는 경우"},{"id":"t3q12__alt","label":"12. 교육청·학교에서 의뢰할 때 보호자 동의 문제로 멈추는 경우가 있습니까? 그때 어떤 방법을 씁니까? — 그때 쓰는 대안 (해당하는 것 모두)"},{"id":"t3q12__alt__other","label":"12. 교육청·학교에서 의뢰할 때 보호자 동의 문제로 멈추는 경우가 있습니까? 그때 어떤 방법을 씁니까? — 그때 쓰는 대안 (해당하는 것 모두) (그 밖)"},{"id":"t3q13__overlap","label":"13. 학생맞춤통합지원·Wee센터와 포텐의 역할이 겹치거나 비는 지점은 무엇입니까? — 겹치는 것"},{"id":"t3q13__gap","label":"13. 학생맞춤통합지원·Wee센터와 포텐의 역할이 겹치거나 비는 지점은 무엇입니까? — 비는 것"},{"id":"t3q14","label":"14. 위기 신호를 확인한 뒤 ‘한 번 더 자세히 묻는 자리(동의 기반 심층 문진)’로 넘기는 일을 학교가 하기 어려운 이유는 무엇입니까?"},{"id":"t3q14__other","label":"14. 위기 신호를 확인한 뒤 ‘한 번 더 자세히 묻는 자리(동의 기반 심층 문진)’로 넘기는 일을 학교가 하기 어려운 이유는 무엇입니까? (그 밖)"},{"id":"t3q15__method","label":"15. 의뢰한 학생이 실제로 병원·기관에 도착했는지, 그 뒤에도 이어졌는지는 누가 어떻게 확인합니까? — 확인 방법"},{"id":"t3q15__rate","label":"15. 의뢰한 학생이 실제로 병원·기관에 도착했는지, 그 뒤에도 이어졌는지는 누가 어떻게 확인합니까? — 현재 확인 비율"},{"id":"t3q16","label":"16. 1차 건강 체크를 이름 없이(번호만 붙여) 받는 방식에 대해 어떻게 보십니까? 학교가 받아들이기 어렵다면 그 조건은 무엇입니까?"},{"id":"t3q16__sub1","label":"16. 1차 건강 체크를 이름 없이(번호만 붙여) 받는 방식에 대해 어떻게 보십니까? 학교가 받아들이기 어렵다면 그 조건은 무엇입니까? — ② 학생에게 유리하다"},{"id":"t3q16__sub2","label":"16. 1차 건강 체크를 이름 없이(번호만 붙여) 받는 방식에 대해 어떻게 보십니까? 학교가 받아들이기 어렵다면 그 조건은 무엇입니까? — ③ 어렵다 · 이유"},{"id":"t3q16__sub2__other","label":"16. 1차 건강 체크를 이름 없이(번호만 붙여) 받는 방식에 대해 어떻게 보십니까? 학교가 받아들이기 어렵다면 그 조건은 무엇입니까? — ③ 어렵다 · 이유 (그 밖)"},{"id":"t3q16__sub3","label":"16. 1차 건강 체크를 이름 없이(번호만 붙여) 받는 방식에 대해 어떻게 보십니까? 학교가 받아들이기 어렵다면 그 조건은 무엇입니까? — ④ 조건부 찬성"},{"id":"t3m1","label":"1. 최근에 ‘이 학생은 어디로 보내야 하지’ 판단이 서지 않았던 사례가 있습니까? 그때 무엇이 막혔습니까?"},{"id":"t3m2","label":"2. 보건소·의료급여·교육복지·학생맞춤통합지원으로 해결되는 경우와, 안 되는 경우의 차이는 무엇입니까?"},{"id":"t3m3","label":"3. 학생이 병원 가기를 거부할 때, 어떤 말이 통합니까?"},{"id":"t3m4","label":"4. 포텐에 의뢰했을 때 잘 된 사례와 잘 안 된 사례가 있다면, 차이는 무엇이었습니까?"},{"id":"t3m5","label":"5. 이동형 쉼터가 반드시 해야 할 고유한 역할(학교와 다른 기관이 대신할 수 없는 부분)은 무엇이라고 보십니까?"},{"id":"t3m6","label":"6. 2027년 사업이 활성화되려면 의뢰 절차·홍보에서 무엇을 바꿔야 합니까?"},{"id":"t3m7","label":"7. ‘이 학생은 어디에도 연결되지 않았다’고 느끼는 순간은 언제입니까? 그 학생을 포텐이 만나려면 어디서, 어떻게 만나야 합니까?"},{"id":"t3m8","label":"8. 거점(버스·부스)과 패트롤(순회·거리상담)이 함께 움직이는 방식이 학교·교육청과 어떻게 맞물리면 좋겠습니까? 학교가 닿지 못하는 야간·주말·방학·학교 밖 생활권을 누가 어떻게 채워야 합니까?"},{"id":"t3m9","label":"9. 위기 신호를 확인한 학생을 ‘한 번 더 자세히 묻는 자리’와 ‘연결 동의’로 넘길 때, 실제로 어디서 가장 자주 끊깁니까? 어떤 조건(사람·자리·문구·시간)이 갖춰지면 넘길 수 있습니까?"},{"id":"t3m10","label":"10. 의뢰한 학생이 실제로 병원에 도착했는지, 그 뒤에도 이어졌는지를 어떻게 알게 됩니까? 환류가 없을 때 학교에서는 무슨 일이 생깁니까?"}],"fieldCount":71,"questionCount":31},{"id":4,"badge":"④","theme":"staff","cardTitle":"실무자용 — 일시쉼터","cardSub":"기본 3 + 설문 18 + 면접 8 · 45분","cardWho":"일시쉼터(이동형·고정형) 야간 아웃리치·거리상담 실무자 4명","cardMethod":"방문 면접 우선, 유선 허용","title":"실무자용 — 일시쉼터","subtitle":"기본 정보 3문항 + 설문 18문항 + 면접 질문 8문항 · 45분","sheetTab":"4_일시쉼터","introHtml":"<div class='intro-block'><p><b>대상<\/b> — 일시쉼터(이동형·고정형)에서 야간 아웃리치·거리상담을 직접 하는 실무자 4명. 가급적 포텐 외 기관 3명 + 포텐 1명(사례비 미지급, v4 Ⅴ장 6절 B안).<\/p><p><b>방법<\/b> — 기관 방문 개별 면접 45분(야간 근무 특성상 유선 허용).<\/p><p><b>기록<\/b> — 기관명은 보고서에 쓰지 않고, 응답자 코드(일시쉼터 A~D)로 관리한다.<\/p><p class='src-note'>※ 이 집단은 ‘문진표를 쓰지 않는 사람들’의 이유를 직접 말할 수 있는 유일한 집단이다. 비판을 들어도 방어하지 않는 태도가 중요하다. 그리고 이 집단만이 거점(버스·부스)과 패트롤(순회·거리상담)을 같은 사람이 모두 수행하면서 두 방식의 차이를 몸으로 아는 자리다. 13~18번이 그 차이를 묻는 문항이다.<\/p><\/div><div class=\"notice\"><h3>개인정보 보호 안내<\/h3><ul><li><b>비밀보장과 한계<\/b> — “응답 내용은 비밀이 보장됩니다. 다만 본인이나 다른 사람의 안전이 걱정되는 경우(자해·학대 등)에는 도움을 연결하기 위해 필요한 범위에서 공유될 수 있고, 그럴 때는 먼저 알려 드립니다.”<\/li><li><b>거부권<\/b> — “답하기 어려운 문항은 건너뛰어도 됩니다. 참여를 중간에 그만두어도 서비스 이용에 아무런 불이익이 없습니다.”<\/li><li><b>최소 수집<\/b> — 이름·연락처·학교명은 필수로 받지 않습니다. 기관명·응답자 성함은 보고서에 쓰지 않습니다.<\/li><li><b>보관·파기<\/b> — “응답은 연구 목적으로만 사용하고, 연구 종료 후 정한 기간 보관 뒤 파기합니다. 통계는 이름 없이 정리됩니다.”<\/li><li><b>강화물 분리<\/b> — 간식·기프티콘 등은 설문 완료와 무관하게 제공합니다. 사례비·자문비는 지급 신청서로 분리하며, 응답서 안에 계좌·주민등록번호를 넣지 않습니다.<\/li><\/ul><\/div><div class=\"notice\"><h3>1차 익명·식별번호 안내<\/h3><ul><li><b>1차 익명·식별번호 안내<\/b> — 1차 건강 체크의 번호(연도 2자리-경로코드-일련 3자리, 예: 26-R2-014)는 1차 체크와 2차 확인을 이어 보기 위한 <b>연결용<\/b> 번호입니다. 같은 사람이 두 번 참여했는지 확인하는 <b>중복 확인 장치가 아니며<\/b>, 그렇게 쓰지 않습니다. 2차 문진은 동의를 받아 별도로 진행하고, 두 응답은 이 번호로만 연결합니다.<\/li><\/ul><\/div><details class=\"fold\"><summary>4-4. 일시쉼터 조사에서 지킬 것<\/summary><div class=\"fold-body\"><p><b>비판을 기록한다<\/b> — ‘문진표를 안 쓴다’ ‘매뉴얼이 현장과 맞지 않는다’는 말이 나와도 방어하지 않고 그대로 적는다. 이 집단의 답이 2027년 도구·매뉴얼 수정의 근거다.<\/p><p><b>사례는 최소 식별로<\/b> — 청소년 사례는 연령대·성별·상황만 적고, 시간·장소·기관이 드러나는 조합은 피한다(야간·특정 구역·특정 사건이 겹치면 식별될 수 있다).<\/p><p><b>야간 근무·사례비<\/b> — 면접은 근무 시작 전이나 비번일 낮에 잡고 45분을 넘기지 않는다. 포텐 소속 1명은 사례비를 지급하지 않으며(인건비로 보상), 지급 대상 명단은 섭외 확정 시점에 고정한다.<\/p><\/div><\/details>","questions":[{"id":"t4b1","no":"1","text":"소속·유형","type":"compound","fields":[{"id":"kind","kind":"single","label":"소속·유형","options":[{"t":"일시쉼터(이동형)"},{"t":"일시쉼터(고정형)"},{"t":"겸임"}]},{"id":"spot","kind":"number","label":"거점 아웃리치 참여 월 ( )회","unit":"회","placeholder":"예: 4"},{"id":"patrol","kind":"number","label":"패트롤(순회) 참여 월 ( )회","unit":"회","placeholder":"예: 8"}],"fieldIds":["t4b1__kind","t4b1__spot","t4b1__patrol"]},{"id":"t4b2","no":"2","text":"현장 경력","type":"compound","fields":[{"id":"years","kind":"number","label":"약 ( )년","unit":"년","placeholder":"예: 3"},{"id":"night","kind":"number","label":"야간 아웃리치 참여 월 ( )회","unit":"회","placeholder":"예: 6"}],"fieldIds":["t4b2__years","t4b2__night"]},{"id":"t4b3","no":"3","text":"건강 관련 업무 비중","type":"single","options":[{"t":"상시"},{"t":"사안 발생 시"},{"t":"거의 없음"}],"fieldIds":["t4b3"]},{"id":"t4q1","no":"1","text":"현장에서 청소년의 건강 문제를 발견하는 경로 (복수)","type":"multi","options":[{"t":"① 대화 중 호소"},{"t":"② 관찰(피부·자해 흔적·체온 등)"},{"t":"③ 문진표"},{"t":"④ 청소년의 요청"},{"t":"⑤ 동료 전달"},{"t":"⑥ 그 밖","other":true}],"fieldIds":["t4q1","t4q1__other"]},{"id":"t4q2","no":"2","text":"2018년 거리청소년 건강 문진표(1차 22문항·2차 85응답)를 사용한 적이 있습니까?","type":"single","options":[{"t":"① 거의 쓰지 않음"},{"t":"② 일부 항목만 축소해 사용"},{"t":"③ 적극 사용"}],"fieldIds":["t4q2"]},{"id":"t4q3","no":"3","text":"쓰지 않게 된 결정적 이유 2개 (2번에서 ①·②에 답하신 경우)","type":"multi","max":2,"options":[{"t":"① 문항이 임상적·전문적"},{"t":"② 신뢰 형성 전 문진이 거부감"},{"t":"③ 청소년 욕구(치과·안과·정서·여성건강)와 불일치"},{"t":"④ 연결할 곳·재원 부족"},{"t":"⑤ 분량·시간"},{"t":"⑥ 동의·기록 부담"}],"fieldIds":["t4q3"]},{"id":"t4q4","no":"4","text":"1분 내외 체크카드(트랙 A)를 아웃리치에서 실제로 쓸 수 있다고 봅니까?","type":"compound","fields":[{"id":"main","kind":"single","label":"","options":[{"t":"① 쓸 수 있다"},{"t":"② 상황에 따라"},{"t":"③ 어렵다"}]},{"id":"reason","kind":"text","label":"이유 (선택)","rows":2,"placeholder":"이유를 적어 주세요"}],"fieldIds":["t4q4__main","t4q4__reason"]},{"id":"t4q5","no":"5","text":"1분 체크에서 꼭 들어가야 할 것 / 절대 빠져야 할 것","type":"compound","fields":[{"id":"must","kind":"text","label":"꼭 들어가야 할 것 (2개)","rows":2,"placeholder":"예: ① … ② …"},{"id":"never","kind":"text","label":"절대 빠져야 할 것 (2개)","rows":2,"placeholder":"예: ① … ② …"}],"fieldIds":["t4q5__must","t4q5__never"]},{"id":"t4q6","no":"6","text":"위기문항 ‘예’ 응답자를 현장에서 확인할 때 가장 어려운 점 (복수)","type":"multi","options":[{"t":"① 시간·인력"},{"t":"② 다른 청소년의 시선"},{"t":"③ 무엇을 물어야 할지 모름"},{"t":"④ 연결할 곳이 없음"},{"t":"⑤ 야간 연계 창구 부재"},{"t":"⑥ 그 밖","other":true}],"fieldIds":["t4q6","t4q6__other"]},{"id":"t4q7","no":"7","text":"아웃리치 현장에서 실무자 1인이 건강 대응에 쓸 수 있는 시간","type":"compound","fields":[{"id":"min","kind":"number","label":"약 ( )분","unit":"분","placeholder":"예: 15"},{"id":"none","kind":"check","label":"","text":"사실상 없음"}],"fieldIds":["t4q7__min","t4q7__none"]},{"id":"t4q8","no":"8","text":"공통 10항목 필요도·충족도","type":"dual_scale","items":[{"id":"i1","label":"1. 상비약·구급키트 등 즉시 물품"},{"id":"i2","label":"2. 위생용품(생리대·칫솔 등)"},{"id":"i3","label":"3. 식사·영양 지원"},{"id":"i4","label":"4. 병원 동행"},{"id":"i5","label":"5. 진료비·검사비 지원"},{"id":"i6","label":"6. 치과 진료"},{"id":"i7","label":"7. 안과·안경"},{"id":"i8","label":"8. 마음건강 상담"},{"id":"i9","label":"9. 여성건강(생리통·산부인과)"},{"id":"i10","label":"10. 건강검진·예방접종"}],"scaleA":[{"v":"1","t":"1","full":"전혀 필요 없음"},{"v":"2","t":"2","full":"별로 필요 없음"},{"v":"3","t":"3","full":"다소 필요함"},{"v":"4","t":"4","full":"매우 필요함"}],"scaleB":[{"v":"1","t":"1","full":"전혀 충족되지 않음"},{"v":"2","t":"2","full":"별로 충족되지 않음"},{"v":"3","t":"3","full":"다소 충족됨"},{"v":"4","t":"4","full":"매우 충족됨"}],"hint":"각 4점 척도입니다. 응답하지 않으려는 항목은 비워 두어도 됩니다.","fieldIds":["t4q8__i1__need","t4q8__i1__sat","t4q8__i2__need","t4q8__i2__sat","t4q8__i3__need","t4q8__i3__sat","t4q8__i4__need","t4q8__i4__sat","t4q8__i5__need","t4q8__i5__sat","t4q8__i6__need","t4q8__i6__sat","t4q8__i7__need","t4q8__i7__sat","t4q8__i8__need","t4q8__i8__sat","t4q8__i9__need","t4q8__i9__sat","t4q8__i10__need","t4q8__i10__sat"]},{"id":"t4q9","no":"9","text":"매뉴얼 초안의 ‘1차 스크리닝 체크리스트’ 4영역 중 현장에서 바로 쓸 수 있는 것 / 부담스러운 것","type":"areas4","hint":"각 영역을 표시하고 이유를 적어 주세요. 영역 이름을 함께 적어 주시면 집계에 도움이 됩니다.","fieldIds":["t4q9__a1_name","t4q9__a1_use","t4q9__a1_reason","t4q9__a2_name","t4q9__a2_use","t4q9__a2_reason","t4q9__a3_name","t4q9__a3_use","t4q9__a3_reason","t4q9__a4_name","t4q9__a4_use","t4q9__a4_reason"]},{"id":"t4q10","no":"10","text":"건강특화 기능을 하려면 추가로 필요한 것 (복수)","type":"multi","options":[{"t":"① 인력"},{"t":"② 야간 연계 창구"},{"t":"③ 상비약·물품"},{"t":"④ 교육(응급·위기 대응)"},{"t":"⑤ 기록 양식"},{"t":"⑥ 지역 협약"},{"t":"⑦ 매뉴얼"}],"fieldIds":["t4q10"]},{"id":"t4q11","no":"11","text":"아웃리치 현장에서 겉으로 드러나지 않는 위기청소년을 발굴할 때 가장 막히는 지점 (복수)","type":"multi","options":[{"t":"① 다가갈 계기·명분"},{"t":"② 신뢰 형성 전 질문 부담"},{"t":"③ 시간·인력"},{"t":"④ 장소(조명·사생활)"},{"t":"⑤ 연결할 곳이 없음"},{"t":"⑥ 기록·노출 우려"},{"t":"⑦ 그 밖","other":true}],"fieldIds":["t4q11","t4q11__other"]},{"id":"t4q12","no":"12","text":"건강 체크·간식·물품 같은 접점이 실제 위기 사례 발견으로 이어집니까? 이어진다면 무엇이 결정적이었고, 안 이어진다면 무엇이 막습니까?","type":"single","options":[{"t":"① 이어진다","sub":{"kind":"text","id":"sub1","placeholder":"결정적 요인을 적어 주세요","rows":2}},{"t":"② 가끔 이어진다"},{"t":"③ 이어지지 않는다","sub":{"kind":"text","id":"sub2","placeholder":"막는 것을 적어 주세요","rows":2}}],"fieldIds":["t4q12","t4q12__sub1","t4q12__sub2"]},{"id":"t4q13","no":"13","text":"거점(버스·부스)에서 만난 청소년과 패트롤(순회·거리상담)에서 만난 청소년은 체크 참여·2차 확인·연계에서 어떻게 다릅니까? SNS·학교 접점은 또 어떻게 다릅니까?","type":"compound","fields":[{"id":"check","kind":"single","label":"체크 참여가 높은 곳","options":[{"t":"거점(버스·부스)"},{"t":"패트롤(순회·거리상담)"},{"t":"SNS"},{"t":"학교"},{"t":"비슷하다"},{"t":"잘 모르겠음"}]},{"id":"second","kind":"single","label":"2차 확인까지 가는 비율이 높은 곳","options":[{"t":"거점(버스·부스)"},{"t":"패트롤(순회·거리상담)"},{"t":"SNS"},{"t":"학교"},{"t":"비슷하다"},{"t":"잘 모르겠음"}]},{"id":"visit","kind":"single","label":"실제 방문까지 가는 비율이 높은 곳","options":[{"t":"거점(버스·부스)"},{"t":"패트롤(순회·거리상담)"},{"t":"SNS"},{"t":"학교"},{"t":"비슷하다"},{"t":"잘 모르겠음"}]},{"id":"reason","kind":"text","label":"이유","rows":3,"placeholder":"경로별 차이의 이유를 적어 주세요"}],"fieldIds":["t4q13__check","t4q13__second","t4q13__visit","t4q13__reason"]},{"id":"t4q14","no":"14","text":"1차 체크에서 위험 신호가 나왔을 때, ‘한 번 더 자세히 묻는 자리(동의 기반 심층 문진)’까지 실제로 가는 비율은 어느 정도이며, 못 가는 이유는 무엇입니까?","type":"compound","fields":[{"id":"pct","kind":"number","label":"비율","unit":"%","placeholder":"예: 30"},{"id":"n_total","kind":"number","label":"또는 ( )명 중","unit":"명","placeholder":"예: 10"},{"id":"n_part","kind":"number","label":"( )명","unit":"명","placeholder":"예: 3"},{"id":"why","kind":"multi","label":"못 가는 이유","options":[{"t":"① 시간·인력"},{"t":"② 청소년 거부"},{"t":"③ 장소·시선"},{"t":"④ 묻는 사람 없음"},{"t":"⑤ 기록·동의 부담"},{"t":"⑥ 그 밖","other":true}]}],"fieldIds":["t4q14__pct","t4q14__n_total","t4q14__n_part","t4q14__why","t4q14__why__other"]},{"id":"t4q15","no":"15","text":"연결 동의를 받는 자리에서 가장 자주 막히는 것은 무엇입니까?","type":"single","options":[{"t":"① 보호자 연락·동의"},{"t":"② 기록이 남을까 봐"},{"t":"③ 비용"},{"t":"④ 동의를 어떻게 받아야 하는지 모름"},{"t":"⑤ 청소년이 ‘지금은 안 하겠다’고 함"},{"t":"⑥ 연결할 곳이 없음"},{"t":"⑦ 그 밖","other":true}],"fieldIds":["t4q15","t4q15__other"]},{"id":"t4q16","no":"16","text":"의뢰한 뒤 실제로 병원·기관에 도착했는지 확인하는 방법이 있습니까? 도착 비율은 어느 정도로 봅니까?","type":"compound","fields":[{"id":"method","kind":"single","label":"확인 방법","options":[{"t":"① 동행해서 확인한다"},{"t":"② 기관 회신으로 확인한다"},{"t":"③ 청소년에게 나중에 묻는다"},{"t":"④ 확인 방법이 없다"}]},{"id":"pct","kind":"number","label":"도착 비율","unit":"%","placeholder":"예: 40"},{"id":"n_total","kind":"number","label":"또는 ( )명 중","unit":"명","placeholder":"예: 10"},{"id":"n_part","kind":"number","label":"( )명","unit":"명","placeholder":"예: 4"}],"fieldIds":["t4q16__method","t4q16__pct","t4q16__n_total","t4q16__n_part"]},{"id":"t4q17","no":"17","text":"재접촉(재방문·연락) 기록이 있습니까? 없다면 왜 없습니까?","type":"compound","fields":[{"id":"main","kind":"single","label":"재접촉 기록","options":[{"t":"① 기록한다","sub":{"kind":"text","id":"sub1","placeholder":"방법을 적어 주세요","rows":1,"single_line":true}},{"t":"② 하려고 하나 시간이 없다"},{"t":"③ 기록하지 않는다","sub":{"kind":"text","id":"sub2","placeholder":"이유를 적어 주세요","rows":2}}]},{"id":"pct","kind":"number","label":"재접촉 비율","unit":"%","placeholder":"예: 20"}],"fieldIds":["t4q17__main","t4q17__main__sub1","t4q17__main__sub2","t4q17__pct"]},{"id":"t4q18","no":"18","text":"1차 익명·이름 대신 붙는 번호 운영에서 현장이 헷갈리는 점이 있습니까? ‘중복 참여를 막는 장치’로 오해하는 경우가 있습니까?","type":"compound","fields":[{"id":"main","kind":"single","label":"현장 상황","options":[{"t":"① 헷갈린다","sub":{"kind":"text","id":"sub1","placeholder":"무엇이 헷갈리는지 적어 주세요","rows":2}},{"t":"② 중복 확인 장치로 오해하는 동료가 있다"},{"t":"③ 그렇게 안내하고 있다"},{"t":"④ 문제없다"}]},{"id":"sentence","kind":"text","label":"안내문에 꼭 들어갔으면 하는 문장","rows":2,"placeholder":"예: 이 번호는 연결용이며…"}],"fieldIds":["t4q18__main","t4q18__main__sub1","t4q18__sentence"]},{"id":"t4m1","no":"1","text":"문진표를 펴는 순간 청소년의 표정이 어떻게 바뀝니까? 그때 무엇을 접습니까?","type":"text","rows":4,"fieldIds":["t4m1"]},{"id":"t4m2","no":"2","text":"발견은 했는데 아무것도 못 해준 경험이 있다면, 그때 무엇이 없었습니까?","type":"text","rows":4,"fieldIds":["t4m2"]},{"id":"t4m3","no":"3","text":"매뉴얼 초안에서 ‘이건 우리가 해도 되는 건가’ 싶은 부분이 있습니까? (예: 상비약, 드레싱, 활력징후)","type":"text","rows":4,"fieldIds":["t4m3"]},{"id":"t4m4","no":"4","text":"야간에 병원을 보내야 할 때, 실제로 어디로 어떻게 보냅니까?","type":"text","rows":4,"fieldIds":["t4m4"]},{"id":"t4m5","no":"5","text":"겉으로는 멀쩡해 보이는데 위험하다고 느낀 청소년을 어떻게 알아챘습니까? 그때 무엇이 신호였습니까?","type":"text","rows":4,"fieldIds":["t4m5"]},{"id":"t4m6","no":"6","text":"같은 청소년을 거점(버스 앞)에서 만날 때와 패트롤(길에서 다가갈 때)에서 만날 때, 신뢰가 만들어지는 방식과 다음 단계로 넘어가는 방식이 어떻게 다릅니까? SNS·학교 접점은 또 어떻게 다릅니까?","type":"text","rows":5,"fieldIds":["t4m6"]},{"id":"t4m7","no":"7","text":"위험 신호를 확인한 뒤 ‘한 번 더 자세히 묻는 자리’와 ‘연결 동의’로 넘기는 과정에서 실제로 무엇이 끊깁니까? 어떤 조건(사람·시간·창구·문구)이 있으면 넘어갑니까?","type":"text","rows":5,"fieldIds":["t4m7"]},{"id":"t4m8","no":"8","text":"연결한 청소년이 실제로 도착했는지, 그 뒤에도 이어졌는지 확인할 방법이 현장에 있습니까? 없다면 무엇이 필요합니까?","type":"text","rows":5,"fieldIds":["t4m8"]}],"steps":[{"kind":"intro","title":"시작 안내"},{"kind":"questions","title":"4-1. 기본 정보 (3문항)","ids":["t4b1","t4b2","t4b3"],"note":"※ 1번에서 거점·패트롤 참여 횟수를 함께 적게 한다. 한쪽만 수행하는 응답자는 경로 비교 문항(13번)에서 ‘한 방식만 한다’를 고르고, 그 응답은 경로 비교가 아니라 사례 기술로 집계한다."},{"kind":"questions","title":"4-2. 설문 (18문항)","sub":"1~9번","ids":["t4q1","t4q2","t4q3","t4q4","t4q5","t4q6","t4q7","t4q8","t4q9"]},{"kind":"questions","title":"4-2. 설문 (18문항)","sub":"10~18번","ids":["t4q10","t4q11","t4q12","t4q13","t4q14","t4q15","t4q16","t4q17","t4q18"],"note":"※ 13~18번이 이번 판본에서 새로 들어간 문항이다. 13번은 경로별 전환 차이(축 ①), 14번은 3→4단계, 15번은 4→5단계, 16번은 5→6단계, 17번은 6→7단계, 18번은 1차 익명·번호 구조(축 ③)를 묻는다. 14·16·17번은 비율을 물을 때 ‘몇 명 중 몇 명’으로 함께 적게 해야, 분모가 작은 값을 비율처럼 쓰는 오류를 막을 수 있다."},{"kind":"questions","title":"4-3. 면접 질문 (8문항)","sub":"1~4번 · 면접관이 묻고 기록합니다","ids":["t4m1","t4m2","t4m3","t4m4"]},{"kind":"questions","title":"4-3. 면접 질문 (8문항)","sub":"5~8번 · 면접관이 묻고 기록합니다","ids":["t4m5","t4m6","t4m7","t4m8"],"note":"※ 6~8번은 거점·패트롤 병행 모형과 7단계 4~7구간을 현장 언어로 확인하는 문항이다. 답이 추상적으로 흐르면 ‘지난달 사례 하나’를 특정해 다시 묻는다(‘보통은’으로 답하게 두면 자료가 되지 않는다)."},{"kind":"review"}],"footerNote":"원문: 2026년 건강특화 연구 — 6종 설문지·면접 가이드·의료 검수지 (v4 방향 반영판) · 4장","columns":[{"id":"t4b1__kind","label":"1. 소속·유형 — 소속·유형"},{"id":"t4b1__spot","label":"1. 소속·유형 — 거점 아웃리치 참여 월 ( )회"},{"id":"t4b1__patrol","label":"1. 소속·유형 — 패트롤(순회) 참여 월 ( )회"},{"id":"t4b2__years","label":"2. 현장 경력 — 약 ( )년"},{"id":"t4b2__night","label":"2. 현장 경력 — 야간 아웃리치 참여 월 ( )회"},{"id":"t4b3","label":"3. 건강 관련 업무 비중"},{"id":"t4q1","label":"1. 현장에서 청소년의 건강 문제를 발견하는 경로 (복수)"},{"id":"t4q1__other","label":"1. 현장에서 청소년의 건강 문제를 발견하는 경로 (복수) (그 밖)"},{"id":"t4q2","label":"2. 2018년 거리청소년 건강 문진표(1차 22문항·2차 85응답)를 사용한 적이 있습니까?"},{"id":"t4q3","label":"3. 쓰지 않게 된 결정적 이유 2개 (2번에서 ①·②에 답하신 경우)"},{"id":"t4q4__main","label":"4. 1분 내외 체크카드(트랙 A)를 아웃리치에서 실제로 쓸 수 있다고 봅니까?"},{"id":"t4q4__reason","label":"4. 1분 내외 체크카드(트랙 A)를 아웃리치에서 실제로 쓸 수 있다고 봅니까? — 이유 (선택)"},{"id":"t4q5__must","label":"5. 1분 체크에서 꼭 들어가야 할 것 / 절대 빠져야 할 것 — 꼭 들어가야 할 것 (2개)"},{"id":"t4q5__never","label":"5. 1분 체크에서 꼭 들어가야 할 것 / 절대 빠져야 할 것 — 절대 빠져야 할 것 (2개)"},{"id":"t4q6","label":"6. 위기문항 ‘예’ 응답자를 현장에서 확인할 때 가장 어려운 점 (복수)"},{"id":"t4q6__other","label":"6. 위기문항 ‘예’ 응답자를 현장에서 확인할 때 가장 어려운 점 (복수) (그 밖)"},{"id":"t4q7__min","label":"7. 아웃리치 현장에서 실무자 1인이 건강 대응에 쓸 수 있는 시간 — 약 ( )분"},{"id":"t4q7__none","label":"7. 아웃리치 현장에서 실무자 1인이 건강 대응에 쓸 수 있는 시간 — 사실상 없음"},{"id":"t4q8__i1__need","label":"8. 공통 10항목 필요도·충족도 · 1. 상비약·구급키트 등 즉시 물품 (필요도)"},{"id":"t4q8__i1__sat","label":"8. 공통 10항목 필요도·충족도 · 1. 상비약·구급키트 등 즉시 물품 (충족도)"},{"id":"t4q8__i2__need","label":"8. 공통 10항목 필요도·충족도 · 2. 위생용품(생리대·칫솔 등) (필요도)"},{"id":"t4q8__i2__sat","label":"8. 공통 10항목 필요도·충족도 · 2. 위생용품(생리대·칫솔 등) (충족도)"},{"id":"t4q8__i3__need","label":"8. 공통 10항목 필요도·충족도 · 3. 식사·영양 지원 (필요도)"},{"id":"t4q8__i3__sat","label":"8. 공통 10항목 필요도·충족도 · 3. 식사·영양 지원 (충족도)"},{"id":"t4q8__i4__need","label":"8. 공통 10항목 필요도·충족도 · 4. 병원 동행 (필요도)"},{"id":"t4q8__i4__sat","label":"8. 공통 10항목 필요도·충족도 · 4. 병원 동행 (충족도)"},{"id":"t4q8__i5__need","label":"8. 공통 10항목 필요도·충족도 · 5. 진료비·검사비 지원 (필요도)"},{"id":"t4q8__i5__sat","label":"8. 공통 10항목 필요도·충족도 · 5. 진료비·검사비 지원 (충족도)"},{"id":"t4q8__i6__need","label":"8. 공통 10항목 필요도·충족도 · 6. 치과 진료 (필요도)"},{"id":"t4q8__i6__sat","label":"8. 공통 10항목 필요도·충족도 · 6. 치과 진료 (충족도)"},{"id":"t4q8__i7__need","label":"8. 공통 10항목 필요도·충족도 · 7. 안과·안경 (필요도)"},{"id":"t4q8__i7__sat","label":"8. 공통 10항목 필요도·충족도 · 7. 안과·안경 (충족도)"},{"id":"t4q8__i8__need","label":"8. 공통 10항목 필요도·충족도 · 8. 마음건강 상담 (필요도)"},{"id":"t4q8__i8__sat","label":"8. 공통 10항목 필요도·충족도 · 8. 마음건강 상담 (충족도)"},{"id":"t4q8__i9__need","label":"8. 공통 10항목 필요도·충족도 · 9. 여성건강(생리통·산부인과) (필요도)"},{"id":"t4q8__i9__sat","label":"8. 공통 10항목 필요도·충족도 · 9. 여성건강(생리통·산부인과) (충족도)"},{"id":"t4q8__i10__need","label":"8. 공통 10항목 필요도·충족도 · 10. 건강검진·예방접종 (필요도)"},{"id":"t4q8__i10__sat","label":"8. 공통 10항목 필요도·충족도 · 10. 건강검진·예방접종 (충족도)"},{"id":"t4q9__a1_name","label":"9. 매뉴얼 초안의 ‘1차 스크리닝 체크리스트’ 4영역 중 현장에서 바로 쓸 수 있는 것 / 부담스러운 것 — 영역 1 이름"},{"id":"t4q9__a1_use","label":"9. 매뉴얼 초안의 ‘1차 스크리닝 체크리스트’ 4영역 중 현장에서 바로 쓸 수 있는 것 / 부담스러운 것 — 영역 1 구분(바로 쓸 수 있음/부담스러움)"},{"id":"t4q9__a1_reason","label":"9. 매뉴얼 초안의 ‘1차 스크리닝 체크리스트’ 4영역 중 현장에서 바로 쓸 수 있는 것 / 부담스러운 것 — 영역 1 이유"},{"id":"t4q9__a2_name","label":"9. 매뉴얼 초안의 ‘1차 스크리닝 체크리스트’ 4영역 중 현장에서 바로 쓸 수 있는 것 / 부담스러운 것 — 영역 2 이름"},{"id":"t4q9__a2_use","label":"9. 매뉴얼 초안의 ‘1차 스크리닝 체크리스트’ 4영역 중 현장에서 바로 쓸 수 있는 것 / 부담스러운 것 — 영역 2 구분(바로 쓸 수 있음/부담스러움)"},{"id":"t4q9__a2_reason","label":"9. 매뉴얼 초안의 ‘1차 스크리닝 체크리스트’ 4영역 중 현장에서 바로 쓸 수 있는 것 / 부담스러운 것 — 영역 2 이유"},{"id":"t4q9__a3_name","label":"9. 매뉴얼 초안의 ‘1차 스크리닝 체크리스트’ 4영역 중 현장에서 바로 쓸 수 있는 것 / 부담스러운 것 — 영역 3 이름"},{"id":"t4q9__a3_use","label":"9. 매뉴얼 초안의 ‘1차 스크리닝 체크리스트’ 4영역 중 현장에서 바로 쓸 수 있는 것 / 부담스러운 것 — 영역 3 구분(바로 쓸 수 있음/부담스러움)"},{"id":"t4q9__a3_reason","label":"9. 매뉴얼 초안의 ‘1차 스크리닝 체크리스트’ 4영역 중 현장에서 바로 쓸 수 있는 것 / 부담스러운 것 — 영역 3 이유"},{"id":"t4q9__a4_name","label":"9. 매뉴얼 초안의 ‘1차 스크리닝 체크리스트’ 4영역 중 현장에서 바로 쓸 수 있는 것 / 부담스러운 것 — 영역 4 이름"},{"id":"t4q9__a4_use","label":"9. 매뉴얼 초안의 ‘1차 스크리닝 체크리스트’ 4영역 중 현장에서 바로 쓸 수 있는 것 / 부담스러운 것 — 영역 4 구분(바로 쓸 수 있음/부담스러움)"},{"id":"t4q9__a4_reason","label":"9. 매뉴얼 초안의 ‘1차 스크리닝 체크리스트’ 4영역 중 현장에서 바로 쓸 수 있는 것 / 부담스러운 것 — 영역 4 이유"},{"id":"t4q10","label":"10. 건강특화 기능을 하려면 추가로 필요한 것 (복수)"},{"id":"t4q11","label":"11. 아웃리치 현장에서 겉으로 드러나지 않는 위기청소년을 발굴할 때 가장 막히는 지점 (복수)"},{"id":"t4q11__other","label":"11. 아웃리치 현장에서 겉으로 드러나지 않는 위기청소년을 발굴할 때 가장 막히는 지점 (복수) (그 밖)"},{"id":"t4q12","label":"12. 건강 체크·간식·물품 같은 접점이 실제 위기 사례 발견으로 이어집니까? 이어진다면 무엇이 결정적이었고, 안 이어진다면 무엇이 막습니까?"},{"id":"t4q12__sub1","label":"12. 건강 체크·간식·물품 같은 접점이 실제 위기 사례 발견으로 이어집니까? 이어진다면 무엇이 결정적이었고, 안 이어진다면 무엇이 막습니까? — ① 이어진다"},{"id":"t4q12__sub2","label":"12. 건강 체크·간식·물품 같은 접점이 실제 위기 사례 발견으로 이어집니까? 이어진다면 무엇이 결정적이었고, 안 이어진다면 무엇이 막습니까? — ③ 이어지지 않는다"},{"id":"t4q13__check","label":"13. 거점(버스·부스)에서 만난 청소년과 패트롤(순회·거리상담)에서 만난 청소년은 체크 참여·2차 확인·연계에서 어떻게 다릅니까? SNS·학교 접점은 또 어떻게 다릅니까? — 체크 참여가 높은 곳"},{"id":"t4q13__second","label":"13. 거점(버스·부스)에서 만난 청소년과 패트롤(순회·거리상담)에서 만난 청소년은 체크 참여·2차 확인·연계에서 어떻게 다릅니까? SNS·학교 접점은 또 어떻게 다릅니까? — 2차 확인까지 가는 비율이 높은 곳"},{"id":"t4q13__visit","label":"13. 거점(버스·부스)에서 만난 청소년과 패트롤(순회·거리상담)에서 만난 청소년은 체크 참여·2차 확인·연계에서 어떻게 다릅니까? SNS·학교 접점은 또 어떻게 다릅니까? — 실제 방문까지 가는 비율이 높은 곳"},{"id":"t4q13__reason","label":"13. 거점(버스·부스)에서 만난 청소년과 패트롤(순회·거리상담)에서 만난 청소년은 체크 참여·2차 확인·연계에서 어떻게 다릅니까? SNS·학교 접점은 또 어떻게 다릅니까? — 이유"},{"id":"t4q14__pct","label":"14. 1차 체크에서 위험 신호가 나왔을 때, ‘한 번 더 자세히 묻는 자리(동의 기반 심층 문진)’까지 실제로 가는 비율은 어느 정도이며, 못 가는 이유는 무엇입니까? — 비율"},{"id":"t4q14__n_total","label":"14. 1차 체크에서 위험 신호가 나왔을 때, ‘한 번 더 자세히 묻는 자리(동의 기반 심층 문진)’까지 실제로 가는 비율은 어느 정도이며, 못 가는 이유는 무엇입니까? — 또는 ( )명 중"},{"id":"t4q14__n_part","label":"14. 1차 체크에서 위험 신호가 나왔을 때, ‘한 번 더 자세히 묻는 자리(동의 기반 심층 문진)’까지 실제로 가는 비율은 어느 정도이며, 못 가는 이유는 무엇입니까? — ( )명"},{"id":"t4q14__why","label":"14. 1차 체크에서 위험 신호가 나왔을 때, ‘한 번 더 자세히 묻는 자리(동의 기반 심층 문진)’까지 실제로 가는 비율은 어느 정도이며, 못 가는 이유는 무엇입니까? — 못 가는 이유"},{"id":"t4q14__why__other","label":"14. 1차 체크에서 위험 신호가 나왔을 때, ‘한 번 더 자세히 묻는 자리(동의 기반 심층 문진)’까지 실제로 가는 비율은 어느 정도이며, 못 가는 이유는 무엇입니까? — 못 가는 이유 (그 밖)"},{"id":"t4q15","label":"15. 연결 동의를 받는 자리에서 가장 자주 막히는 것은 무엇입니까?"},{"id":"t4q15__other","label":"15. 연결 동의를 받는 자리에서 가장 자주 막히는 것은 무엇입니까? (그 밖)"},{"id":"t4q16__method","label":"16. 의뢰한 뒤 실제로 병원·기관에 도착했는지 확인하는 방법이 있습니까? 도착 비율은 어느 정도로 봅니까? — 확인 방법"},{"id":"t4q16__pct","label":"16. 의뢰한 뒤 실제로 병원·기관에 도착했는지 확인하는 방법이 있습니까? 도착 비율은 어느 정도로 봅니까? — 도착 비율"},{"id":"t4q16__n_total","label":"16. 의뢰한 뒤 실제로 병원·기관에 도착했는지 확인하는 방법이 있습니까? 도착 비율은 어느 정도로 봅니까? — 또는 ( )명 중"},{"id":"t4q16__n_part","label":"16. 의뢰한 뒤 실제로 병원·기관에 도착했는지 확인하는 방법이 있습니까? 도착 비율은 어느 정도로 봅니까? — ( )명"},{"id":"t4q17__main","label":"17. 재접촉(재방문·연락) 기록이 있습니까? 없다면 왜 없습니까? — 재접촉 기록"},{"id":"t4q17__main__sub1","label":"17. 재접촉(재방문·연락) 기록이 있습니까? 없다면 왜 없습니까? — 재접촉 기록 — ① 기록한다"},{"id":"t4q17__main__sub2","label":"17. 재접촉(재방문·연락) 기록이 있습니까? 없다면 왜 없습니까? — 재접촉 기록 — ③ 기록하지 않는다"},{"id":"t4q17__pct","label":"17. 재접촉(재방문·연락) 기록이 있습니까? 없다면 왜 없습니까? — 재접촉 비율"},{"id":"t4q18__main","label":"18. 1차 익명·이름 대신 붙는 번호 운영에서 현장이 헷갈리는 점이 있습니까? ‘중복 참여를 막는 장치’로 오해하는 경우가 있습니까? — 현장 상황"},{"id":"t4q18__main__sub1","label":"18. 1차 익명·이름 대신 붙는 번호 운영에서 현장이 헷갈리는 점이 있습니까? ‘중복 참여를 막는 장치’로 오해하는 경우가 있습니까? — 현장 상황 — ① 헷갈린다"},{"id":"t4q18__sentence","label":"18. 1차 익명·이름 대신 붙는 번호 운영에서 현장이 헷갈리는 점이 있습니까? ‘중복 참여를 막는 장치’로 오해하는 경우가 있습니까? — 안내문에 꼭 들어갔으면 하는 문장"},{"id":"t4m1","label":"1. 문진표를 펴는 순간 청소년의 표정이 어떻게 바뀝니까? 그때 무엇을 접습니까?"},{"id":"t4m2","label":"2. 발견은 했는데 아무것도 못 해준 경험이 있다면, 그때 무엇이 없었습니까?"},{"id":"t4m3","label":"3. 매뉴얼 초안에서 ‘이건 우리가 해도 되는 건가’ 싶은 부분이 있습니까? (예: 상비약, 드레싱, 활력징후)"},{"id":"t4m4","label":"4. 야간에 병원을 보내야 할 때, 실제로 어디로 어떻게 보냅니까?"},{"id":"t4m5","label":"5. 겉으로는 멀쩡해 보이는데 위험하다고 느낀 청소년을 어떻게 알아챘습니까? 그때 무엇이 신호였습니까?"},{"id":"t4m6","label":"6. 같은 청소년을 거점(버스 앞)에서 만날 때와 패트롤(길에서 다가갈 때)에서 만날 때, 신뢰가 만들어지는 방식과 다음 단계로 넘어가는 방식이 어떻게 다릅니까? SNS·학교 접점은 또 어떻게 다릅니까?"},{"id":"t4m7","label":"7. 위험 신호를 확인한 뒤 ‘한 번 더 자세히 묻는 자리’와 ‘연결 동의’로 넘기는 과정에서 실제로 무엇이 끊깁니까? 어떤 조건(사람·시간·창구·문구)이 있으면 넘어갑니까?"},{"id":"t4m8","label":"8. 연결한 청소년이 실제로 도착했는지, 그 뒤에도 이어졌는지 확인할 방법이 현장에 있습니까? 없다면 무엇이 필요합니까?"}],"fieldCount":86,"questionCount":29},{"id":5,"badge":"⑤","theme":"staff","cardTitle":"실무자용 — 건강특화형 청소년쉼터","cardSub":"실무자·기관장용 · 기본 3 + 서면 14 + 보완 6 · 50분","cardWho":"전국 건강특화형 이동형쉼터 실무자·기관장 2명","cardMethod":"서면 우선, 유선·화상 보완","title":"실무자용 — 건강특화형 청소년쉼터 실무자·기관장용","subtitle":"익명 약속 안내 + 기본 정보 3문항 + 서면 질의 14문항 + 보완 질문 6문항 · 50분","sheetTab":"5_건강특화쉼터","introHtml":"<div class='intro-block'><p><b>대상<\/b> — 전국 건강특화형 이동형쉼터의 실무자 또는 기관장 2명. 전국에 3곳뿐이라 대상이 매우 좁고, 두 곳 모두에 같은 질문을 보냅니다.<\/p><p><b>방법<\/b> — 서면 질의서를 먼저 보내고, 유선·화상 인터뷰로 보완(50분).<\/p><p><b>익명<\/b> — 기관명·소재지·응답자 이름은 보고서에 쓰지 않고 ‘건강특화 A’, ‘건강특화 B’로만 표기합니다.<\/p><p class='src-note'>※ 두 기관은 같은 제도 안에 있으나 사업비 구조·지역 의료 자원·이동 방식이 다릅니다. 그래서 답을 합쳐 ‘특화쉼터의 의견’으로 쓰지 않고, A·B를 나란히 놓고 같은 점과 다른 점을 적습니다. 두 곳의 답이 갈리면 그 차이 자체가 2027년 표준 설계의 조건이 됩니다.<\/p><\/div><div class=\"quote-box\"><h3>5-0. 익명 약속 안내 (서면 질의서 첫 장)<\/h3><ul><li>“건강특화형 이동형쉼터는 전국에 3곳뿐이어서, 기관명을 적으면 누구의 응답인지 드러납니다. 그래서 이번 조사에서는 기관명·소재지·응답자 성함을 받지 않고, 보고서에도 ‘건강특화 A·B’로만 표기합니다. 기관의 특성을 설명하는 수치(전담 인력 수, 예산 규모, 연간 참여 인원)는 범위로 적어 주시면 됩니다(예: ‘전담 인력 1명’, ‘특화사업비 5천만 원대’). 응답은 연구 목적으로만 쓰고, 연구 종료 후 정한 기간 보관 뒤 파기합니다. 답하기 어려운 문항은 비워 두셔도 됩니다. 소정의 조사·자문비를 준비하였습니다.”<\/li><\/ul><\/div><p class=\"src-note\">※ 서면 질의서에는 기관명을 적는 칸을 두지 않는다. 회신 경로(메일)만 받고, 회신 파일명에도 기관명을 쓰지 않도록 ‘특화_A_회신’ 형식으로 안내한다. 이 약속이 지켜지지 않으면 다음 회차에 이 두 기관의 협조를 받기 어려워진다.<\/p><div class=\"notice\"><h3>개인정보 보호 안내<\/h3><ul><li><b>비밀보장과 한계<\/b> — “응답 내용은 비밀이 보장됩니다. 다만 본인이나 다른 사람의 안전이 걱정되는 경우(자해·학대 등)에는 도움을 연결하기 위해 필요한 범위에서 공유될 수 있고, 그럴 때는 먼저 알려 드립니다.”<\/li><li><b>거부권<\/b> — “답하기 어려운 문항은 건너뛰어도 됩니다. 참여를 중간에 그만두어도 서비스 이용에 아무런 불이익이 없습니다.”<\/li><li><b>최소 수집<\/b> — 이름·연락처·학교명은 필수로 받지 않습니다. 기관명·응답자 성함은 보고서에 쓰지 않습니다.<\/li><li><b>보관·파기<\/b> — “응답은 연구 목적으로만 사용하고, 연구 종료 후 정한 기간 보관 뒤 파기합니다. 통계는 이름 없이 정리됩니다.”<\/li><li><b>강화물 분리<\/b> — 간식·기프티콘 등은 설문 완료와 무관하게 제공합니다. 사례비·자문비는 지급 신청서로 분리하며, 응답서 안에 계좌·주민등록번호를 넣지 않습니다.<\/li><\/ul><\/div><div class=\"notice\"><h3>1차 익명·식별번호 안내<\/h3><ul><li><b>1차 익명·식별번호 안내<\/b> — 1차 건강 체크의 번호(연도 2자리-경로코드-일련 3자리, 예: 26-R2-014)는 1차 체크와 2차 확인을 이어 보기 위한 <b>연결용<\/b> 번호입니다. 같은 사람이 두 번 참여했는지 확인하는 <b>중복 확인 장치가 아니며<\/b>, 그렇게 쓰지 않습니다. 2차 문진은 동의를 받아 별도로 진행하고, 두 응답은 이 번호로만 연결합니다.<\/li><\/ul><\/div><details class=\"fold\"><summary>5-4. 건강특화쉼터 조사에서 지킬 것<\/summary><div class=\"fold-body\"><p><b>기관명 비공개를 지킨다<\/b> — 서면 질의서·회신 파일명·보고서 어디에도 기관명을 남기지 않는다. 지명은 대상 확인용 메모에만 쓰고, 결과물에는 A·B로 표기한다.<\/p><p><b>수치는 범위로 받는다<\/b> — 예산·인원·참여 인원은 정확한 값이 아니라 범위로 받는다. 범위로 받아도 비교에는 충분하고, 식별 위험이 줄어든다.<\/p><p><b>두 곳을 합치지 않는다<\/b> — A·B 답이 다르면 다른 채로 적고, 왜 다른지(권역 의료 자원, 차량 운영 방식, 예산 구조)를 함께 적는다.<\/p><p><b>자문비 처리<\/b> — 조사·자문비는 지급 신청서로 분리하고, 응답서 안에 계좌·주민등록번호를 넣지 않는다.<\/p><\/div><\/details>","questions":[{"id":"t5b1","no":"1","text":"기관 유형·운영 형태","type":"compound","fields":[{"id":"type","kind":"single","label":"기관 유형·운영 형태","options":[{"t":"차량 상시 운영"},{"t":"차량+부스 병행"},{"t":"그 밖","other":true}]},{"id":"region","kind":"single","label":"소재 권역","options":[{"t":"부산"},{"t":"청주"}]}],"fieldIds":["t5b1__type","t5b1__type__other","t5b1__region"]},{"id":"t5b2","no":"2","text":"응답자 지위","type":"single","options":[{"t":"기관장"},{"t":"팀장"},{"t":"실무자"},{"t":"그 밖","other":true}],"fieldIds":["t5b2","t5b2__other"]},{"id":"t5b3","no":"3","text":"건강특화사업 수행 연차","type":"compound","fields":[{"id":"years","kind":"number","label":"약 ( )년","unit":"년","placeholder":"예: 2"},{"id":"staff","kind":"single","label":"전담 보건의료 인력","options":[{"t":"있음","sub":{"kind":"text","id":"sub1","placeholder":"직종을 적어 주세요 (예: 간호사)","rows":1,"single_line":true}},{"t":"없음"}]}],"fieldIds":["t5b3__years","t5b3__staff","t5b3__staff__sub1"]},{"id":"t5q1","no":"1","text":"전담 보건의료 인력(간호사 등) 배치 여부와, 배치·유지의 가장 큰 장애는 무엇입니까?","type":"text","rows":4,"fieldIds":["t5q1"]},{"id":"t5q2","no":"2","text":"보유 장비(체온계·혈압계·검이경 등) 중 실제로 쓰는 것과, 의료법상 제약 때문에 못 쓰는 것은 무엇입니까?","type":"text","rows":4,"fieldIds":["t5q2"]},{"id":"t5q3","no":"3","text":"사업 초기 개발한 건강 스크리닝 문진표를 지금 어느 정도 활용합니까? 활용 수준(거의 안 씀/일부 축소/적극 활용)과 그 이유를 적어 주십시오.","type":"compound","fields":[{"id":"level","kind":"single","label":"활용 수준","options":[{"t":"거의 안 씀"},{"t":"일부 축소"},{"t":"적극 활용"}]},{"id":"reason","kind":"text","label":"그 이유","rows":3,"placeholder":"이유를 적어 주세요"}],"fieldIds":["t5q3__level","t5q3__reason"]},{"id":"t5q4","no":"4","text":"문진 결과를 실제 연결로 이어붙일 때 가장 자주 막히는 지점은 무엇입니까? (협약·재원·동행 인력·야간 진료)","type":"text","rows":4,"fieldIds":["t5q4"]},{"id":"t5q5","no":"5","text":"현행 특화사업비 편성 구조(직접 의료비 대 운영비·인건비 비중)에서 개선이 필요한 부분과, 가능하면 편성 비율을 적어 주십시오.","type":"text","rows":4,"fieldIds":["t5q5"]},{"id":"t5q6","no":"6","text":"공통 10항목 필요도·충족도 (4점 척도)","type":"dual_scale","items":[{"id":"i1","label":"1. 상비약·구급키트 등 즉시 물품"},{"id":"i2","label":"2. 위생용품(생리대·칫솔 등)"},{"id":"i3","label":"3. 식사·영양 지원"},{"id":"i4","label":"4. 병원 동행"},{"id":"i5","label":"5. 진료비·검사비 지원"},{"id":"i6","label":"6. 치과 진료"},{"id":"i7","label":"7. 안과·안경"},{"id":"i8","label":"8. 마음건강 상담"},{"id":"i9","label":"9. 여성건강(생리통·산부인과)"},{"id":"i10","label":"10. 건강검진·예방접종"}],"scaleA":[{"v":"1","t":"1","full":"전혀 필요 없음"},{"v":"2","t":"2","full":"별로 필요 없음"},{"v":"3","t":"3","full":"다소 필요함"},{"v":"4","t":"4","full":"매우 필요함"}],"scaleB":[{"v":"1","t":"1","full":"전혀 충족되지 않음"},{"v":"2","t":"2","full":"별로 충족되지 않음"},{"v":"3","t":"3","full":"다소 충족됨"},{"v":"4","t":"4","full":"매우 충족됨"}],"hint":"각 4점 척도입니다. 응답하지 않으려는 항목은 비워 두어도 됩니다.","fieldIds":["t5q6__i1__need","t5q6__i1__sat","t5q6__i2__need","t5q6__i2__sat","t5q6__i3__need","t5q6__i3__sat","t5q6__i4__need","t5q6__i4__sat","t5q6__i5__need","t5q6__i5__sat","t5q6__i6__need","t5q6__i6__sat","t5q6__i7__need","t5q6__i7__sat","t5q6__i8__need","t5q6__i8__sat","t5q6__i9__need","t5q6__i9__sat","t5q6__i10__need","t5q6__i10__sat"]},{"id":"t5q7","no":"7","text":"2027년 이후 건강특화형 이동형쉼터가 실효성을 확보하려면 가장 시급한 방향 2개","type":"multi","max":2,"options":[{"t":"① 플랫폼 전환"},{"t":"② 전담 인력 배치 기준 명문화"},{"t":"③ 대상 확대"},{"t":"④ 공통 표준 문진·매뉴얼 보급"},{"t":"⑤ 그 밖","other":true}],"fieldIds":["t5q7","t5q7__other"]},{"id":"t5q8","no":"8","text":"귀 기관에서 성과를 어떤 기록으로 남기고 있습니까? 그 기록으로 예산을 방어할 수 있습니까?","type":"text","rows":4,"fieldIds":["t5q8"]},{"id":"t5q9","no":"9","text":"중앙부처·지자체에 공동으로 건의하고 싶은 핵심 사항","type":"text","rows":4,"fieldIds":["t5q9"]},{"id":"t5q10","no":"10","text":"건강특화 사업이 기존 이용자 관리 외에, 신규 위기청소년 발견 경로로 어떻게 작동하고 있습니까? 발견 실적을 따로 기록·관리합니까?","type":"text","rows":4,"fieldIds":["t5q10"]},{"id":"t5q11","no":"11","text":"거점(차량·부스)과 패트롤(순회·거리상담), SNS·학교 접점 가운데 어느 경로에서 발견과 연결 전환이 가장 잘 됩니까? 경로별 차이를 기록하십니까?","type":"compound","hint":"경로별로 표시 — 발견이 많은 경로 / 연결까지 가는 비율이 높은 경로 / 기록 방식","fields":[{"id":"found","kind":"single","label":"발견이 많은 경로","options":[{"t":"거점(차량·부스)"},{"t":"패트롤(순회·거리상담)"},{"t":"SNS"},{"t":"학교"},{"t":"비슷하다"},{"t":"잘 모르겠음"}]},{"id":"connect","kind":"single","label":"연결까지 가는 비율이 높은 경로","options":[{"t":"거점(차량·부스)"},{"t":"패트롤(순회·거리상담)"},{"t":"SNS"},{"t":"학교"},{"t":"비슷하다"},{"t":"잘 모르겠음"}]},{"id":"record","kind":"text","label":"경로별 차이 기록 방식","rows":3,"placeholder":"기록 방식 또는 기록하지 않는다면 그 이유"}],"fieldIds":["t5q11__found","t5q11__connect","t5q11__record"]},{"id":"t5q12","no":"12","text":"발굴 7단계(접촉→체크 참여→위험 신호→2차 확인→연결 동의·의뢰→도착→유지) 가운데 귀 기관에서 가장 약한 단계는 어디이며, 그 단계를 기록·관리하는 방법은 무엇입니까?","type":"compound","hint":"가장 약한 단계를 고른 뒤 그 단계의 기록 방법을 반드시 함께 적어 주십시오(고르기만 하면 근거가 남지 않습니다).","fields":[{"id":"weak","kind":"single","label":"가장 약한 단계","options":[{"t":"1 접촉"},{"t":"2 체크 참여"},{"t":"3 위험 신호"},{"t":"4 2차 확인"},{"t":"5 연결 동의·의뢰"},{"t":"6 도착"},{"t":"7 유지"}]},{"id":"next","kind":"single","label":"그다음 단계","options":[{"t":"1 접촉"},{"t":"2 체크 참여"},{"t":"3 위험 신호"},{"t":"4 2차 확인"},{"t":"5 연결 동의·의뢰"},{"t":"6 도착"},{"t":"7 유지"},{"t":"없음"}]},{"id":"how","kind":"text","label":"그 단계의 기록·관리 방법","rows":3,"placeholder":"기록·관리하는 방법을 적어 주세요"}],"fieldIds":["t5q12__weak","t5q12__next","t5q12__how"]},{"id":"t5q13","no":"13","text":"1차 익명(이름 없이·번호만) 문진과 2차 동의 기반 문진을 나눠 운영합니까? 운영한다면 무엇이 달라졌습니까(거부감·2차 전환)?","type":"single","options":[{"t":"① 나눠 운영한다","sub":{"kind":"text","id":"sub1","placeholder":"달라진 점(거부감·2차 전환)을 적어 주세요","rows":2}},{"t":"② 나누지 않는다","sub":{"kind":"text","id":"sub2","placeholder":"이유를 적어 주세요","rows":2}},{"t":"③ 번호를 중복 확인에 쓰고 있다"}],"fieldIds":["t5q13","t5q13__sub1","t5q13__sub2"]},{"id":"t5q14","no":"14","text":"거점과 패트롤을 함께 운영할 때 필요한 인력·예산·협약 조건은 무엇입니까? 한쪽만 운영할 때와 비교해 무엇이 달라졌습니까?","type":"text","rows":4,"fieldIds":["t5q14"]},{"id":"t5m1","no":"1","text":"포텐이 제안하는 트랙 A(1분 체크)와 트랙 B(의뢰용 심층) 구조를 보면, 귀 기관에서 바로 쓸 수 있겠습니까? 어느 부분이 맞지 않습니까?","type":"text","rows":4,"fieldIds":["t5m1"]},{"id":"t5m2","no":"2","text":"실무 매뉴얼 초안을 보시고, 비의료인이 넘어설 수 있는 지점을 짚어 주십시오.","type":"text","rows":4,"fieldIds":["t5m2"]},{"id":"t5m3","no":"3","text":"전담 인력이 없다는 전제에서, 지역 의료기관 협약을 실제로 맺는 방법은 무엇입니까? 실제 사례가 있습니까?","type":"text","rows":4,"fieldIds":["t5m3"]},{"id":"t5m4","no":"4","text":"3개 기관이 공동으로 요구할 수 있는 한 가지를 고른다면 무엇입니까?","type":"text","rows":4,"fieldIds":["t5m4"]},{"id":"t5m5","no":"5","text":"7단계 전환율을 기관 성과 지표로 쓰려면 무엇이 필요합니까? (단계 정의, 기록 주체, 분모, 보고 양식)","type":"text","rows":4,"fieldIds":["t5m5"]},{"id":"t5m6","no":"6","text":"패트롤 결합의 효과를 어떻게 확인할 수 있다고 보십니까? 확인이 어렵다면 무엇 때문에 어렵습니까?","type":"text","rows":4,"fieldIds":["t5m6"]}],"steps":[{"kind":"intro","title":"시작 안내"},{"kind":"questions","title":"5-1. 기본 정보 (3문항)","ids":["t5b1","t5b2","t5b3"]},{"kind":"questions","title":"5-2. 서면 질의 (14문항)","sub":"1~7번","ids":["t5q1","t5q2","t5q3","t5q4","t5q5","t5q6","t5q7"]},{"kind":"questions","title":"5-2. 서면 질의 (14문항)","sub":"8~14번","ids":["t5q8","t5q9","t5q10","t5q11","t5q12","t5q13","t5q14"],"note":"※ 11~14번은 이번 판본에서 새로 넣은 문항이다. 11번은 경로별 전환 차이(축 ①), 12번은 7단계 가운데 약한 단계와 실적 관리(축 ②), 13번은 1차 익명·2차 동의 분리 운영 경험(축 ③), 14번은 거점+패트롤 병행의 인력·예산·협약 조건이다. 12번은 ‘가장 약한 단계’를 고른 뒤 그 단계의 기록 방법을 반드시 함께 적게 한다(고르기만 하면 근거가 남지 않는다)."},{"kind":"questions","title":"5-3. 유선·화상 보완 질문 (6문항)","sub":"1~6번 · 인터뷰어가 묻고 기록합니다","ids":["t5m1","t5m2","t5m3","t5m4","t5m5","t5m6"],"note":"※ 5·6번은 6장(의료 검수)의 6-2 5번과 짝을 이룬다. 기관은 ‘지표로 쓸 수 있는지’를, 의료 검수는 ‘의뢰 기준이 안전한지’를 본다. 두 답이 어긋나면 지표 정의를 다시 잡는다."},{"kind":"review"}],"footerNote":"원문: 2026년 건강특화 연구 — 6종 설문지·면접 가이드·의료 검수지 (v4 방향 반영판) · 5장","columns":[{"id":"t5b1__type","label":"1. 기관 유형·운영 형태 — 기관 유형·운영 형태"},{"id":"t5b1__type__other","label":"1. 기관 유형·운영 형태 — 기관 유형·운영 형태 (그 밖)"},{"id":"t5b1__region","label":"1. 기관 유형·운영 형태 — 소재 권역"},{"id":"t5b2","label":"2. 응답자 지위"},{"id":"t5b2__other","label":"2. 응답자 지위 (그 밖)"},{"id":"t5b3__years","label":"3. 건강특화사업 수행 연차 — 약 ( )년"},{"id":"t5b3__staff","label":"3. 건강특화사업 수행 연차 — 전담 보건의료 인력"},{"id":"t5b3__staff__sub1","label":"3. 건강특화사업 수행 연차 — 전담 보건의료 인력 — 있음"},{"id":"t5q1","label":"1. 전담 보건의료 인력(간호사 등) 배치 여부와, 배치·유지의 가장 큰 장애는 무엇입니까?"},{"id":"t5q2","label":"2. 보유 장비(체온계·혈압계·검이경 등) 중 실제로 쓰는 것과, 의료법상 제약 때문에 못 쓰는 것은 무엇입니까?"},{"id":"t5q3__level","label":"3. 사업 초기 개발한 건강 스크리닝 문진표를 지금 어느 정도 활용합니까? 활용 수준(거의 안 씀/일부 축소/적극 활용)과 그 이유를 적어 주십시오. — 활용 수준"},{"id":"t5q3__reason","label":"3. 사업 초기 개발한 건강 스크리닝 문진표를 지금 어느 정도 활용합니까? 활용 수준(거의 안 씀/일부 축소/적극 활용)과 그 이유를 적어 주십시오. — 그 이유"},{"id":"t5q4","label":"4. 문진 결과를 실제 연결로 이어붙일 때 가장 자주 막히는 지점은 무엇입니까? (협약·재원·동행 인력·야간 진료)"},{"id":"t5q5","label":"5. 현행 특화사업비 편성 구조(직접 의료비 대 운영비·인건비 비중)에서 개선이 필요한 부분과, 가능하면 편성 비율을 적어 주십시오."},{"id":"t5q6__i1__need","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 1. 상비약·구급키트 등 즉시 물품 (필요도)"},{"id":"t5q6__i1__sat","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 1. 상비약·구급키트 등 즉시 물품 (충족도)"},{"id":"t5q6__i2__need","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 2. 위생용품(생리대·칫솔 등) (필요도)"},{"id":"t5q6__i2__sat","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 2. 위생용품(생리대·칫솔 등) (충족도)"},{"id":"t5q6__i3__need","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 3. 식사·영양 지원 (필요도)"},{"id":"t5q6__i3__sat","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 3. 식사·영양 지원 (충족도)"},{"id":"t5q6__i4__need","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 4. 병원 동행 (필요도)"},{"id":"t5q6__i4__sat","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 4. 병원 동행 (충족도)"},{"id":"t5q6__i5__need","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 5. 진료비·검사비 지원 (필요도)"},{"id":"t5q6__i5__sat","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 5. 진료비·검사비 지원 (충족도)"},{"id":"t5q6__i6__need","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 6. 치과 진료 (필요도)"},{"id":"t5q6__i6__sat","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 6. 치과 진료 (충족도)"},{"id":"t5q6__i7__need","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 7. 안과·안경 (필요도)"},{"id":"t5q6__i7__sat","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 7. 안과·안경 (충족도)"},{"id":"t5q6__i8__need","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 8. 마음건강 상담 (필요도)"},{"id":"t5q6__i8__sat","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 8. 마음건강 상담 (충족도)"},{"id":"t5q6__i9__need","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 9. 여성건강(생리통·산부인과) (필요도)"},{"id":"t5q6__i9__sat","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 9. 여성건강(생리통·산부인과) (충족도)"},{"id":"t5q6__i10__need","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 10. 건강검진·예방접종 (필요도)"},{"id":"t5q6__i10__sat","label":"6. 공통 10항목 필요도·충족도 (4점 척도) · 10. 건강검진·예방접종 (충족도)"},{"id":"t5q7","label":"7. 2027년 이후 건강특화형 이동형쉼터가 실효성을 확보하려면 가장 시급한 방향 2개"},{"id":"t5q7__other","label":"7. 2027년 이후 건강특화형 이동형쉼터가 실효성을 확보하려면 가장 시급한 방향 2개 (그 밖)"},{"id":"t5q8","label":"8. 귀 기관에서 성과를 어떤 기록으로 남기고 있습니까? 그 기록으로 예산을 방어할 수 있습니까?"},{"id":"t5q9","label":"9. 중앙부처·지자체에 공동으로 건의하고 싶은 핵심 사항"},{"id":"t5q10","label":"10. 건강특화 사업이 기존 이용자 관리 외에, 신규 위기청소년 발견 경로로 어떻게 작동하고 있습니까? 발견 실적을 따로 기록·관리합니까?"},{"id":"t5q11__found","label":"11. 거점(차량·부스)과 패트롤(순회·거리상담), SNS·학교 접점 가운데 어느 경로에서 발견과 연결 전환이 가장 잘 됩니까? 경로별 차이를 기록하십니까? — 발견이 많은 경로"},{"id":"t5q11__connect","label":"11. 거점(차량·부스)과 패트롤(순회·거리상담), SNS·학교 접점 가운데 어느 경로에서 발견과 연결 전환이 가장 잘 됩니까? 경로별 차이를 기록하십니까? — 연결까지 가는 비율이 높은 경로"},{"id":"t5q11__record","label":"11. 거점(차량·부스)과 패트롤(순회·거리상담), SNS·학교 접점 가운데 어느 경로에서 발견과 연결 전환이 가장 잘 됩니까? 경로별 차이를 기록하십니까? — 경로별 차이 기록 방식"},{"id":"t5q12__weak","label":"12. 발굴 7단계(접촉→체크 참여→위험 신호→2차 확인→연결 동의·의뢰→도착→유지) 가운데 귀 기관에서 가장 약한 단계는 어디이며, 그 단계를 기록·관리하는 방법은 무엇입니까? — 가장 약한 단계"},{"id":"t5q12__next","label":"12. 발굴 7단계(접촉→체크 참여→위험 신호→2차 확인→연결 동의·의뢰→도착→유지) 가운데 귀 기관에서 가장 약한 단계는 어디이며, 그 단계를 기록·관리하는 방법은 무엇입니까? — 그다음 단계"},{"id":"t5q12__how","label":"12. 발굴 7단계(접촉→체크 참여→위험 신호→2차 확인→연결 동의·의뢰→도착→유지) 가운데 귀 기관에서 가장 약한 단계는 어디이며, 그 단계를 기록·관리하는 방법은 무엇입니까? — 그 단계의 기록·관리 방법"},{"id":"t5q13","label":"13. 1차 익명(이름 없이·번호만) 문진과 2차 동의 기반 문진을 나눠 운영합니까? 운영한다면 무엇이 달라졌습니까(거부감·2차 전환)?"},{"id":"t5q13__sub1","label":"13. 1차 익명(이름 없이·번호만) 문진과 2차 동의 기반 문진을 나눠 운영합니까? 운영한다면 무엇이 달라졌습니까(거부감·2차 전환)? — ① 나눠 운영한다"},{"id":"t5q13__sub2","label":"13. 1차 익명(이름 없이·번호만) 문진과 2차 동의 기반 문진을 나눠 운영합니까? 운영한다면 무엇이 달라졌습니까(거부감·2차 전환)? — ② 나누지 않는다"},{"id":"t5q14","label":"14. 거점과 패트롤을 함께 운영할 때 필요한 인력·예산·협약 조건은 무엇입니까? 한쪽만 운영할 때와 비교해 무엇이 달라졌습니까?"},{"id":"t5m1","label":"1. 포텐이 제안하는 트랙 A(1분 체크)와 트랙 B(의뢰용 심층) 구조를 보면, 귀 기관에서 바로 쓸 수 있겠습니까? 어느 부분이 맞지 않습니까?"},{"id":"t5m2","label":"2. 실무 매뉴얼 초안을 보시고, 비의료인이 넘어설 수 있는 지점을 짚어 주십시오."},{"id":"t5m3","label":"3. 전담 인력이 없다는 전제에서, 지역 의료기관 협약을 실제로 맺는 방법은 무엇입니까? 실제 사례가 있습니까?"},{"id":"t5m4","label":"4. 3개 기관이 공동으로 요구할 수 있는 한 가지를 고른다면 무엇입니까?"},{"id":"t5m5","label":"5. 7단계 전환율을 기관 성과 지표로 쓰려면 무엇이 필요합니까? (단계 정의, 기록 주체, 분모, 보고 양식)"},{"id":"t5m6","label":"6. 패트롤 결합의 효과를 어떻게 확인할 수 있다고 보십니까? 확인이 어렵다면 무엇 때문에 어렵습니까?"}],"fieldCount":55,"questionCount":23},{"id":6,"badge":"⑥","theme":"med","cardTitle":"검수용 — 의료 (보건의료 자문·검수위원)","cardSub":"기본 5 + 평정 10영역 + 의견 8 + 점검 20 · 서면 70분","cardWho":"의사·간호사·약사 등 보건의료 자문·검수위원 2명","cardMethod":"자료 일괄 송부 뒤 서면, 필요 시 자문회의","title":"검수용 — 의료(보건의료 자문·검수위원)","subtitle":"요청 문안 + 기본 정보 5문항 + 평정표 10영역 + 서면 의견 8문항 + 검증 체크리스트 20항목 · 서면 70분","sheetTab":"6_의료검수","introHtml":"<div class='intro-block'><p><b>대상<\/b> — 의사·간호사·약사 등 보건의료 전문가 2명. 소아청소년과·응급의학·정신건강의학과·산부인과·지역보건 중 한 분야 이상의 임상 경험이 있고, 아동·청소년 대상 사업이나 학교 밖 청소년 지원에 자문한 경험이 있는 분을 권한다.<\/p><p><b>방법<\/b> — 자료 일괄 송부 후 서면 평정(70분), 필요하면 자문회의 1회.<\/p><p><b>자료<\/b> — ①이 문서(1~5장) ②트랙 A 체크카드·트랙 B 심층 문진(수정판) ③실무 매뉴얼 수정판과 비의료인 경계 수정 15건 ④비식별 면접 요약.<\/p><p class='src-note'>※ 이 검수는 v4 원안의 검증단(청소년학·사회복지 + 보건의료 공통 평정)을 보건의료 전용으로 다시 짠 것이다. 연구 설계 전반의 타당성은 연구책임자와 청소년학·사회복지 자문이 보고, 이 검수는 ‘의료적으로 안전한가’에만 답한다. 의료 판단이 필요한 지점에서 연구진이 대신 결론을 내리지 않는다.<\/p><\/div><div class=\"quote-box\"><h3>6-0. 요청 문안<\/h3><ul><li>“안녕하십니까. 의정부시일시청소년쉼터(이동형) ‘포텐’ 연구책임자(소장)입니다. 저희는 2012년부터 건강특화형 이동형쉼터로 거리·가정 밖 청소년의 건강을 지원해 왔습니다. 2018년에 개발한 문진표가 현장에서 충분히 쓰이지 못한 원인을 정리하고, 2027년부터 쓸 도구와 절차를 확정하려 합니다. 이번 검수는 의료적 안전성에 집중해 주시면 감사하겠습니다. 다섯 가지만 봐 주십시오. ①비의료인 실무자가 넘어설 수 있는 행위 경계(상비약 제공과 복약지도, 상처 처치, 체온·혈압 측정과 판단, 응급피임 안내 등 15건) ②응급·위기 상황 대응 절차(고열·경련, 약물 중독, 자해) ③두 가지 문진 도구(1분 체크카드·의뢰용 심층 문진)의 선별 적절성 ④만 9~14세의 동의·보호와 비밀보장 한계의 의료윤리적 적정성 ⑤발굴 단계 가운데 ‘위험 신호 확인 → 2차 확인 → 의료기관 도착’의 의뢰 기준이 안전한지. 기관명·청소년 개인정보는 보내드리지 않았고, 응답자 성함은 보고서에 쓰지 않습니다. 소정의 자문비를 준비하였습니다.”<\/li><\/ul><\/div><p class=\"src-note\">※ 요청 문안에 실명을 넣지 않고 ‘연구책임자(소장)’으로 적는다. 기관명은 의정부시일시청소년쉼터(이동형) ‘포텐’으로 정확히 쓴다. 의료 검수에는 청소년·실무자의 실명과 기관명을 제공하지 않는다(비식별 요약만 보낸다).<\/p><div class=\"notice\"><h3>개인정보 보호 안내<\/h3><ul><li><b>블라인드 유지<\/b> — 검수자에게 기관명·청소년 실명·응답자 실명을 보내지 않습니다. 응답자 성함은 보고서에 쓰지 않습니다(응답자 이름을 받지 않습니다).<\/li><li><b>역할<\/b> — 이 검수는 ‘의료적 안전성’만 봅니다. 연구 설계·문항 수·일정은 연구책임자와 청소년학·사회복지 자문의 몫입니다.<\/li><li><b>보관·파기<\/b> — “응답은 연구 목적으로만 사용하고, 연구 종료 후 정한 기간 보관 뒤 파기합니다. 통계는 이름 없이 정리됩니다.”<\/li><li><b>자문비<\/b> — 검수·자문비는 지급 신청서로 분리하고, 의견서 안에 계좌·주민등록번호를 넣지 않습니다.<\/li><\/ul><\/div><details class=\"fold\"><summary>6-5. 검수 진행과 결과 처리<\/summary><div class=\"fold-body\"><p><b>블라인드 유지<\/b> — 검수자에게 기관명·청소년 실명·응답자 실명을 보내지 않는다. 면접 요약은 비식별본으로 보내고, 사례의 시간·장소가 드러나는 부분은 미리 지운다.<\/p><p><b>역할 구분<\/b> — 이 검수는 ‘의료적 안전성’만 본다. 연구 설계·문항 수·일정은 연구책임자와 청소년학·사회복지 자문의 몫이다. 두 판단이 충돌하면 연구책임자가 조정하고, 조정 결과를 검수자에게 회신한다.<\/p><p><b>결과 처리<\/b> — 3점 이하 영역은 ‘수정 요구’로 확정하고, 수정 전에는 2027년 시행을 확정하지 않는다. 반영하지 않은 의견은 반영하지 않은 이유를 함께 적는다.<\/p><p><b>후속 자문<\/b> — 매뉴얼 확정 전 의학·응급 자문 1인, 법률 자문 1인, 약무 자문 1인(선택)의 관문을 둔다. 이 검수자가 그 역할을 겸할 수 있는지 먼저 확인하고, 겸할 수 없으면 별도 위촉한다.<\/p><p><b>자문비<\/b> — 검수·자문비는 지급 신청서로 분리하고, 의견서 안에 계좌·주민등록번호를 넣지 않는다.<\/p><\/div><\/details>","questions":[{"id":"t6b1","no":"1","text":"전문 분야","type":"single","options":[{"t":"의사"},{"t":"간호사"},{"t":"약사"},{"t":"그 밖","other":true}],"fieldIds":["t6b1","t6b1__other"]},{"id":"t6b2","no":"2","text":"전문과·세부 전문","type":"single","options":[{"t":"소아청소년과"},{"t":"응급의학과"},{"t":"정신건강의학과"},{"t":"산부인과"},{"t":"가정의학과"},{"t":"지역보건"},{"t":"그 밖","other":true}],"fieldIds":["t6b2","t6b2__other"]},{"id":"t6b3","no":"3","text":"임상·보건 경력","type":"number","unit":"년","prefix":"약","placeholder":"예: 12","fieldIds":["t6b3"]},{"id":"t6b4","no":"4","text":"아동·청소년 대상 진료·사업 자문 경험","type":"single","options":[{"t":"있음","sub":{"kind":"text","id":"sub1","placeholder":"형태를 적어 주세요 (예: 학교 밖 청소년 지원 자문)","rows":2}},{"t":"없음"}],"fieldIds":["t6b4","t6b4__sub1"]},{"id":"t6b5","no":"5","text":"검수 가능 영역 (복수)","type":"multi","options":[{"t":"① 비의료인 행위 경계"},{"t":"② 응급·위기 SOP"},{"t":"③ 선별 도구(문진)"},{"t":"④ 아동 동의·보호"},{"t":"⑤ 의료기관 연계 체계"},{"t":"⑥ 의료법·약사법 해석(가능 범위 내)"}],"fieldIds":["t6b5"]},{"id":"t6q1","no":"6-2","text":"평정표 (10영역 × 5점 + 근거 한 줄)","type":"rating10","areas":[{"id":"a1","title":"상비약 제공과 복약지도 경계","desc":"상비의약품 ‘제공·전달’과 ‘복약지도’가 구분되어 있는가. 청소년지도사가 복용 여부를 확인하고 이상반응 시 연계하는 절차가 약사법상 문제없는가. 알레르기·복용 중 약물 확인 절차가 있는가"},{"id":"a2","title":"상처·드레싱 처치 범위","desc":"표재성 찰과상·경미 열상에 한정한 범위가 의학적으로 타당한가. 봉합이 필요한 열상·이물·화농성 병변을 즉시 연계하도록 한 기준이 충분한가. 소독·드레싱 키트 구성이 적절한가"},{"id":"a3","title":"활력징후 측정과 판단 경계","desc":"체온·혈압을 ‘기록·전달 목적’으로만 측정하고 수치 판단은 의료기관이 한다는 문구가 실제 현장에서 지켜질 수 있는가. 측정 자체가 금지되는 항목은 없는가"},{"id":"a4","title":"응급피임·임신 확인·성건강 안내 경계","desc":"성관계 시점 확인, 응급피임 상담·안내, 처방은 의료기관이라는 구분이 타당한가. 임신테스트기 사용 안내와 양성·불확실 시 연계 절차가 안전한가. 72시간·120시간 기준 서술이 정확한가"},{"id":"a5","title":"응급·위기 SOP — 고열·경련·약물중독","desc":"고열과 경련, 급성 약물 중독이 분리되어 각각의 금지 행위(경련 시 입에 아무것도 넣지 않기, 중독 시 물질 확인·해독)가 명시되어 있는가. 지혈대 서술이 실행 가능한가. 119 신고 기준이 명확한가"},{"id":"a6","title":"자해·자살 위험 대응과 2차 확인","desc":"1차 체크의 위험 문항이 선별로만 쓰이고 2차 안전평가와 분리되어 있는가. 자해·자살 신호 확인 시 즉시 연계 기준(시간·기관)과 혼자 두지 않기 원칙이 적절한가. 저연령(9~12세)에게 직접 묻지 않는 설계가 안전한가"},{"id":"a7","title":"트랙 A(1분 체크) 의학적 선별 적절성","desc":"1분 내외·18문항 안팎의 분량으로 의미 있는 건강 이상과 위험을 선별할 수 있는가. 반드시 들어가야 할 문항과 반드시 빠져야 할 문항은 무엇인가. 민감도·특이도를 논할 수 없는 규모라는 한계를 어떻게 서술해야 하는가"},{"id":"a8","title":"트랙 B(의뢰용 심층 문진) 충분성","desc":"의료기관이 실제로 필요로 하는 최소 정보(주호소, 기간, 알레르기, 복용 중 약물, 과거 진료, 보호자 동의 여부)가 담겼는가. 의뢰서만으로 진료 준비가 가능한가. 과잉 수집은 없는가"},{"id":"a9","title":"만 9~14세 동의·보호·비밀보장","desc":"개인정보 동의·의료행위 동의·성건강 상담의 기준이 사안별로 분리되어 있는가. 보호자 연락 불가 시 본인 동의와 비식별 진행, 위기 시 보호체계 연계 원칙이 의료윤리적으로 적정한가. 비밀보장 한계 고지가 이해 가능한 수준인가"},{"id":"a10","title":"의뢰 기준·연계 체계·인력 역량","desc":"‘위험 신호 → 2차 확인 → 의뢰 → 도착’의 각 단계에 의학적 최소 기준(누가, 언제, 무엇을 확인하면 넘긴다)이 있는가. 야간·주말 연계 창구가 실제로 작동하는가. 전담 보건인력 없이 이 절차를 수행할 역량이 있는가"}],"hint":"영역마다 1~5점을 매기고, 점수 옆에 근거를 한 줄 적습니다. 3점 이하인 영역은 수정 요구로 봅니다. 답하기 어려운 영역(전문 밖)은 ‘해당 없음’으로 표시하고 이유를 적습니다.","fieldIds":["t6q1__a1__score","t6q1__a1__reason","t6q1__a2__score","t6q1__a2__reason","t6q1__a3__score","t6q1__a3__reason","t6q1__a4__score","t6q1__a4__reason","t6q1__a5__score","t6q1__a5__reason","t6q1__a6__score","t6q1__a6__reason","t6q1__a7__score","t6q1__a7__reason","t6q1__a8__score","t6q1__a8__reason","t6q1__a9__score","t6q1__a9__reason","t6q1__a10__score","t6q1__a10__reason"]},{"id":"t6m1","no":"1","text":"이 설계에서 의료 사고 위험이 가장 큰 지점 하나를 고르면 어디이며, 그 이유는 무엇입니까?","type":"text","rows":4,"fieldIds":["t6m1"]},{"id":"t6m2","no":"2","text":"매뉴얼에서 ‘비의료인이 해서는 안 되는’ 표현·절차를 지목해 주십시오. 가능하면 수정 문안까지 적어 주십시오(복약 지도, 활력징후, 드레싱, 응급피임, 진단명 표기 등).","type":"text","rows":4,"fieldIds":["t6m2"]},{"id":"t6m3","no":"3","text":"상비약 목록·용량·제공 기준에서 반드시 정해야 할 것과, 청소년 현장에서 빼야 할 약품이 있다면 무엇입니까?","type":"text","rows":4,"fieldIds":["t6m3"]},{"id":"t6m4","no":"4","text":"응급·위기 SOP(고열·경련, 약물 중독, 자해)에서 의학적으로 고쳐야 할 부분을 구체적으로 적어 주십시오. 현장 실무자가 판단 없이 따라 할 수 있는 문장으로 부탁드립니다.","type":"text","rows":4,"fieldIds":["t6m4"]},{"id":"t6m5","no":"5","text":"트랙 A(1분 체크)에서 의학적으로 반드시 들어가야 할 문항과 반드시 빠져야 할 문항은 무엇입니까? 저연령(9~12세)과 13세 이상을 나눠 주시면 더 좋습니다.","type":"text","rows":4,"fieldIds":["t6m5"]},{"id":"t6m6","no":"6","text":"트랙 B로 의뢰할 때 의료기관이 실제로 필요로 하는 최소 정보는 무엇입니까? 지금 문진에 빠진 항목이 있다면 지목해 주십시오.","type":"text","rows":4,"fieldIds":["t6m6"]},{"id":"t6m7","no":"7","text":"만 9~14세의 동의·보호 절차에서 반드시 보완해야 할 것은 무엇입니까? (보호자 연락 불가, 응급 시 예외, 신고 의무의 발동 요건 포함)","type":"text","rows":4,"fieldIds":["t6m7"]},{"id":"t6m8","no":"8","text":"‘위험 신호 → 2차 확인 → 의료기관 도착’의 의뢰 기준에서, 2차 확인의 의학적 최소 기준(누가, 언제, 무엇을 확인하면 넘긴다)과 도착까지 허용할 수 있는 시간 기준을 제안해 주십시오.","type":"text","rows":4,"fieldIds":["t6m8"]},{"id":"t6c1","no":"6-4","text":"검증 체크리스트 (예/아니오 20항목)","type":"checklist20","items":[{"id":"c1","text":"상비의약품 ‘제공·전달’과 ‘복약지도’가 문서에서 구분되어 있는가"},{"id":"c2","text":"활력징후 수치의 판단 주체가 의료기관으로 명시되어 있는가"},{"id":"c3","text":"드레싱 적용 범위와 금지 대상(봉합 필요·이물·화농)이 명시되어 있는가"},{"id":"c4","text":"응급피임·임신 확인의 판단 주체가 의료인·약사로 되어 있는가"},{"id":"c5","text":"실무자 기록에 진단명을 쓰지 않도록 표현이 통일되어 있는가"},{"id":"c6","text":"고열·경련 SOP에 금지 행위(경련 시 입에 아무것도 넣지 않기 등)가 있는가"},{"id":"c7","text":"약물 중독 SOP가 고열·경련과 분리되어 있는가"},{"id":"c8","text":"자해·자살 위험 시 즉시 연계 기준(시간·기관)이 문서화되어 있는가"},{"id":"c9","text":"야간·주말 연계 창구(119·응급실·위기상담전화·해바라기센터 등)가 한 장으로 정리되어 있는가"},{"id":"c10","text":"트랙 A가 1분 안에 작성 가능한 분량인가"},{"id":"c11","text":"트랙 A의 저연령(9~12세)판에 자살·자해를 직접 묻는 문항이 없는가"},{"id":"c12","text":"트랙 A의 위험 문항이 1차 선별로만 쓰이고 2차 안전평가와 분리되어 있는가"},{"id":"c13","text":"트랙 B가 의뢰에 필요한 최소 정보만 담고 있는가"},{"id":"c14","text":"트랙 B에 알레르기·복용 중 약물 확인 항목이 있는가"},{"id":"c15","text":"만 9~14세 동의 절차가 사안별(개인정보·의료행위·성건강 상담)로 분리되어 있는가"},{"id":"c16","text":"보호자 연락 불가 시의 절차와 근거가 문서화되어 있는가"},{"id":"c17","text":"비밀보장 한계가 체크·설문 시작 전에 고지되는가"},{"id":"c18","text":"건강정보(민감정보)의 분리 보관과 접근 권한 제한이 정해져 있는가"},{"id":"c19","text":"2차 확인의 최소 기준(누가·언제·무엇을)이 문서화되어 있는가"},{"id":"c20","text":"의료 자문 없이 확정해서는 안 되는 문구가 표시되어 있는가"}],"hint":"‘아니오’가 하나라도 나온 항목은 2027년 시행 전에 고친다. 고칠 수 없는 항목은 ‘시행하지 않는다’로 결정하고 그 이유를 보고서에 적는다.","fieldIds":["t6c1__c1","t6c1__c2","t6c1__c3","t6c1__c4","t6c1__c5","t6c1__c6","t6c1__c7","t6c1__c8","t6c1__c9","t6c1__c10","t6c1__c11","t6c1__c12","t6c1__c13","t6c1__c14","t6c1__c15","t6c1__c16","t6c1__c17","t6c1__c18","t6c1__c19","t6c1__c20"]}],"steps":[{"kind":"intro","title":"시작 안내"},{"kind":"questions","title":"6-1. 기본 정보 (5문항)","ids":["t6b1","t6b2","t6b3","t6b4","t6b5"]},{"kind":"questions","title":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄)","sub":"1~10영역","ids":["t6q1"],"note":"※ 평정 기준 — 5점은 ‘이대로 현장에서 시행해도 의료적으로 안전하다’, 3점은 ‘문구·범위를 고치면 시행 가능하다’, 1~2점은 ‘지금 상태로 시행하면 위험하다’. 3점 이하에는 반드시 고칠 문구나 범위를 함께 적는다."},{"kind":"questions","title":"6-3. 서면 의견 (8문항)","sub":"1~4번","ids":["t6m1","t6m2","t6m3","t6m4"]},{"kind":"questions","title":"6-3. 서면 의견 (8문항)","sub":"5~8번","ids":["t6m5","t6m6","t6m7","t6m8"]},{"kind":"questions","title":"6-4. 검증 체크리스트 (20항목)","sub":"예 / 아니오","ids":["t6c1"],"note":"※ ‘아니오’가 하나라도 나온 항목은 2027년 시행 전에 고친다. 고칠 수 없는 항목은 ‘시행하지 않는다’로 결정하고 그 이유를 보고서에 적는다."},{"kind":"review"}],"footerNote":"원문: 2026년 건강특화 연구 — 6종 설문지·면접 가이드·의료 검수지 (v4 방향 반영판) · 6장","columns":[{"id":"t6b1","label":"1. 전문 분야"},{"id":"t6b1__other","label":"1. 전문 분야 (그 밖)"},{"id":"t6b2","label":"2. 전문과·세부 전문"},{"id":"t6b2__other","label":"2. 전문과·세부 전문 (그 밖)"},{"id":"t6b3","label":"3. 임상·보건 경력"},{"id":"t6b4","label":"4. 아동·청소년 대상 진료·사업 자문 경험"},{"id":"t6b4__sub1","label":"4. 아동·청소년 대상 진료·사업 자문 경험 — 있음"},{"id":"t6b5","label":"5. 검수 가능 영역 (복수)"},{"id":"t6q1__a1__score","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 상비약 제공과 복약지도 경계 — 점수"},{"id":"t6q1__a1__reason","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 상비약 제공과 복약지도 경계 — 근거"},{"id":"t6q1__a2__score","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 상처·드레싱 처치 범위 — 점수"},{"id":"t6q1__a2__reason","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 상처·드레싱 처치 범위 — 근거"},{"id":"t6q1__a3__score","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 활력징후 측정과 판단 경계 — 점수"},{"id":"t6q1__a3__reason","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 활력징후 측정과 판단 경계 — 근거"},{"id":"t6q1__a4__score","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 응급피임·임신 확인·성건강 안내 경계 — 점수"},{"id":"t6q1__a4__reason","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 응급피임·임신 확인·성건강 안내 경계 — 근거"},{"id":"t6q1__a5__score","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 응급·위기 SOP — 고열·경련·약물중독 — 점수"},{"id":"t6q1__a5__reason","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 응급·위기 SOP — 고열·경련·약물중독 — 근거"},{"id":"t6q1__a6__score","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 자해·자살 위험 대응과 2차 확인 — 점수"},{"id":"t6q1__a6__reason","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 자해·자살 위험 대응과 2차 확인 — 근거"},{"id":"t6q1__a7__score","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 트랙 A(1분 체크) 의학적 선별 적절성 — 점수"},{"id":"t6q1__a7__reason","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 트랙 A(1분 체크) 의학적 선별 적절성 — 근거"},{"id":"t6q1__a8__score","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 트랙 B(의뢰용 심층 문진) 충분성 — 점수"},{"id":"t6q1__a8__reason","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 트랙 B(의뢰용 심층 문진) 충분성 — 근거"},{"id":"t6q1__a9__score","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 만 9~14세 동의·보호·비밀보장 — 점수"},{"id":"t6q1__a9__reason","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 만 9~14세 동의·보호·비밀보장 — 근거"},{"id":"t6q1__a10__score","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 의뢰 기준·연계 체계·인력 역량 — 점수"},{"id":"t6q1__a10__reason","label":"6-2. 평정표 (10영역 × 5점 + 근거 한 줄) · 의뢰 기준·연계 체계·인력 역량 — 근거"},{"id":"t6m1","label":"1. 이 설계에서 의료 사고 위험이 가장 큰 지점 하나를 고르면 어디이며, 그 이유는 무엇입니까?"},{"id":"t6m2","label":"2. 매뉴얼에서 ‘비의료인이 해서는 안 되는’ 표현·절차를 지목해 주십시오. 가능하면 수정 문안까지 적어 주십시오(복약 지도, 활력징후, 드레싱, 응급피임, 진단명 표기 등)."},{"id":"t6m3","label":"3. 상비약 목록·용량·제공 기준에서 반드시 정해야 할 것과, 청소년 현장에서 빼야 할 약품이 있다면 무엇입니까?"},{"id":"t6m4","label":"4. 응급·위기 SOP(고열·경련, 약물 중독, 자해)에서 의학적으로 고쳐야 할 부분을 구체적으로 적어 주십시오. 현장 실무자가 판단 없이 따라 할 수 있는 문장으로 부탁드립니다."},{"id":"t6m5","label":"5. 트랙 A(1분 체크)에서 의학적으로 반드시 들어가야 할 문항과 반드시 빠져야 할 문항은 무엇입니까? 저연령(9~12세)과 13세 이상을 나눠 주시면 더 좋습니다."},{"id":"t6m6","label":"6. 트랙 B로 의뢰할 때 의료기관이 실제로 필요로 하는 최소 정보는 무엇입니까? 지금 문진에 빠진 항목이 있다면 지목해 주십시오."},{"id":"t6m7","label":"7. 만 9~14세의 동의·보호 절차에서 반드시 보완해야 할 것은 무엇입니까? (보호자 연락 불가, 응급 시 예외, 신고 의무의 발동 요건 포함)"},{"id":"t6m8","label":"8. ‘위험 신호 → 2차 확인 → 의료기관 도착’의 의뢰 기준에서, 2차 확인의 의학적 최소 기준(누가, 언제, 무엇을 확인하면 넘긴다)과 도착까지 허용할 수 있는 시간 기준을 제안해 주십시오."},{"id":"t6c1__c1","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 1. 상비의약품 ‘제공·전달’과 ‘복약지도’가 문서에서 구분되어 있는가"},{"id":"t6c1__c2","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 2. 활력징후 수치의 판단 주체가 의료기관으로 명시되어 있는가"},{"id":"t6c1__c3","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 3. 드레싱 적용 범위와 금지 대상(봉합 필요·이물·화농)이 명시되어 있는가"},{"id":"t6c1__c4","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 4. 응급피임·임신 확인의 판단 주체가 의료인·약사로 되어 있는가"},{"id":"t6c1__c5","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 5. 실무자 기록에 진단명을 쓰지 않도록 표현이 통일되어 있는가"},{"id":"t6c1__c6","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 6. 고열·경련 SOP에 금지 행위(경련 시 입에 아무것도 넣지 않기 등)가 있는가"},{"id":"t6c1__c7","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 7. 약물 중독 SOP가 고열·경련과 분리되어 있는가"},{"id":"t6c1__c8","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 8. 자해·자살 위험 시 즉시 연계 기준(시간·기관)이 문서화되어 있는가"},{"id":"t6c1__c9","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 9. 야간·주말 연계 창구(119·응급실·위기상담전화·해바라기센터 등)가 한 장으로 정리되어 있는가"},{"id":"t6c1__c10","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 10. 트랙 A가 1분 안에 작성 가능한 분량인가"},{"id":"t6c1__c11","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 11. 트랙 A의 저연령(9~12세)판에 자살·자해를 직접 묻는 문항이 없는가"},{"id":"t6c1__c12","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 12. 트랙 A의 위험 문항이 1차 선별로만 쓰이고 2차 안전평가와 분리되어 있는가"},{"id":"t6c1__c13","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 13. 트랙 B가 의뢰에 필요한 최소 정보만 담고 있는가"},{"id":"t6c1__c14","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 14. 트랙 B에 알레르기·복용 중 약물 확인 항목이 있는가"},{"id":"t6c1__c15","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 15. 만 9~14세 동의 절차가 사안별(개인정보·의료행위·성건강 상담)로 분리되어 있는가"},{"id":"t6c1__c16","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 16. 보호자 연락 불가 시의 절차와 근거가 문서화되어 있는가"},{"id":"t6c1__c17","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 17. 비밀보장 한계가 체크·설문 시작 전에 고지되는가"},{"id":"t6c1__c18","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 18. 건강정보(민감정보)의 분리 보관과 접근 권한 제한이 정해져 있는가"},{"id":"t6c1__c19","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 19. 2차 확인의 최소 기준(누가·언제·무엇을)이 문서화되어 있는가"},{"id":"t6c1__c20","label":"6-4. 검증 체크리스트 (예/아니오 20항목) · 20. 의료 자문 없이 확정해서는 안 되는 문구가 표시되어 있는가"}],"fieldCount":56,"questionCount":15}];
+
+const SMAP = {};
+SURVEYS.forEach(s => { SMAP[s.id] = s; });
+const QS = new URLSearchParams(location.search);
+let TYPE_PARAM = QS.get("type");
+// htmlpreview.github.io 처럼 주소 전체가 검색어로 감싸인 경우(?https://…/index.html?type=1)도 읽는다
+if (!TYPE_PARAM){
+  let _ss = String(location.search);
+  try { _ss = decodeURIComponent(_ss); } catch(e){}
+  const _mm = _ss.match(/[?&]type=([1-6])(?:[&#/]|$)/);
+  if (_mm) TYPE_PARAM = _mm[1];
+}
+let SURVEY = null;
+if (TYPE_PARAM && SMAP[Number(TYPE_PARAM)]) SURVEY = SMAP[Number(TYPE_PARAM)];
+const QMAP = {};
+if (SURVEY) SURVEY.questions.forEach(q => { QMAP[q.id] = q; });
+
+const state = {
+  step: 0,
+  answers: {},
+  started: false,
+  finished: false,
+  submitting: false,
+  result: null,
+  submissionId: null,
+};
+
+/* ---------------- utils ---------------- */
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function $(sel, root){ return (root||document).querySelector(sel); }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2200); }
+function uuid(){
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10);
+}
+function pad2(n){ return String(n).padStart(2,"0"); }
+function kstNow(){
+  try { return new Date().toLocaleString("sv-SE", {timeZone:"Asia/Seoul"}); }
+  catch(e){ const d=new Date(); return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())+" "+pad2(d.getHours())+":"+pad2(d.getMinutes())+":"+pad2(d.getSeconds()); }
+}
+function fileStamp(){ return kstNow().replace(/[-: ]/g,"").slice(0,14); }
+
+function fmtVal(v){
+  if (v == null) return "";
+  if (Array.isArray(v)) return v.join("; ");
+  return String(v);
+}
+function setRank(qid, arr){
+  ["r1","r2","r3"].forEach((k,i)=>{
+    const key = qid + "__" + k;
+    if (arr[i]) state.answers[key] = arr[i]; else delete state.answers[key];
+  });
+}
+function getRank(qid){
+  const out=[];
+  ["r1","r2","r3"].forEach(k=>{ const v=state.answers[qid+"__"+k]; if(v) out.push(v); });
+  return out;
+}
+
+/* ---------------- landing ---------------- */
+const COMMON_PRINCIPLES_HTML = `
+<ul>
+  <li><b>비밀보장과 한계</b> — “응답 내용은 비밀이 보장됩니다. 다만 본인이나 다른 사람의 안전이 걱정되는 경우(자해·학대 등)에는 도움을 연결하기 위해 필요한 범위에서 공유될 수 있고, 그럴 때는 먼저 알려 드립니다.”</li>
+  <li><b>거부권</b> — “답하기 어려운 문항은 건너뛰어도 됩니다. 참여를 중간에 그만두어도 서비스 이용에 아무런 불이익이 없습니다.”</li>
+  <li><b>최소 수집</b> — 이름·연락처·학교명은 필수로 받지 않습니다. 연락처는 연결·재접촉을 희망하는 경우에만 별도 칸으로 받습니다.</li>
+  <li><b>보관·파기</b> — “응답은 연구 목적으로만 사용하고, 연구 종료 후 정한 기간 보관 뒤 파기합니다. 통계는 이름 없이 정리됩니다.”</li>
+  <li><b>강화물 분리</b> — 간식·기프티콘 등은 설문 완료와 무관하게 제공합니다.</li>
+  <li><b>발굴 문항은 앞에, 평가 문항은 뒤에</b> — ‘어떻게 알게 되었는지’ 같은 경로 문항은 라포 형성 전 첫머리에, ‘도움이 되었는지’는 뒤에 둡니다.</li>
+</ul>`;
+
+function renderLanding(){
+  document.body.dataset.theme = "home";
+  const cards = SURVEYS.map(s => `
+    <a class="card theme-${s.theme}" href="?type=${s.id}">
+      <span class="card-badge">${s.badge}</span>
+      <span class="card-main">
+        <span class="card-title">${esc(s.cardTitle)}</span>
+        <span class="card-sub">${esc(s.cardSub)}</span>
+        <span class="card-who">${esc(s.cardWho)}</span>
+        <span class="card-method">${esc(s.cardMethod)}</span>
+      </span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a>`).join("");
+  const bad = TYPE_PARAM && !SURVEY ? `<div class="notice" style="margin-bottom:12px"><b>요청한 설문(${esc(TYPE_PARAM)})을 찾을 수 없습니다.</b> 아래 6종 중에서 선택해 주세요.</div>` : "";
+  $("#app").innerHTML = `
+    <header class="hero">
+      <div class="hero-in">
+        <div class="hero-kicker">2026년 건강특화 연구</div>
+        <h1>건강특화 6종 웹 설문</h1>
+        <p class="hero-org">의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’</p>
+        <p class="hero-desc">청소년 2종 · 실무자 3종 · 의료 검수 1종 —<br>대상에 맞는 설문을 선택해 주세요.</p>
+      </div>
+    </header>
+    <main class="wrap landing">
+      ${bad}
+      <div class="cards">${cards}</div>
+      <section class="landing-info">
+        <h2>이용 안내</h2>
+        <ul>
+          <li>대상에게는 <b>그 대상의 링크만</b> 보내 주세요. 주소 끝에 <code>?type=1</code>~<code>?type=6</code>을 붙이면 해당 설문으로 바로 열립니다. (예: 초등학생용 <code>?type=1</code>)</li>
+          <li>파라미터 링크로 열면 다른 설문으로 옮기는 메뉴는 보이지 않습니다.</li>
+          <li>문항은 건너뛰어도 됩니다. 마지막 <b>제출하기</b>를 눌러야 응답이 전송됩니다.</li>
+          <li>응답은 연구 목적으로만 사용하며, 이름 없이 정리합니다.</li>
+        </ul>
+      </section>
+      <details class="fold">
+        <summary>공통 원칙 여섯 (설문 첫머리·면접 시작에 읽어 주는 문장)</summary>
+        <div class="fold-body">${COMMON_PRINCIPLES_HTML}</div>
+      </details>
+      <p class="site-foot">
+        <b>의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’ · 사단법인 청소년문화공동체 십대지기</b><br>
+        2026년 건강특화 연구 — 6종 설문지·면접 가이드·의료 검수지 (v4 방향 반영판)
+      </p>
+    </main>`;
+}
+
+/* ---------------- survey shell ---------------- */
+function stepPct(){
+  const total = SURVEY.steps.length;
+  if (total <= 1) return 100;
+  return Math.round(state.step / (total - 1) * 100);
+}
+function stepTitleParts(){
+  const s = SURVEY.steps[state.step];
+  if (s.kind === "intro") return {title:"시작 안내", sub:""};
+  if (s.kind === "review") return {title:"제출 전 확인", sub:""};
+  return {title: s.title || "", sub: s.sub || ""};
+}
+function renderTopbar(){
+  const total = SURVEY.steps.length;
+  const p = stepTitleParts();
+  return `<header class="topbar"><div class="topbar-in">
+    <div class="top-row"><span class="top-brand">2026년 건강특화 연구 · 6종 웹 설문</span>
+      <span class="top-stepno">단계 ${state.step+1} / ${total} · ${stepPct()}%</span></div>
+    <div class="top-title"><span class="badge">${SURVEY.badge}</span><span>${esc(SURVEY.title)}</span></div>
+    <div class="top-step">${p.sub ? `<b>${esc(p.title)}</b><span>${esc(p.sub)}</span>` : `<b>${esc(p.title)}</b>`}</div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${stepPct()}" aria-label="설문 진행률"><i style="width:${stepPct()}%"></i></div>
+  </div></header>`;
+}
+function renderNavbar(){
+  const s = SURVEY.steps[state.step];
+  if (state.result) return "";
+  if (s.kind === "intro"){
+    return `<nav class="navbar"><div class="navbar-in"><button type="button" class="btn primary" id="btn-next">설문 시작 →</button></div></nav>`;
+  }
+  if (s.kind === "review"){
+    return `<nav class="navbar"><div class="navbar-in">
+      <button type="button" class="btn ghost" id="btn-prev">← 이전</button>
+      <button type="button" class="btn primary" id="btn-next">제출하기</button>
+    </div></nav>`;
+  }
+  return `<nav class="navbar"><div class="navbar-in">
+    <button type="button" class="btn ghost" id="btn-prev">← 이전</button>
+    <button type="button" class="btn primary" id="btn-next">다음 →</button>
+  </div></nav>`;
+}
+
+function render(){
+  if (!SURVEY){ renderLanding(); return; }
+  if (state.result){ renderResult(); return; }
+  const s = SURVEY.steps[state.step];
+  $("#app").innerHTML = renderTopbar() + `<main class="wrap" id="main">${renderStepContent(s)}</main>` + renderNavbar();
+  window.scrollTo(0, 0);
+}
+
+function renderStepContent(s){
+  if (s.kind === "intro") return renderIntro();
+  if (s.kind === "review") return renderReview();
+  const head = `<div class="step-head">
+      <div class="step-kicker">${esc(s.title)}</div>
+      ${s.sub ? `<h2>${esc(s.sub)}</h2>` : ""}
+      ${s.note ? `<div class="step-note">${s.note}</div>` : ""}
+    </div>`;
+  const qs = s.ids.map(id => renderQuestion(QMAP[id])).join("");
+  return `<section>${head}${qs}
+    <div class="step-foot"><button type="button" class="linkbtn" id="to-review">여기까지 답하고 제출 확인으로 →</button></div>
+  </section>`;
+}
+
+function renderIntro(){
+  return `<section class="intro-card">
+    <div class="intro-top">
+      <span class="big-badge">${SURVEY.badge}</span>
+      <h1>${esc(SURVEY.title)}</h1>
+      <p class="subtitle">${esc(SURVEY.subtitle)}</p>
+    </div>
+    ${SURVEY.introHtml}
+    <p class="src-note" style="margin-top:14px">${esc(SURVEY.footerNote)}</p>
+  </section>`;
+}
+
+/* ---------------- question rendering ---------------- */
+function isActiveEl(el){
+  let p = el.parentElement;
+  while (p){
+    if (p.classList && p.classList.contains("extra")){
+      const wrap = p.closest(".opt-wrap");
+      if (!wrap || !wrap.classList.contains("on")) return false;
+    }
+    p = p.parentElement;
+  }
+  return true;
+}
+
+function renderQuestion(q){
+  let h = `<article class="qcard" data-qid="${esc(q.id)}" data-type="${esc(q.type)}">`;
+  h += `<div class="qhead"><span class="qno">${esc(q.no)}</span><h2 class="qtext">${esc(q.text)}</h2></div>`;
+  if (q.stage && q.stage !== "—") h += `<div class="qmeta">단계·경로 ${esc(q.stage)}</div>`;
+  if (q.hint) h += `<p class="qhint">${esc(q.hint)}</p>`;
+  if (q.probes) h += `<p class="qprobes"><b>더 물어볼 것</b> — ${esc(q.probes)}</p>`;
+  h += `<div class="qbody">${renderQBody(q)}</div></article>`;
+  return h;
+}
+
+function renderQBody(q){
+  const t = q.type;
+  if (t === "single"){
+    let h = renderChoiceField(q.id, q.options, state.answers[q.id], "single");
+    if (q.refuse) h += `<div class="opts" style="margin-top:8px" data-kind="multi">${refuseCheckbox(q.id + "__refuse")}</div>`;
+    return h;
+  }
+  if (t === "multi"){
+    return renderChoiceField(q.id, q.options, state.answers[q.id], "multi", q.max ? `data-max="${q.max}"` : "");
+  }
+  if (t === "compound"){
+    let h = "";
+    q.fields.forEach(f => {
+      const fid = q.id + "__" + f.id;
+      h += `<div class="field-block">` + (f.label ? `<div class="field-label">${esc(f.label)}</div>` : "") + renderField(fid, f) + `</div>`;
+    });
+    if (q.refuse) h += `<div class="opts" style="margin-top:2px" data-kind="multi">${refuseCheckbox(q.id + "__refuse")}</div>`;
+    return h;
+  }
+  if (t === "text") return renderField(q.id, {kind:"text", rows:q.rows, placeholder:q.placeholder, single_line:q.single_line});
+  if (t === "number") return renderField(q.id, {kind:"number", unit:q.unit, prefix:q.prefix, placeholder:q.placeholder});
+  if (t === "scale") return renderScale(q);
+  if (t === "dual_scale") return renderDualScale(q);
+  if (t === "areas4") return renderAreas4(q);
+  if (t === "rating10") return renderRating10(q);
+  if (t === "checklist20") return renderChecklist20(q);
+  if (t === "ranking") return renderRanking(q);
+  return "";
+}
+
+function refuseCheckbox(field){
+  const checked = state.answers[field] === REFUSE || state.answers[field] === "1";
+  return `<div class="opt-wrap${checked?" on":""}"><label class="opt">
+    <input type="checkbox" value="${esc(REFUSE)}" data-field="${esc(field)}" data-exclusive="1" ${checked?"checked":""}>
+    <span class="opt-mark" aria-hidden="true"></span><span class="opt-t">${esc(REFUSE)}</span></label></div>`;
+}
+
+function renderChoiceField(fieldId, options, curVal, kind, extraAttr){
+  const cur = kind === "single" ? (curVal == null ? "" : String(curVal)) : (Array.isArray(curVal) ? curVal : (curVal == null || curVal === "" ? [] : [String(curVal)]));
+  return `<div class="opts" data-kind="${kind}" ${extraAttr || ""}>` + options.map(o => {
+    const val = (o.v !== undefined) ? o.v : o.t;
+    const checked = kind === "single" ? cur === val : cur.indexOf(val) >= 0;
+    let inner = `<div class="opt-wrap${checked ? " on" : ""}">
+      <label class="opt">
+        <input type="${kind === "single" ? "radio" : "checkbox"}" name="${esc(fieldId)}" value="${esc(val)}" data-field="${esc(fieldId)}" ${o.exclusive ? 'data-exclusive="1"' : ""} ${checked ? "checked" : ""}>
+        <span class="opt-mark" aria-hidden="true"></span>
+        <span class="opt-t">${esc(o.t)}</span>
+      </label>`;
+    if (o.other){
+      const ov = state.answers[fieldId + "__other"] || "";
+      inner += `<div class="extra"><input class="other-input" type="text" data-field="${esc(fieldId)}__other" value="${esc(ov)}" placeholder="${esc(o.placeholder || "그 밖의 내용을 적어 주세요")}" aria-label="그 밖의 내용"></div>`;
+    }
+    if (o.sub){
+      inner += `<div class="extra"><div class="sub">${o.sub.label ? `<div class="field-label">${esc(o.sub.label)}</div>` : ""}${renderField(fieldId + "__" + o.sub.id, o.sub)}</div></div>`;
+    }
+    inner += `</div>`;
+    return inner;
+  }).join("") + `</div>`;
+}
+
+function renderField(fieldId, spec){
+  const kind = spec.kind;
+  const cur = state.answers[fieldId];
+  if (kind === "single") return renderChoiceField(fieldId, spec.options, cur, "single");
+  if (kind === "multi") return renderChoiceField(fieldId, spec.options, cur, "multi", spec.max ? `data-max="${spec.max}"` : "");
+  if (kind === "text"){
+    const rows = spec.rows || 2;
+    const v = (typeof cur === "string") ? cur : "";
+    if (spec.single_line || rows <= 1){
+      return `<input class="text-input" type="text" data-field="${esc(fieldId)}" value="${esc(v)}" placeholder="${esc(spec.placeholder || "")}">`;
+    }
+    return `<textarea class="text-input" rows="${rows}" data-field="${esc(fieldId)}" placeholder="${esc(spec.placeholder || "")}">${esc(v)}</textarea>`;
+  }
+  if (kind === "number"){
+    const v = (typeof cur === "string") ? cur : "";
+    return `<div class="num-wrap">${spec.prefix ? `<span class="num-pre">${esc(spec.prefix)}</span>` : ""}
+      <input class="num-input" type="number" inputmode="numeric" step="any" data-field="${esc(fieldId)}" value="${esc(v)}" placeholder="${esc(spec.placeholder || "")}">
+      ${spec.unit ? `<span class="num-unit">${esc(spec.unit)}</span>` : ""}</div>`;
+  }
+  if (kind === "check"){
+    const checked = (typeof cur === "string") && cur !== "";
+    return `<label class="opt check-opt${checked ? " on" : ""}">
+      <input type="checkbox" value="${esc(spec.text)}" data-field="${esc(fieldId)}" ${checked ? "checked" : ""}>
+      <span class="opt-mark" aria-hidden="true"></span><span class="opt-t">${esc(spec.text)}</span></label>`;
+  }
+  return "";
+}
+
+function segBtns(fieldId, values, cur, opts){
+  opts = opts || {};
+  return `<div class="seg ${opts.cls || ""}" role="radiogroup">` + values.map(o => {
+    const v = (typeof o === "string") ? o : o.v;
+    const label = (typeof o === "string") ? o : (o.t !== undefined ? o.t : o.full);
+    const full = (typeof o === "string") ? o : (o.full || o.t || o.v);
+    const on = cur === v;
+    return `<label class="seg-btn${on ? " on" : ""}${opts.refuseCls && v === REFUSE ? " refuse" : ""}" title="${esc(full)}">
+      <input type="radio" name="${esc(fieldId)}" value="${esc(v)}" data-field="${esc(fieldId)}" aria-label="${esc(full)}" ${on ? "checked" : ""}>
+      <span>${esc(label)}${opts.small && o.small ? `<small>${esc(o.small)}</small>` : ""}</span></label>`;
+  }).join("") + `</div>`;
+}
+
+function renderScale(q){
+  const legend = `<div class="scale-legend">` + q.scale.map(s => `<span><b>${esc(s.t)}</b> ${esc(s.full)}</span>`).join("") + `</div>`;
+  let h = legend + `<div class="scale-list">`;
+  q.items.forEach(it => {
+    const fid = q.id + "__" + it.id;
+    const cur = state.answers[fid];
+    const vals = q.scale.map(s => ({v:s.v, t:s.t, full:s.full}));
+    if (q.allowRefuse) vals.push({v:REFUSE, t:REFUSE, full:REFUSE});
+    h += `<div class="scale-row"><div class="scale-label">${esc(it.label)}</div>${segBtns(fid, vals, cur, {refuseCls:true})}</div>`;
+  });
+  return h + `</div>`;
+}
+
+function renderDualScale(q){
+  const legend = `<div class="dual-legend">
+    <div><b>필요도</b> ${q.scaleA.map(s => `${esc(s.t)} ${esc(s.full)}`).join(" · ")}</div>
+    <div><b>충족도</b> ${q.scaleB.map(s => `${esc(s.t)} ${esc(s.full)}`).join(" · ")}</div>
+  </div>`;
+  let h = legend;
+  q.items.forEach(it => {
+    const fa = q.id + "__" + it.id + "__need", fb = q.id + "__" + it.id + "__sat";
+    const ca = state.answers[fa], cb = state.answers[fb];
+    h += `<div class="dual-row"><div class="scale-label">${esc(it.label)}</div>
+      <div class="dual-line"><span class="dual-tag">필요도</span>${segBtns(fa, q.scaleA.map(s=>({v:s.v,t:s.t,full:s.full})), ca)}</div>
+      <div class="dual-line"><span class="dual-tag">충족도</span>${segBtns(fb, q.scaleB.map(s=>({v:s.v,t:s.t,full:s.full})), cb)}</div>
+    </div>`;
+  });
+  return h;
+}
+
+function renderAreas4(q){
+  const USES = ["바로 쓸 수 있다", "부담스럽다", "판단이 어렵다"];
+  let h = "";
+  for (let i = 1; i <= 4; i++){
+    const pre = q.id + "__a" + i;
+    const nameV = state.answers[pre + "_name"] || "";
+    const useV = state.answers[pre + "_use"];
+    const reasonV = state.answers[pre + "_reason"] || "";
+    h += `<div class="area-card">
+      <div class="area-head">영역 ${i} <input type="text" class="area-name" data-field="${esc(pre)}_name" value="${esc(nameV)}" placeholder="영역 이름 (선택)"></div>
+      ${segBtns(pre + "_use", USES, useV, {cls:"row3"})}
+      <input type="text" class="text-input" data-field="${esc(pre)}_reason" value="${esc(reasonV)}" placeholder="이유 (선택)">
+    </div>`;
+  }
+  return h;
+}
+
+function renderRating10(q){
+  let h = `<div class="rate-legend">
+    <div><b>5점</b> 이대로 현장에서 시행해도 의료적으로 안전하다</div>
+    <div><b>3점</b> 문구·범위를 고치면 시행 가능하다</div>
+    <div><b>1~2점</b> 지금 상태로 시행하면 위험하다</div>
+    <div>3점 이하는 반드시 고칠 문구나 범위를 함께 적습니다. 전문 밖 영역은 ‘해당 없음’으로 표시하고 이유를 적습니다.</div>
+  </div>`;
+  q.areas.forEach((a, idx) => {
+    const sf = q.id + "__" + a.id + "__score", rf = q.id + "__" + a.id + "__reason";
+    const cur = state.answers[sf];
+    h += `<div class="rate-card">
+      <div class="rate-head"><span class="rate-no">${idx+1}</span><h3>${esc(a.title)}</h3></div>
+      <div class="rate-desc"><b>확인할 것</b> — ${esc(a.desc)}</div>
+      ${segBtns(sf, ["1","2","3","4","5","해당 없음"], cur, {cls:"rate-seg"})}
+      <input type="text" class="text-input" data-field="${esc(rf)}" value="${esc(state.answers[rf]||"")}" placeholder="근거 한 줄 (점수 옆에 적어 주세요)">
+    </div>`;
+  });
+  return h;
+}
+
+function renderChecklist20(q){
+  let h = "";
+  q.items.forEach((it, idx) => {
+    const fid = q.id + "__" + it.id;
+    const cur = state.answers[fid];
+    h += `<div class="chk-row">
+      <div class="chk-text"><span class="chk-no">${idx+1}</span>${esc(it.text)}</div>
+      ${segBtns(fid, ["예","아니오"], cur, {cls:"yn"})}
+    </div>`;
+  });
+  return h;
+}
+
+function renderRanking(q){
+  const arr = getRank(q.id);
+  return `<div class="rank-list" data-qid="${esc(q.id)}">` + q.options.map(o => {
+    const pos = arr.indexOf(o.t);
+    return `<button type="button" class="rank-opt${pos >= 0 ? " on" : ""}" data-rank-q="${esc(q.id)}" data-rank-v="${esc(o.t)}">
+      <span class="rank-num">${pos >= 0 ? (pos + 1) + "순위" : "＋"}</span>
+      <span class="rank-t">${esc(o.t)}</span></button>`;
+  }).join("") + `</div>`;
+}
+
+/* ---------------- review ---------------- */
+function answeredCount(){
+  let n = 0;
+  SURVEY.questions.forEach(q => { if (isAnswered(q)) n++; });
+  return n;
+}
+function isAnswered(q){
+  return (q.fieldIds || []).some(f => {
+    const v = state.answers[f];
+    if (v == null) return false;
+    if (Array.isArray(v)) return v.length > 0;
+    return String(v).trim() !== "";
+  });
+}
+function renderReview(){
+  const total = SURVEY.questions.length;
+  const ans = answeredCount();
+  const missing = SURVEY.questions.filter(q => !isAnswered(q));
+  let h = `<section class="review-card">
+    <h1>제출 전 확인</h1>
+    <p class="subtitle" style="color:var(--sub);font-size:.86rem">${esc(SURVEY.title)}</p>
+    <div class="review-stats"><b>${ans}</b> / ${total} 문항에 답했습니다</div>`;
+  if (missing.length){
+    h += `<details class="unanswered"><summary>답하지 않은 문항 ${missing.length}개 보기</summary><ul>` +
+      missing.map(q => `<li>${esc(q.no)}. ${esc(q.text)}</li>`).join("") + `</ul></details>`;
+  } else {
+    h += `<p class="qhint" style="margin-left:0">모든 문항에 답했습니다. 수고하셨습니다.</p>`;
+  }
+  h += `<p class="src-note">답하지 않은 문항이 있어도 그대로 제출할 수 있습니다. ‘이전’ 버튼으로 돌아가 고칠 수 있고, 제출 후에도 응답 내역을 복사·저장할 수 있습니다.</p>
+    <div class="review-list">제출 시각은 지금 시각(한국 시간)으로 기록됩니다.</div>
+  </section>`;
+  return h;
+}
+
+/* ---------------- collect ---------------- */
+function collectStep(){
+  const s = SURVEY.steps[state.step];
+  if (!s || s.kind !== "questions") return;
+  s.ids.forEach(qid => collectQuestion(QMAP[qid]));
+}
+function collectQuestion(q){
+  const card = document.querySelector('.qcard[data-qid="' + cssEsc(q.id) + '"]');
+  if (!card) return;
+  if (q.type === "ranking") return; // 랭킹은 클릭 시 state에 바로 기록
+  const newVals = {};
+  const radioChecked = {};
+  // radios
+  card.querySelectorAll('input[type="radio"][data-field]').forEach(el => {
+    if (!isActiveEl(el)) return;
+    const f = el.dataset.field;
+    if (el.checked) radioChecked[f] = el.value;
+  });
+  Object.keys(radioChecked).forEach(f => { newVals[f] = radioChecked[f]; });
+  // checkboxes
+  const chk = {};
+  card.querySelectorAll('input[type="checkbox"][data-field]').forEach(el => {
+    if (!isActiveEl(el)) return;
+    if (!el.checked) return;
+    const f = el.dataset.field;
+    (chk[f] = chk[f] || []).push(el.value);
+  });
+  Object.keys(chk).forEach(f => { newVals[f] = chk[f].length === 1 ? chk[f][0] : chk[f]; });
+  // selects / text / number / textarea
+  card.querySelectorAll('select[data-field], input[type="text"][data-field], input[type="number"][data-field], textarea[data-field], input[type="email"][data-field], input[type="tel"][data-field]').forEach(el => {
+    if (!isActiveEl(el)) return;
+    const v = String(el.value == null ? "" : el.value).trim();
+    if (v !== "") newVals[el.dataset.field] = v;
+  });
+  // clear previous keys belonging to this question, then write new ones
+  (q.fieldIds || []).forEach(f => { delete state.answers[f]; });
+  Object.keys(newVals).forEach(f => { state.answers[f] = newVals[f]; });
+}
+function cssEsc(s){ if (window.CSS && CSS.escape) return CSS.escape(s); return String(s).replace(/"/g, '\\"'); }
+
+/* ---------------- ranking click ---------------- */
+function handleRankClick(btn){
+  const qid = btn.dataset.rankQ;
+  const val = btn.dataset.rankV;
+  const q = QMAP[qid];
+  let arr = getRank(qid);
+  const idx = arr.indexOf(val);
+  if (idx >= 0) arr.splice(idx, 1);
+  else if (arr.length < 3) arr.push(val);
+  else { toast("최대 3개까지 고를 수 있어요. 하나를 눌러 해제한 뒤 다시 골라 주세요."); return; }
+  setRank(qid, arr);
+  const list = document.querySelector('.rank-list[data-qid="' + cssEsc(qid) + '"]');
+  if (list){ list.outerHTML = renderRanking(q); }
+}
+
+/* ---------------- submit ---------------- */
+function buildPayload(){
+  const answers = {};
+  SURVEY.columns.forEach(c => {
+    const v = state.answers[c.id];
+    if (v == null) return;
+    const s = Array.isArray(v) ? v.join("; ") : String(v);
+    if (s.trim() === "") return;
+    answers[c.id] = s;
+  });
+  if (!state.submissionId) state.submissionId = uuid();
+  return {
+    app: APP_NAME,
+    version: APP_VERSION,
+    survey_type: SURVEY.id,
+    survey_title: SURVEY.title,
+    sheet_tab: SURVEY.sheetTab,
+    submission_id: state.submissionId,
+    submitted_at: kstNow(),
+    submitted_at_iso: new Date().toISOString(),
+    page_url: location.href,
+    locale: navigator.language || "",
+    columns: SURVEY.columns,
+    answers: answers,
+  };
+}
+
+async function sendToSheet(payload){
+  if (!APPS_SCRIPT_URL) return {status:"unconfigured"};
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify(payload),
+    });
+    return {status:"sent"};
+  } catch (err){
+    return {status:"error", message: String(err && err.message ? err.message : err)};
+  }
+}
+
+async function doSubmit(){
+  if (state.submitting) return;
+  collectStep();
+  state.submitting = true;
+  const nb = $("#btn-next");
+  if (nb){ nb.disabled = true; nb.textContent = "전송 중…"; }
+  const payload = buildPayload();
+  const res = await sendToSheet(payload);
+  state.submitting = false;
+  state.finished = true;
+  state.result = {status: res.status, message: res.message || "", payload: payload};
+  render();
+}
+
+function payloadToText(p){
+  const L = [];
+  L.push("[2026년 건강특화 연구 · 6종 웹 설문 응답]");
+  L.push("설문: " + p.survey_type + " · " + p.survey_title);
+  L.push("제출시각: " + p.submitted_at + " (KST)");
+  L.push("응답ID: " + p.submission_id);
+  L.push("──────────────────────────────");
+  let n = 0;
+  p.columns.forEach(c => {
+    const v = p.answers[c.id];
+    if (v === undefined) return;
+    n++;
+    L.push(c.label);
+    L.push("  → " + v);
+  });
+  if (n === 0) L.push("(응답한 문항이 없습니다)");
+  L.push("──────────────────────────────");
+  L.push("※ 이 파일은 자동 저장이 되지 않았을 때 담당자에게 전달하기 위한 응답 내역입니다.");
+  return L.join("\n");
+}
+function download(filename, text, mime){
+  const blob = new Blob([text], {type: mime || "text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 400);
+}
+async function copyText(text){
+  try {
+    if (navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); toast("복사했습니다. 담당자에게 붙여넣어 보내 주세요."); return; }
+  } catch(e){}
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); toast("복사했습니다. 담당자에게 붙여넣어 보내 주세요."); }
+  catch(e){ toast("복사가 어렵습니다. 아래 내용을 길게 눌러 직접 복사해 주세요."); }
+  ta.remove();
+}
+
+function renderResult(){
+  const r = state.result;
+  const p = r.payload;
+  const pretty = payloadToText(p);
+  const jsonTxt = JSON.stringify(p, null, 2);
+  const stamp = fileStamp();
+  let cls = "ok", ico = "✓", h1 = "제출되었습니다. 감사합니다.", desc = "";
+  if (r.status === "sent"){
+    desc = "응답이 안전하게 전송되어 저장되었습니다. 설문에 참여해 주셔서 감사합니다.";
+  } else if (r.status === "unconfigured"){
+    cls = "warn"; ico = "!";
+    h1 = "자동 저장이 아직 연결되지 않았습니다";
+    desc = "이 설문은 구글 시트 전송 주소가 설정되지 않아 응답이 서버로 보내지지 않았습니다. 번거롭지만 아래의 <b>응답 내역 복사</b> 또는 <b>파일 저장</b>으로 응답을 담당자에게 보내 주세요.";
+  } else {
+    cls = "err"; ico = "!"; h1 = "자동 전송에 실패했습니다";
+    desc = "응답이 서버로 전송되지 않았습니다(" + esc(r.message || "오류") + "). 아래의 <b>응답 내역 복사</b> 또는 <b>파일 저장</b>으로 응답을 담당자에게 보내 주세요.";
+  }
+  $("#app").innerHTML = renderTopbar() + `<main class="wrap" id="main">
+    <section class="result-card ${cls}">
+      <span class="result-ico">${ico}</span>
+      <h1>${h1}</h1>
+      <p>${desc}</p>
+      <p class="src-note">${esc(SURVEY.title)} · ${esc(SURVEY.badge)}</p>
+
+      <details class="fold" ${r.status === "sent" ? "" : "open"}>
+        <summary>응답 내역 복사 · 파일 저장 (담당자에게 보낼 때)</summary>
+        <div class="fold-body">
+          <div class="fb-actions">
+            <button type="button" class="btn small" id="fb-copy">응답 내역 복사</button>
+            <button type="button" class="btn small" id="fb-json">JSON 파일 저장</button>
+            <button type="button" class="btn small" id="fb-txt">텍스트 파일 저장</button>
+            ${r.status === "error" ? '<button type="button" class="btn small" id="fb-retry">다시 전송</button>' : ""}
+          </div>
+          <textarea id="fb-text" readonly aria-label="응답 내역">${esc(pretty)}</textarea>
+        </div>
+      </details>
+
+      <div class="result-actions">
+        <button type="button" class="btn small" id="btn-restart">처음부터 다시 작성</button>
+      </div>
+    </section>
+  </main>`;
+
+  const ta = $("#fb-text");
+  $("#fb-copy").addEventListener("click", () => copyText(pretty));
+  $("#fb-json").addEventListener("click", () => download(`건강특화_설문${SURVEY.id}_응답_${stamp}.json`, jsonTxt, "application/json;charset=utf-8"));
+  $("#fb-txt").addEventListener("click", () => download(`건강특화_설문${SURVEY.id}_응답_${stamp}.txt`, pretty, "text/plain;charset=utf-8"));
+  const rb = $("#fb-retry");
+  if (rb) rb.addEventListener("click", async () => {
+    rb.disabled = true; rb.textContent = "전송 중…";
+    const res = await sendToSheet(p);
+    state.result.status = res.status; state.result.message = res.message || "";
+    render();
+  });
+  $("#btn-restart").addEventListener("click", () => {
+    if (!confirm("지금까지 입력한 내용이 사라집니다. 처음부터 다시 작성할까요?")) return;
+    state.step = 0; state.answers = {}; state.started = false; state.finished = false;
+    state.result = null; state.submissionId = null;
+    render();
+  });
+  if (ta) ta.scrollTop = 0;
+}
+
+/* ---------------- events ---------------- */
+function refreshUI(scope){
+  (scope || document).querySelectorAll(".opt-wrap").forEach(w => {
+    const i = w.querySelector(":scope > .opt > input");
+    w.classList.toggle("on", !!(i && i.checked));
+  });
+  (scope || document).querySelectorAll(".seg-btn").forEach(l => {
+    const i = l.querySelector("input");
+    l.classList.toggle("on", !!(i && i.checked));
+  });
+  (scope || document).querySelectorAll(".check-opt").forEach(l => {
+    const i = l.querySelector("input");
+    l.classList.toggle("on", !!(i && i.checked));
+  });
+}
+
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (!t || !t.dataset || !t.dataset.field) return;
+  if (t.type === "radio"){
+    refreshUI(t.closest(".qcard") || document);
+    return;
+  }
+  if (t.type === "checkbox"){
+    const card = t.closest(".qcard") || document;
+    const f = t.dataset.field;
+    const boxes = Array.from(card.querySelectorAll('input[type="checkbox"][data-field="' + cssEsc(f) + '"]')).filter(isActiveEl);
+    if (t.checked){
+      if (t.dataset.exclusive === "1"){
+        boxes.forEach(b => { if (b !== t) b.checked = false; });
+      } else {
+        boxes.forEach(b => { if (b !== t && b.dataset.exclusive === "1") b.checked = false; });
+      }
+      const opts = t.closest(".opts");
+      const max = opts ? parseInt(opts.dataset.max || "0", 10) : 0;
+      if (max){
+        const checked = boxes.filter(b => b.checked);
+        if (checked.length > max){
+          t.checked = false;
+          toast("최대 " + max + "개까지 고를 수 있어요.");
+        }
+      }
+    }
+    refreshUI(card);
+  }
+});
+
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t && t.classList && t.classList.contains("other-input")){
+    const wrap = t.closest(".opt-wrap");
+    if (!wrap) return;
+    const inp = wrap.querySelector(":scope > .opt > input");
+    if (inp && !inp.checked){
+      inp.checked = true;
+      refreshUI(t.closest(".qcard") || document);
+    }
+  }
+});
+
+document.addEventListener("click", (e) => {
+  const rank = e.target.closest(".rank-opt");
+  if (rank){ handleRankClick(rank); return; }
+  if (e.target.closest("#btn-next")){
+    const s = SURVEY.steps[state.step];
+    if (s.kind === "intro"){ state.started = true; state.step = 1; render(); return; }
+    if (s.kind === "review"){ doSubmit(); return; }
+    collectStep();
+    if (state.step < SURVEY.steps.length - 1){ state.step++; render(); }
+    return;
+  }
+  if (e.target.closest("#btn-prev")){
+    const s = SURVEY.steps[state.step];
+    if (s.kind === "questions") collectStep();
+    if (state.step > 0){ state.step--; render(); }
+    return;
+  }
+  if (e.target.closest("#to-review")){
+    collectStep();
+    state.step = SURVEY.steps.length - 1;
+    render();
+    return;
+  }
+});
+
+window.addEventListener("beforeunload", (e) => {
+  if (SURVEY && state.started && !state.finished){
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
+
+/* ---------------- boot ---------------- */
+if (!SURVEY) renderLanding(); else render();
+</script>
+</body>
+</html>
