@@ -153,6 +153,27 @@ textarea.text-input{resize:vertical;min-height:88px;line-height:1.55}
 .phone4-input.invalid{border-color:var(--err);box-shadow:0 0 0 3px rgba(179,38,30,.14)}
 .phone4-msg{margin:0;font-size:.82rem;font-weight:700;color:var(--err);background:var(--err-bg);border:1px solid #f0c1bd;border-radius:10px;padding:7px 10px;line-height:1.45}
 
+/* ===================== CONSENT ===================== */
+.consent-card.has-err{border-color:var(--err);box-shadow:0 0 0 3px rgba(179,38,30,.12), var(--shadow)}
+.consent-lead{font-size:1rem;color:var(--ink);margin:0 0 10px;line-height:1.45}
+.consent-list{display:flex;flex-direction:column;gap:8px}
+.consent-item{display:flex;align-items:flex-start;gap:10px;min-height:var(--touch);padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;position:relative;transition:border-color .12s,background .12s,box-shadow .12s}
+.consent-item input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.consent-mark{flex:0 0 auto;width:22px;height:22px;margin-top:1px;border:2px solid #9fb2c6;border-radius:6px;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.consent-item input:checked + .consent-mark{border-color:var(--brand);background:var(--brand)}
+.consent-item input:checked + .consent-mark::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.consent-item input:focus-visible + .consent-mark{outline:3px solid rgba(43,127,174,.35);outline-offset:2px}
+.consent-item.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 1px var(--brand) inset}
+.consent-item.consent-all{border-style:dashed;background:#f4f8fc}
+.consent-item.consent-all.on{border-style:solid;background:var(--brand-soft)}
+.consent-t{flex:1;font-size:.9rem;line-height:1.55;word-break:keep-all}
+.consent-all .consent-t{font-weight:800}
+.consent-ai-note{margin:9px 0 0;font-size:.84rem;font-weight:800;color:#8a5a00;background:#fff5df;border:1px solid #ecd3a6;border-radius:10px;padding:8px 11px;line-height:1.5}
+.consent-retention{margin:11px 0 0;background:#f4f8fc;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.consent-retention h3{font-size:.86rem;color:var(--brand);margin-bottom:4px}
+.consent-retention ul{margin:0;padding-left:1.1em;font-size:.85rem;color:#35475a}
+.consent-retention li{margin:3px 0}
+
 /* ===================== INTRO ===================== */
 .intro-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 17px 18px;box-shadow:var(--shadow)}
 .intro-top{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
@@ -287,13 +308,39 @@ textarea.text-input{resize:vertical;min-height:88px;line-height:1.55}
 const APPS_SCRIPT_URL = "";
 
 const APP_NAME = "forten-health-screening-review-2026";
-const APP_VERSION = "2026-12-18";
+const APP_VERSION = "2026-12-19";
 const SURVEY_TYPE = "7";
 const SURVEY_TITLE = "건강 스크리닝 1·2차 문항 검토";
 const SHEET_TAB = "7_스크리닝검토";
 
 const VERDICTS = ["유지(적절)", "수정 필요", "삭제 제안"];
 const PHONE4_MSG = "작성자 확인을 위해 휴대전화 뒷자리 4자리를 입력해 주세요.";
+
+/* ---- 참여 전 동의 단계 (개인정보 보호법 제22조·제23조에 따른 필수/선택 분리 동의) ---- */
+const CONSENT_MSG = "필수 동의 항목(①, ②)에 체크해 주세요.";
+const CONSENT_KEYS = ["participation", "sensitive", "ai", "recording"];
+const CONSENT_COLS = [
+  {id:"consent_participation", label:"동의_1_연구참여_필수"},
+  {id:"consent_sensitive", label:"동의_2_민감정보_필수"},
+  {id:"consent_ai", label:"동의_3_AI보조처리_선택"},
+  {id:"consent_recording", label:"동의_4_면담녹음_선택"},
+];
+const CONSENT_TEXT = {
+  all: "전체 동의 — 아래 네 항목을 모두 읽고 동의합니다. (전체 동의는 네 항목을 한 번에 체크하는 기능이며, 항목별로 따로 체크·해제할 수도 있습니다.)",
+  participation: "① 연구 참여에 동의합니다. (필수 — 동의하지 않으면 설문이 열리지 않습니다.)",
+  sensitive: "② 건강·정신건강 등 민감정보를 연구 목적으로 수집·처리하는 데 동의합니다. (필수 — 본 검토는 문항 검토용이나 연구 자료 관리 기준에 따릅니다.)",
+  ai: "③ 익명화한 자료를 전사·요약·분류 등 연구 보조 목적으로 AI로 처리하는 데 동의합니다. (선택 — AI는 진단·판정을 하지 않으며, 동의하지 않아도 참여할 수 있습니다.)",
+  recording: "④ 면담 녹음과 전사에 동의합니다. (선택 · 해당 시 — 동의하지 않아도 메모 기록으로 참여할 수 있습니다.)",
+};
+const CONSENT_NOTE = "실명·연락처·학교명·상세 사례는 AI에 입력하지 않습니다.";
+const CONSENT_RETENTION = [
+  "개인정보는 기초연구 검증과 참여자 확인을 위해 2027년 2월까지 보관한 뒤 파기합니다.",
+  "응답 자료는 식별번호로 바꿔 별도 DB로 관리하며, 연구책임자인 소장만 취급합니다.",
+  "사례비 지급 정보는 별도 신청서로 분리해 받습니다.",
+];
+function defaultAnswers(){
+  return {consent_participation:"미동의", consent_sensitive:"미동의", consent_ai:"미동의", consent_recording:"미동의"};
+}
 
 const DATA = {
  "reviewerRoles": [
@@ -1444,7 +1491,7 @@ const REVIEW_STEP  = STEPS.findIndex(s => s.kind === "review");
 
 const state = {
   step: INTRO_STEP,
-  answers: {},
+  answers: defaultAnswers(),
   result: null,
   submissionId: null,
   finished: false,
@@ -1493,6 +1540,32 @@ function phone4Value(){
   return String(input ? input.value : (state.answers.respondent_phone_last4 || "")).trim();
 }
 function phone4Valid(){ return /^[0-9]{4}$/.test(phone4Value()); }
+function consentChecked(k){ return state.answers["consent_" + k] === "동의"; }
+function consentValid(){ return consentChecked("participation") && consentChecked("sensitive"); }
+function consentAll(){ return CONSENT_KEYS.every(consentChecked); }
+function refreshConsentUI(){
+  $$(".consent-cb").forEach(cb => {
+    const on = consentChecked(cb.dataset.consent);
+    cb.checked = on;
+    const w = cb.closest(".consent-item"); if (w) w.classList.toggle("on", on);
+  });
+  const all = $("#consent-all");
+  if (all){
+    all.checked = consentAll();
+    const w = all.closest(".consent-item"); if (w) w.classList.toggle("on", all.checked);
+  }
+  if (consentValid()){
+    const err = $("#consent-err"); if (err){ err.hidden = true; err.textContent = ""; }
+    const card = $("#consent-step"); if (card) card.classList.remove("has-err");
+  }
+}
+function showConsentError(){
+  if (state.step !== INTRO_STEP){ state.step = INTRO_STEP; render(); }
+  const err = $("#consent-err"); if (err){ err.textContent = CONSENT_MSG; err.hidden = false; }
+  const card = $("#consent-step");
+  if (card){ card.classList.add("has-err"); if (card.scrollIntoView) card.scrollIntoView({block:"center"}); }
+  toast(CONSENT_MSG);
+}
 
 /* ---------------- topbar / navbar ---------------- */
 function stepPct(){
@@ -1622,6 +1695,28 @@ function renderIntroStep(){
         </ul>
       </div>
     </details>
+  </section>
+
+  <section class="info-card consent-card" id="consent-step" aria-labelledby="consent-lead">
+    <h2 class="card-h consent-lead" id="consent-lead">참여 전에 아래 항목을 각각 확인해 주세요.</h2>
+    <div class="consent-list">
+      <label class="consent-item consent-all${consentAll() ? " on" : ""}">
+        <input type="checkbox" id="consent-all" ${consentAll() ? "checked" : ""}>
+        <span class="consent-mark" aria-hidden="true"></span>
+        <span class="consent-t">${esc(CONSENT_TEXT.all)}</span>
+      </label>
+      ${CONSENT_KEYS.map(k => `<label class="consent-item${consentChecked(k) ? " on" : ""}">
+        <input type="checkbox" class="consent-cb" data-consent="${esc(k)}" ${consentChecked(k) ? "checked" : ""}>
+        <span class="consent-mark" aria-hidden="true"></span>
+        <span class="consent-t">${esc(CONSENT_TEXT[k])}</span>
+      </label>`).join("")}
+    </div>
+    <p class="consent-ai-note">${esc(CONSENT_NOTE)}</p>
+    <div class="inline-err" id="consent-err" role="alert" hidden></div>
+    <div class="consent-retention">
+      <h3>보유기간 · 취급자 안내</h3>
+      <ul>${CONSENT_RETENTION.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+    </div>
   </section>
 
   <section class="info-card" id="reviewer-info">
@@ -1854,7 +1949,7 @@ function renderConfirmStep(){
         <h3 class="qtext">작성자 확인 (휴대전화 뒷자리 4자리)</h3>
         <span class="req-badge">* 필수</span>
       </div>
-      <p class="qhint">검토자 확인 및 중복 검토 확인을 위한 필수 항목입니다. (숫자 4자리 입력)</p>
+      <p class="qhint">미참여자 안내와 참여 확인용입니다. 응답 내용과 연결해 분석하지 않으며, 참여자 코드와 함께 확인합니다.</p>
       <div class="qbody">
         <div class="phone4-wrap">
           <input class="text-input phone4-input" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" data-field="respondent_phone_last4" value="${esc(v)}" placeholder="숫자 4자리" aria-label="작성자 확인 — 휴대전화 뒷자리 4자리" aria-describedby="phone4-msg" required aria-required="true">
@@ -1976,6 +2071,12 @@ function renderReviewStep(){
       <p class="kv"><b>검토자 직군</b> ${esc(role || "(미선택)")}${roleOther ? " — " + esc(roleOther) : ""}</p>
       <p class="kv"><b>소속 / 경력</b> ${esc(affil || "(작성하지 않음)")}</p>
 
+      <h2 class="rev-h">동의 현황</h2>
+      <p class="kv"><b>① 연구 참여 (필수)</b> ${consentChecked("participation") ? "동의" : "미동의"}</p>
+      <p class="kv"><b>② 민감정보 처리 (필수)</b> ${consentChecked("sensitive") ? "동의" : "미동의"}</p>
+      <p class="kv"><b>③ AI 보조처리 (선택)</b> ${consentChecked("ai") ? "동의" : "미동의 — AI 처리에서 분리"}</p>
+      <p class="kv"><b>④ 면담 녹음·전사 (선택)</b> ${consentChecked("recording") ? "동의" : "미동의"}</p>
+
       <h2 class="rev-h">작성자 확인</h2>
       <p class="kv"><b>휴대전화 뒷자리 4자리</b> ${phone4Valid() ? "입력됨 ✓" : "<span style='color:var(--err);font-weight:800'>미입력 — ‘마지막 확인’ 단계에서 입력해 주세요</span>"}</p>
 
@@ -2000,12 +2101,14 @@ function render(){
 }
 function gotoStep(idx){
   if (idx < 0 || idx >= STEPS.length) return;
+  if (idx > INTRO_STEP && !consentValid()){ showConsentError(); return; }
   if (idx === REVIEW_STEP && !phone4Valid()){ showPhone4Error(); return; }
   state.step = idx; render();
 }
 function handleNext(){
   const st = STEPS[state.step];
   if (st.kind === "intro"){
+    if (!consentValid()){ showConsentError(); return; }
     if (!roleValid()){ showRoleError(); return; }
     state.started = true;
     state.step = state.step + 1; render(); return;
@@ -2028,6 +2131,7 @@ function buildColumns(){
     {id:"reviewer_role_other", label:"검토자_직군_기타"},
     {id:"reviewer_affiliation", label:"검토자_소속_경력"},
   ];
+  CONSENT_COLS.forEach(c => cols.push({id: c.id, label: c.label}));
   SECTIONS.forEach(s => s.items.forEach(it => {
     cols.push({id: it.id, label: it.label + " 판정"});
     cols.push({id: it.id + "__c", label: it.label + " 의견"});
@@ -2118,6 +2222,7 @@ function payloadToText(p){
   L.push("──────────────────────────────");
   L.push("검토자 직군: " + (p.answers.reviewer_role || "(미선택)") + (p.answers.reviewer_role_other ? " — " + p.answers.reviewer_role_other : ""));
   L.push("소속/경력: " + (p.answers.reviewer_affiliation || "(작성하지 않음)"));
+  L.push("동의 ① 연구 참여(필수): " + (p.answers.consent_participation || "미동의") + " · ② 민감정보(필수): " + (p.answers.consent_sensitive || "미동의") + " · ③ AI 보조처리(선택): " + (p.answers.consent_ai || "미동의") + " · ④ 면담 녹음·전사(선택): " + (p.answers.consent_recording || "미동의"));
   L.push("작성자 확인(휴대전화 뒷자리): " + (p.answers.respondent_phone_last4 || "(미입력)"));
   L.push("──────────────────────────────");
   L.push("문항 검토: " + st.answered + " / " + TOTAL_ITEMS + " (유지(적절) " + st.keep + " · 수정 필요 " + st.edit + " · 삭제 제안 " + st.del + " · 미검토 " + (TOTAL_ITEMS - st.answered) + ")");
@@ -2219,7 +2324,7 @@ function renderResult(){
   });
   $("#btn-restart").addEventListener("click", () => {
     if (!confirm("지금까지 입력한 내용이 사라집니다. 처음부터 다시 작성할까요?")) return;
-    state.step = INTRO_STEP; state.answers = {}; state.started = false; state.finished = false;
+    state.step = INTRO_STEP; state.answers = defaultAnswers(); state.started = false; state.finished = false;
     state.result = null; state.submissionId = null; state.bulk = null;
     render();
   });
@@ -2229,7 +2334,19 @@ function renderResult(){
 /* ---------------- events ---------------- */
 document.addEventListener("change", (e) => {
   const t = e.target;
-  if (!t || !t.dataset || !t.dataset.field) return;
+  if (!t) return;
+  if (t.id === "consent-all" && t.type === "checkbox"){
+    const v = t.checked ? "동의" : "미동의";
+    CONSENT_KEYS.forEach(k => { state.answers["consent_" + k] = v; });
+    refreshConsentUI();
+    return;
+  }
+  if (t.dataset && t.dataset.consent){
+    state.answers["consent_" + t.dataset.consent] = t.checked ? "동의" : "미동의";
+    refreshConsentUI();
+    return;
+  }
+  if (!t.dataset || !t.dataset.field) return;
   if (t.type === "radio"){
     state.answers[t.dataset.field] = t.value;
     if (t.dataset.field === "reviewer_role"){ refreshRoleUI(); }
