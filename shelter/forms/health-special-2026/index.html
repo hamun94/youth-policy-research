@@ -287,7 +287,14 @@ const SURVEYS = [{"id":1,"badge":"①","theme":"kid","cardTitle":"청소년용 �
 const SMAP = {};
 SURVEYS.forEach(s => { SMAP[s.id] = s; });
 const QS = new URLSearchParams(location.search);
-const TYPE_PARAM = QS.get("type");
+let TYPE_PARAM = QS.get("type");
+// htmlpreview.github.io 처럼 주소 전체가 검색어로 감싸인 경우(?https://…/index.html?type=1)도 읽는다
+if (!TYPE_PARAM){
+  let _ss = String(location.search);
+  try { _ss = decodeURIComponent(_ss); } catch(e){}
+  const _mm = _ss.match(/[?&]type=([1-6])(?:[&#/]|$)/);
+  if (_mm) TYPE_PARAM = _mm[1];
+}
 let SURVEY = null;
 if (TYPE_PARAM && SMAP[Number(TYPE_PARAM)]) SURVEY = SMAP[Number(TYPE_PARAM)];
 const QMAP = {};
