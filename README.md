@@ -13,7 +13,7 @@
 | `reports/` | 강북구 자문·지역 분석 보고서 25개 파일 (문서 8종 × md/html/pdf/csv) |
 | `presentations/` | 강북구 지역자원 발표자료 (PPTX 21장 + 미리보기 PDF, 강북구 캐릭터 배경 적용판 포함) |
 | `shelter/reports/` | 청소년쉼터·가정 밖·거리청소년 정책 분석 보고서 32개 파일 |
-| `shelter/forms/` | 실무 서식·문진표·인터뷰 질문지 8개 파일 (4종 × md/html) |
+| `shelter/forms/` | 실무 서식·문진표·인터뷰 질문지 8개 파일 (4종 × md/html) + `health-special-2026/` 6종 웹 설문 |
 | `shelter/papers/` | 국내·해외 가출·홈리스 청소년 논문 65편 목록 (`index.html` + CSV) |
 
 ### 폰에서 열람하기
@@ -86,6 +86,7 @@
 | `shelter/forms/street-youth-quick-health-check-easy-2026` | 쉬운 말 거리 건강 체크 (9~12세) |
 | `shelter/forms/youth-alumni-mental-health-survey-interview-draft` | 거리청소년 건강서비스 경험 당사자 조사 — 1차 웹 설문·2차 대면 인터뷰 질문지 (초안 v1.1) |
 | `shelter/forms/staff-expert-mental-health-interview-kit` | 종사자·전문가 FGI·IDI 인터뷰 자료 (초안 v1.0) |
+| `shelter/forms/health-special-2026/` | **2026년 건강특화 연구 — 6종 웹 설문지** (모바일 HTML + Google Sheets 자동 저장 `Code.gs` + 연동 가이드). `index.html?type=1`~`?type=6` 로 대상별 바로 열기. 링크 예: `https://raw.githack.com/hamun94/youth-policy-research/main/shelter/forms/health-special-2026/index.html?type=1` |
 
 ### 6. 논문 목록 — `shelter/papers/`
 
