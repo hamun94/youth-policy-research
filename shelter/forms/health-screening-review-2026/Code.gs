@@ -201,6 +201,7 @@ function testInsert() {
     page_url: "test",
     columns: [
       { id: "reviewer_role", label: "검토자_직군" },
+      { id: "review_experience", label: "문진표_사용경험" },
       { id: "t1a_1", label: "1차 1 판정" },
       { id: "t1a_1__c", label: "1차 1 의견" },
       { id: "summary_changes", label: "수정·삭제_제안_요약" },
@@ -208,6 +209,7 @@ function testInsert() {
     ],
     answers: {
       reviewer_role: "의사",
+      review_experience: "처음 봄(모름)",
       t1a_1: "수정 필요",
       t1a_1__c: "테스트 의견",
       summary_changes: "1차 1(수정 필요)",

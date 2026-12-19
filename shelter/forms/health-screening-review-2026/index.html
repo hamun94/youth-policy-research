@@ -353,6 +353,11 @@ const DATA = {
   "연구자",
   "기타"
  ],
+ "reviewExperience": [
+  "직접 사용해 봄",
+  "자료로 본 적 있음",
+  "처음 봄(모름)"
+ ],
  "overallFields": [
   {
    "id": "overall_add",
@@ -1652,6 +1657,7 @@ function renderIntroStep(){
     <div class="intro-block">
       <h2 class="sec-h">검토 목적</h2>
       <p>2027년 거리·가정 밖 청소년 건강 스크리닝에 활용할 <b>「거리청소년 1차·2차 문진표」</b>의 문항을 검토받기 위한 페이지입니다. 문항마다 <b>현장 적합성</b>(현장에서 쓰기 적절한지)과 <b>의학적 타당성</b>(의학적으로 타당한지)을 살펴, <b>유지(적절) · 수정 필요 · 삭제 제안</b> 중 하나로 표시해 주세요.</p>
+      <p><b>문진표 안내</b> — 이 문진표는 2018년 10월 의정부시일시청소년쉼터(이동형) ‘포텐’에서 개발해 무료 배포한 문진표이나 의무 사용 양식은 아닙니다(포텐에서도 2026년에 일부 문항을 추려 다시 활용하기 시작함). 처음 보시는 분도 현장·의료 시각에서 자유롭게 검토해 주세요.</p>
       <p class="src-note">문항마다 판정을 고르고, 고치거나 뺄 문항에는 의견(대체 문구)을 적어 주세요. 자세한 방법은 아래 <b>‘검토 방법 · 유의사항’</b>을 펼쳐 보실 수 있습니다.</p>
     </div>
     <div class="quote-box">
@@ -1681,7 +1687,7 @@ function renderIntroStep(){
       <summary>검토 방법 · 유의사항</summary>
       <div class="fold-body">
         <ol>
-          <li>아래 <b>검토자 기본 정보</b>에서 직군을 고르고, 소속·경력은 아시는 범위에서 적어 주세요. (소속·경력은 선택)</li>
+          <li>아래 <b>검토자 기본 정보</b>에서 직군을 고르고, 소속·경력과 기존 문진표 사용 경험은 아시는 범위에서 적거나 골라 주세요. (소속·경력, 사용 경험은 선택)</li>
           <li>1차 → 2차 순서로 문항마다 <b>유지(적절) · 수정 필요 · 삭제 제안</b> 중 하나를 골라 주세요.</li>
           <li>각 섹션 위의 <b>‘이 섹션 미응답 문항 일괄 유지(적절) 선택’</b> 버튼을 누르면, 고치지 않을 문항을 한 번에 ‘유지(적절)’로 채울 수 있습니다. <b>수정·삭제가 필요한 문항만 바꾸고</b> 의견이나 대체 문구를 적어 주세요.</li>
           <li>마지막에 <b>추가·삭제·연령·성별 구분</b>에 대한 종합 의견을 자유롭게 적어 주세요.</li>
@@ -1740,6 +1746,17 @@ function renderIntroStep(){
       <label class="field-label" for="affil-input">소속 / 경력 <span class="opt-tag">선택</span></label>
       <input id="affil-input" class="text-input" type="text" data-field="reviewer_affiliation" value="${esc(state.answers.reviewer_affiliation || "")}" placeholder="예: ○○청소년쉼터 소장, 10년 / ○○병원 소아청소년과 전문의">
     </div>
+    <div class="field-block">
+      <div class="field-label" id="exp-label">기존 문진표 사용 경험 <span class="opt-tag">선택</span></div>
+      <div class="opts" id="exp-opts" role="radiogroup" aria-labelledby="exp-label">
+        ${DATA.reviewExperience.map(r => {
+          const on = state.answers.review_experience === r;
+          return `<div class="opt-wrap${on ? " on" : ""}"><label class="opt">
+            <input type="radio" name="review_experience" value="${esc(r)}" data-field="review_experience" ${on ? "checked" : ""}>
+            <span class="opt-mark" aria-hidden="true"></span><span class="opt-t">${esc(r)}</span></label></div>`;
+        }).join("")}
+      </div>
+    </div>
     <p class="src-note">응답은 익명으로 정리하며, 검토자 정보는 검토 결과를 해석하는 데에만 사용합니다.</p>
   </section>
 
@@ -1753,6 +1770,11 @@ function refreshRoleUI(){
   const ow = $("#role-other-wrap"); if (ow) ow.hidden = state.answers.reviewer_role !== "기타";
   const err = $("#role-err"); if (err) err.hidden = true;
   const card = $("#reviewer-info"); if (card) card.classList.remove("has-err");
+}
+function refreshExpUI(){
+  $$("#exp-opts .opt-wrap").forEach(w => {
+    const i = w.querySelector("input"); w.classList.toggle("on", !!(i && i.checked));
+  });
 }
 function showRoleError(){
   state.step = INTRO_STEP; render();
@@ -1964,6 +1986,7 @@ function renderConfirmStep(){
         <li>문항 검토: <b>${st.answered}</b> / ${TOTAL_ITEMS} (유지(적절) ${st.keep} · 수정 필요 ${st.edit} · 삭제 제안 ${st.del})</li>
         <li>종합 의견: ${overallDoneTag()} 항목 작성</li>
         <li>검토자 직군: ${esc(state.answers.reviewer_role || "미선택")}</li>
+        <li>기존 문진표 사용 경험: ${esc(state.answers.review_experience || "선택 안 함")}</li>
       </ul>
     </div>
   </section>`;
@@ -2018,6 +2041,7 @@ function renderReviewStep(){
   const role = state.answers.reviewer_role || "";
   const roleOther = state.answers.reviewer_role_other || "";
   const affil = state.answers.reviewer_affiliation || "";
+  const exp = state.answers.review_experience || "";
 
   let chgHtml = "";
   if (!changes.length){
@@ -2070,6 +2094,7 @@ function renderReviewStep(){
       <h2 class="rev-h">검토자 정보</h2>
       <p class="kv"><b>검토자 직군</b> ${esc(role || "(미선택)")}${roleOther ? " — " + esc(roleOther) : ""}</p>
       <p class="kv"><b>소속 / 경력</b> ${esc(affil || "(작성하지 않음)")}</p>
+      <p class="kv"><b>기존 문진표 사용 경험</b> ${esc(exp || "(선택하지 않음)")}</p>
 
       <h2 class="rev-h">동의 현황</h2>
       <p class="kv"><b>① 연구 참여 (필수)</b> ${consentChecked("participation") ? "동의" : "미동의"}</p>
@@ -2130,6 +2155,7 @@ function buildColumns(){
     {id:"reviewer_role", label:"검토자_직군"},
     {id:"reviewer_role_other", label:"검토자_직군_기타"},
     {id:"reviewer_affiliation", label:"검토자_소속_경력"},
+    {id:"review_experience", label:"문진표_사용경험"},
   ];
   CONSENT_COLS.forEach(c => cols.push({id: c.id, label: c.label}));
   SECTIONS.forEach(s => s.items.forEach(it => {
@@ -2222,6 +2248,7 @@ function payloadToText(p){
   L.push("──────────────────────────────");
   L.push("검토자 직군: " + (p.answers.reviewer_role || "(미선택)") + (p.answers.reviewer_role_other ? " — " + p.answers.reviewer_role_other : ""));
   L.push("소속/경력: " + (p.answers.reviewer_affiliation || "(작성하지 않음)"));
+  L.push("기존 문진표 사용 경험: " + (p.answers.review_experience || "(선택하지 않음)"));
   L.push("동의 ① 연구 참여(필수): " + (p.answers.consent_participation || "미동의") + " · ② 민감정보(필수): " + (p.answers.consent_sensitive || "미동의") + " · ③ AI 보조처리(선택): " + (p.answers.consent_ai || "미동의") + " · ④ 면담 녹음·전사(선택): " + (p.answers.consent_recording || "미동의"));
   L.push("작성자 확인(휴대전화 뒷자리): " + (p.answers.respondent_phone_last4 || "(미입력)"));
   L.push("──────────────────────────────");
@@ -2350,6 +2377,7 @@ document.addEventListener("change", (e) => {
   if (t.type === "radio"){
     state.answers[t.dataset.field] = t.value;
     if (t.dataset.field === "reviewer_role"){ refreshRoleUI(); }
+    else if (t.dataset.field === "review_experience"){ refreshExpUI(); }
     else if (t.dataset.verdictRadio === "1"){ updateCardState(t.dataset.field); updateSectionUI(); }
     return;
   }
