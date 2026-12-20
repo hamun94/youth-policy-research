@@ -434,5 +434,5 @@
 - **④ `t4q2` 힌트** — `2차 문진표는 92개 검토 항목(하위 문항 포함)`으로 통일(`85응답` 잔존 0건).
 - **검증**: `scripts/test_survey_xlsx_roundtrip.py` **103 / 103**, `scripts/test_consent_survey.py` 통과, 편집기 `test_ui.py` **58 / 58**, 라이브 `scripts/verify_survey_wording_live.py` **361 / 361**(POST 0·JS 오류 0).
 - **배포**: `main` `fc3c552`, `gh-pages` `fb098c8` — 라이브 `index.html` 241,214바이트 · md5 `cc8066ba56eb9871ff52a4e0971edfef` = 로컬과 바이트 일치.
-- **동기화**: 엑셀 `downloads/건강특화_6종_웹설문_문항편집용.xlsx` 재추출(203,666바이트 · 문항별 편집 행 · `--dry-run` 변경 0건), 편집기 미니앱 `8e8e56a5-0062-48a9-8e55-b1d9c72c5ee5` 갱신(`api/changes` `count: 0` · `api/load` `n: 0`).
+- **동기화**: 엑셀 `downloads/건강특화_6종_웹설문_문항편집용.xlsx` 재추출(약 204KB(203,667바이트) · 문항별 편집 행 · `--dry-run` 변경 0건), 편집기 미니앱 `8e8e56a5-0062-48a9-8e55-b1d9c72c5ee5` 갱신(`api/changes` `count: 0` · `api/load` `n: 0`).
 - **재검토용 `.md` 2종**: `downloads/챗GPT_2차검토용_건강특화_전문가_웹설문_수정본.md` · `downloads/클로드_2차검토용_건강특화_전문가_웹설문_수정본.md` (1·2번 제외, 1차 반영 요약 포함, 민감정보 0건 · `scripts/verify_review_package_v2.py` 통과).
