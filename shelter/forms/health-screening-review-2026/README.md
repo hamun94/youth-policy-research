@@ -253,4 +253,4 @@
 - 원문 유지(미반영): ‘이유없이’·‘일주일동안’·‘충혈 된’ 등 원문 띄어쓰기 표기, ‘검토 의견은 2027년 문진표 개정에만 사용합니다.’(활용 범위 확대는 확인 필요).
 - **검증**: `build/verify.py` 로컬 **198 / 198 통과**(JS 오류 0·POST 0).
 
-- **배포**: `main` `1b91dc0`, `gh-pages` `955c49a`. 라이브 검증 `build/verify.py --url https://hamun94.github.io/youth-policy-research/screening-review/ --live` **184 / 184 통과**(POST 0·JS 오류 0) — 라이브 `index.html` 135,345바이트 = 로컬과 바이트 일치(md5 `85a72e18ab37162c90d981809157841e`).
+- **배포**: `main` `c0f99a5`, `gh-pages` `9b75c93`. 라이브 검증 `build/verify.py --url https://hamun94.github.io/youth-policy-research/screening-review/ --live` **184 / 184 통과**(POST 0·JS 오류 0) — 라이브 `index.html` 135,353바이트 = 로컬과 바이트 일치(md5 `fd35082bf2e3706bd2b41274ab2c07df`).

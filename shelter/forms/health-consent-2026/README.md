@@ -158,4 +158,4 @@
 - 서명 단계: `아래 참여자 정보를 입력한 뒤, 서명란에 손가락이나 마우스로 서명해 주세요.`, `동의서 사본을 받으시겠습니까?`(예(전자 사본 포함) / 아니오), `사본을 받을 이메일 주소 또는 수령 방법`, `연구자 서명과 날짜는 담당 연구자가 제출 내용을 확인한 뒤 기재합니다.`, 제출 결과 `담당 연구자가 제출 내용을 확인한 뒤 서명된 동의서 PDF를 생성합니다.`
 - **검증**: `build/verify.py` 로컬 **96 / 96 통과**(JS 오류 0·POST 0).
 
-- **배포**: `main` `1b91dc0`, `gh-pages` `955c49a`. 라이브 검증 `build/verify.py --url https://hamun94.github.io/youth-policy-research/consent/ --live` **58 / 58 통과**(POST 0·JS 오류 0) — 라이브 `index.html` 72,259바이트 = 로컬과 바이트 일치(md5 `2cee8f91f9a54c9d98d59acdaf8ea612`).
+- **배포**: `main` `c0f99a5`, `gh-pages` `9b75c93`. 라이브 검증 `build/verify.py --url https://hamun94.github.io/youth-policy-research/consent/ --live` **58 / 58 통과**(POST 0·JS 오류 0) — 라이브 `index.html` 72,262바이트 = 로컬과 바이트 일치(md5 `17d698277109484627a4304e2d3a3997`).
