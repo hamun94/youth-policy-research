@@ -336,3 +336,16 @@
 - 엑셀·편집기: `downloads/건강특화_6종_웹설문_문항편집용.xlsx` 재추출(약 200KB · 편집 행 1,254개 — 공통 35행, `g-privacy-youth` 4항목, 2번 시트에 ‘강화물 분리’ 0건), 편집기 미니앱 `8e8e56a5-0062-48a9-8e55-b1d9c72c5ee5` BASE 동기화(`test_ui.py` **58 / 58**, `api/changes` count 0·`api/load` n 0).
 - 검증: `scripts/test_survey_xlsx_roundtrip.py` **103 / 103** 통과, 라이브 `scripts/verify_survey_wording_live.py` **316 / 316** 통과(2번 ‘강화물 분리’·‘설문 완료와 무관하게’ 0건·개인정보 보호 안내 4항목, POST 0·JS 오류 0). `?type=2` 설문 데이터·화면에 두 문구 0건(같은 HTML 안의 랜딩 접기 상자와 3~5번 현장전문가 설문에는 남아 있음).
 - 배포: `main` `0299eb7`, `gh-pages` `b23f261` (232,297바이트 · md5 `d241a6d47e608d68175ecd66308759d2` · 라이브 동일).
+
+## 2026-12-20 반영 — ③④⑤ 현장전문가·랜딩 ‘강화물 분리’ 문구 일괄 삭제 (사례비 분리로 정리)
+
+사용자 요청(#29417)에 따라 `documents/health-special-web-survey/` 전체에서 **`강화물 분리 — 간식·기프티콘 등은 설문 완료와 무관하게 제공합니다.`** 문구를 모두 삭제하고, 개인정보 보호에 필요한 사례비·지급 신청서 분리 안내만 남겼습니다.
+
+- `build/common.py`:
+  - `PRIVACY_BULLETS_STAFF`(3·4·5번 첫 화면 ‘개인정보 보호 안내’) — 마지막 항목을 `사례비 분리 — 사례비·자문비는 지급 신청서로 분리하며, 응답서 안에 계좌·주민등록번호를 넣지 않습니다.`로 정리(5항목 유지).
+  - `COMMON_PRINCIPLES` — `강화물 분리` 항목을 `사례비 분리`(사례비·자문비는 지급 신청서로 분리…)로 교체.
+- `build/template.html`: 랜딩 ‘공통 원칙 여섯’ 접기 상자(`COMMON_PRINCIPLES_HTML`)의 `강화물 분리` 항목을 `사례비 분리`로 교체(6항목 유지).
+- 결과: `index.html`·`survey_data.json`·`build/` 전체에서 `강화물 분리`·`설문 완료와 무관하게`·`간식·기프티콘` **0건**, `사례비 분리` **4건**(랜딩 1 + 3·4·5번 각 1). 1번 초등 ‘선물’ 항목·2번 4항목 안내·6번 의료검수 안내는 그대로.
+- 엑셀·편집기: `downloads/건강특화_6종_웹설문_문항편집용.xlsx` 재추출(약 200KB · 편집 행 1,254개), `scripts/test_survey_xlsx_roundtrip.py` **103 / 103**, 편집기 미니앱 `8e8e56a5-0062-48a9-8e55-b1d9c72c5ee5` BASE 동기화(`g-privacy-staff` 5항목, `test_ui.py` **58 / 58**, `api/changes` count 0·`api/load` n 0). **`Code.gs`는 건드리지 않았습니다.**
+- 검증: 라이브 `scripts/verify_survey_wording_live.py` **321 / 321** 통과(라이브 HTML 전체 두 문구 0건 · `사례비 분리` 4건 · 3~5번 개인정보 보호 안내 5항목, POST 0·JS 오류 0).
+- 배포: `main` `9ab126d`, `gh-pages` `0ffd015` (232,123바이트 · md5 `1b8394ffba9834d791ba7ee641b00add` · 라이브 동일).
