@@ -91,7 +91,8 @@ LD_LIBRARY_PATH=/workspace/.libs/all:/workspace/.libs/usr/lib/x86_64-linux-gnu \
 ### 검증 결과
 
 - **로컬**: 82 / 82 통과 · 콘솔 에러 0 · JS 예외 0 · 외부 요청 0 (`preview/verify_report.json`)
-- **라이브**: (아래 ‘라이브 검증 결과’ 참조)
+- **라이브**(<https://hamun94.github.io/youth-policy-research/welfare-call-trainer/>): 82 / 82 통과 · 콘솔 에러 0 · JS 예외 0 · 외부 요청 0 (`preview/live/verify_report.json`, 스크린샷 `preview/live/`)
+- 라이브 `index.html` md5 `ea2367af7b4509904282133d1ea99681` = 로컬본과 바이트 일치 (128,861바이트)
 
 ## 배포 위치
 
