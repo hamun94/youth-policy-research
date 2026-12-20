@@ -403,5 +403,5 @@
   - `cardWho`: `의사·간호사·약사 등 보건의료 자문·검수위원 2명` → `연구수락자 한함`
 - **그대로 둔 것**: ⑤번 첫 화면 안내문의 `대상 — 건강특화형 청소년쉼터 및 정신건강 거점쉼터(의정부 포함 4곳)의 실무자 또는 기관장` 문단, ⑥번 `title`·`cardTitle`(`검수용 — 의료(보건의료 자문·검수위원)` / `검수용 — 의료 (보건의료 자문·검수위원)`), 문항·보기·응답칸 수.
 - **검증**: `scripts/test_survey_xlsx_roundtrip.py` **103 / 103**, `scripts/test_consent_survey.py` 통과, 편집기 `test_ui.py` **58 / 58**, 라이브 `scripts/verify_survey_wording_live.py` **356 / 356** 통과(POST 0·JS 오류 0, 9건 신규 검사 포함).
-- **엑셀·편집기**: `downloads/건강특화_6종_웹설문_문항편집용.xlsx` 재추출(**201,168바이트** · 편집 행 1,250개 · 공통 35행), `documents/health-special-web-survey-editor-verify/build_base.py` → `base.json`(1,316키)·`editor_meta.py`·`index.html` 재생성 후 미니앱 `8e8e56a5-0062-48a9-8e55-b1d9c72c5ee5` 갱신, 반영 끝난 저장분 9건 정리(`api/changes` **count 0** · `api/load` **n 0**). **`Code.gs`는 건드리지 않았습니다.**
+- **엑셀·편집기**: `downloads/건강특화_6종_웹설문_문항편집용.xlsx` 재추출(**약 201KB** · 편집 행 1,250개 · 공통 35행), `documents/health-special-web-survey-editor-verify/build_base.py` → `base.json`(1,316키)·`editor_meta.py`·`index.html` 재생성 후 미니앱 `8e8e56a5-0062-48a9-8e55-b1d9c72c5ee5` 갱신, 반영 끝난 저장분 9건 정리(`api/changes` **count 0** · `api/load` **n 0**). **`Code.gs`는 건드리지 않았습니다.**
 - **배포**: `main` `a8b839c`, `gh-pages` `d87a0a3` (236,293바이트 · md5 `16fce33a3ab229fc0a55a42e628da429` · 라이브 동일).
