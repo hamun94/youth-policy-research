@@ -1,5 +1,6 @@
 /**
- * 2027년 거리·가정 밖 청소년 건강 스크리닝 — 1·2차 문진표 문항 검토 응답 저장 (Google Apps Script)
+ * 2027년 거리·가정 밖 청소년 건강 스크리닝 — 문항 검토 응답 저장 (Google Apps Script)
+ *  1차 문진표(2018) · 2차 문진표(2018) · 3차 약식 스크리닝(2026 포텐)
  * 의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’ · 사단법인 청소년문화공동체 십대지기
  * ---------------------------------------------------------------------------
  * 기존 ‘건강특화 6종 웹 설문지’의 Code.gs 와 같은 형식입니다.
@@ -194,7 +195,7 @@ function safeCell_(s) {
 function testInsert() {
   var payload = {
     survey_type: "7",
-    survey_title: "건강 스크리닝 1·2차 문항 검토",
+    survey_title: "건강 스크리닝 문항 검토 — 1차 문진표(2018)·2차 문진표(2018)·3차 약식 스크리닝(2026 포텐)",
     submission_id: "TEST-" + Date.now(),
     submitted_at: Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss"),
     locale: "ko-KR",
@@ -202,8 +203,10 @@ function testInsert() {
     columns: [
       { id: "reviewer_role", label: "검토자_직군" },
       { id: "review_experience", label: "문진표_사용경험" },
-      { id: "t1a_1", label: "1차 1 판정" },
-      { id: "t1a_1__c", label: "1차 1 의견" },
+      { id: "t1a_1", label: "1차 문진표(2018) 1 판정" },
+      { id: "t1a_1__c", label: "1차 문진표(2018) 1 의견" },
+      { id: "t3a_1", label: "3차 약식 스크리닝(2026 포텐) 1 판정" },
+      { id: "t3a_1__c", label: "3차 약식 스크리닝(2026 포텐) 1 의견" },
       { id: "summary_changes", label: "수정·삭제_제안_요약" },
       { id: "respondent_phone_last4", label: "작성자_휴대전화_뒷자리" }
     ],
@@ -212,7 +215,9 @@ function testInsert() {
       review_experience: "처음 봄(모름)",
       t1a_1: "수정 필요",
       t1a_1__c: "테스트 의견",
-      summary_changes: "1차 1(수정 필요)",
+      t3a_1: "유지(적절)",
+      t3a_1__c: "",
+      summary_changes: "1차 문진표(2018) 1(수정 필요)",
       respondent_phone_last4: "1234"
     }
   };

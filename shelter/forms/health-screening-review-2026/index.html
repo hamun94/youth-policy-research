@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#16506f">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316506f'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3E%E2%9C%93%3C/text%3E%3C/svg%3E">
-<title>거리청소년 1·2차 문진표 문항 검토 — 2027 건강 스크리닝 · 의정부시일시청소년쉼터(이동형) 포텐</title>
-<meta name="description" content="2027년 거리·가정 밖 청소년 건강 스크리닝에 활용할 거리청소년 1차·2차 문진표의 문항별 검토 페이지 — 의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’ · 사단법인 청소년문화공동체 십대지기.">
+<title>1차 문진표(2018) · 2차 문진표(2018) · 3차 약식 스크리닝(2026 포텐) 문항 검토 — 2027 건강 스크리닝 · 의정부시일시청소년쉼터(이동형) 포텐</title>
+<meta name="description" content="2027년 거리·가정 밖 청소년 건강 스크리닝에 활용할 1차 문진표(2018) · 2차 문진표(2018) · 3차 약식 스크리닝(2026 포텐)의 문항별 검토 페이지 — 의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’ · 사단법인 청소년문화공동체 십대지기.">
 <style>
 :root{
   --bg:#f3f6fb; --card:#fff; --ink:#13202c; --sub:#586a7c; --line:#d8e0eb; --line-soft:#e9eef5;
@@ -63,6 +63,23 @@ code{background:#eef3f9;padding:1px 5px;border-radius:5px;font-size:.88em;word-b
 .tab.done .tab-cnt{color:var(--ok)}
 .tab.on{border-color:var(--brand);background:var(--brand);color:#fff}
 .tab.on .tab-cnt{color:#ffe08a}
+
+/* ===================== STAGE SUBTABS / POINTS ===================== */
+.subtabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 10px;margin:0 -2px 8px;scrollbar-width:thin}
+.subchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:#3a4b5d;font-size:.78rem;font-weight:800;white-space:nowrap}
+.subchip-cnt{font-size:.68rem;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.subchip.done{border-color:#bfe0cf;background:#f5fbf8}
+.subchip.done .subchip-cnt{color:var(--ok)}
+.area-block{scroll-margin-top:150px}
+.stage-points{margin:10px 0 0;background:#fffaf0;border:1px solid #ecd3a6;border-radius:12px;padding:10px 13px}
+.stage-points h3{font-size:.86rem;color:#8a5a00;margin-bottom:4px}
+.stage-points ol{margin:0;padding-left:1.25em;font-size:.86rem;color:#4a3b1a;line-height:1.55}
+.stage-points li{margin:3px 0}
+.qstat{margin:8px 0 0 44px;font-size:.78rem;font-weight:700;color:#35475a;background:#f4f8fc;border:1px solid var(--line-soft);border-radius:9px;padding:5px 9px;line-height:1.45}
+.qstat-tag{font-size:.68rem;font-weight:800;color:#fff;background:var(--brand-2);border-radius:999px;padding:1px 7px;margin-right:4px}
+.ref-chip{display:inline-block;font-size:.68rem;font-weight:800;border-radius:999px;padding:2px 9px;line-height:1.4;border:1px solid #9fc3da;background:#fff;color:var(--brand)}
+.ref-chip:active{background:var(--brand-soft)}
+.qcard.flash{box-shadow:0 0 0 3px rgba(242,179,61,.95), var(--shadow)}
 
 /* ===================== SECTION TOOLS ===================== */
 .sec-tools{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:0 0 14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
@@ -274,7 +291,7 @@ textarea.text-input{resize:vertical;min-height:88px;line-height:1.55}
 
 /* ===================== RESPONSIVE ===================== */
 @media (max-width:420px){
-  .qopts,.qsub,.qnote{margin-left:0}
+  .qopts,.qsub,.qnote,.qstat{margin-left:0}
   .vbtn{font-size:.82rem;min-height:48px}
   .top-title{font-size:.95rem}
 }
@@ -285,7 +302,7 @@ textarea.text-input{resize:vertical;min-height:88px;line-height:1.55}
   .intro-top h1{font-size:1.7rem}
 }
 @media print{
-  .topbar,.navbar,.tabs,.sec-tools,.verdict{display:none}
+  .topbar,.navbar,.tabs,.subtabs,.sec-tools,.verdict{display:none}
   body{background:#fff}
   .wrap{padding:0}
   .qcard,.intro-card{box-shadow:none;break-inside:avoid}
@@ -308,9 +325,9 @@ textarea.text-input{resize:vertical;min-height:88px;line-height:1.55}
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHU4NbdXqPHFGuct4fd0jr9u9WnMPUIG-VUNELWysSzHUOvQP35DpS-ss32azQembD/exec";
 
 const APP_NAME = "forten-health-screening-review-2026";
-const APP_VERSION = "2026-12-19";
+const APP_VERSION = "2026-12-20";
 const SURVEY_TYPE = "7";
-const SURVEY_TITLE = "건강 스크리닝 1·2차 문항 검토";
+const SURVEY_TITLE = "건강 스크리닝 문항 검토 — 1차 문진표(2018)·2차 문진표(2018)·3차 약식 스크리닝(2026 포텐)";
 const SHEET_TAB = "7_스크리닝검토";
 
 const VERDICTS = ["유지(적절)", "수정 필요", "삭제 제안"];
@@ -318,19 +335,17 @@ const PHONE4_MSG = "작성자 확인을 위해 휴대전화 뒷자리 4자리를
 
 /* ---- 참여 전 동의 단계 (개인정보 보호법 제22조·제23조에 따른 필수/선택 분리 동의) ---- */
 const CONSENT_MSG = "필수 동의 항목(①, ②)에 체크해 주세요.";
-const CONSENT_KEYS = ["participation", "sensitive", "ai", "recording"];
+const CONSENT_KEYS = ["participation", "sensitive", "ai"];
 const CONSENT_COLS = [
   {id:"consent_participation", label:"동의_1_연구참여_필수"},
   {id:"consent_sensitive", label:"동의_2_민감정보_필수"},
   {id:"consent_ai", label:"동의_3_AI보조처리_선택"},
-  {id:"consent_recording", label:"동의_4_면담녹음_선택"},
 ];
 const CONSENT_TEXT = {
-  all: "전체 동의 — 아래 네 항목을 모두 읽고 동의합니다. (전체 동의는 네 항목을 한 번에 체크하는 기능이며, 항목별로 따로 체크·해제할 수도 있습니다.)",
+  all: "전체 동의 — 아래 세 항목을 모두 읽고 동의합니다. (전체 동의는 세 항목을 한 번에 체크하는 기능이며, 항목별로 따로 체크·해제할 수도 있습니다.)",
   participation: "① 연구 참여에 동의합니다. (필수 — 동의하지 않으면 설문이 열리지 않습니다.)",
   sensitive: "② 건강·정신건강 등 민감정보를 연구 목적으로 수집·처리하는 데 동의합니다. (필수 — 본 검토는 문항 검토용이나 연구 자료 관리 기준에 따릅니다.)",
-  ai: "③ 익명화한 자료를 전사·요약·분류 등 연구 보조 목적으로 AI로 처리하는 데 동의합니다. (선택 — AI는 진단·판정을 하지 않으며, 동의하지 않아도 참여할 수 있습니다.)",
-  recording: "④ 면담 녹음과 전사에 동의합니다. (선택 · 해당 시 — 동의하지 않아도 메모 기록으로 참여할 수 있습니다.)",
+  ai: "③ 익명화한 자료를 요약·분류 등 연구 보조 목적으로 AI로 처리하는 데 동의합니다. (선택 — AI는 진단·판정을 하지 않으며, 동의하지 않아도 참여할 수 있습니다.)",
 };
 const CONSENT_NOTE = "실명·연락처·학교명·상세 사례는 AI에 입력하지 않습니다.";
 const CONSENT_RETENTION = [
@@ -339,7 +354,7 @@ const CONSENT_RETENTION = [
   "사례비 지급 정보는 별도 신청서로 분리해 받습니다.",
 ];
 function defaultAnswers(){
-  return {consent_participation:"미동의", consent_sensitive:"미동의", consent_ai:"미동의", consent_recording:"미동의"};
+  return {consent_participation:"미동의", consent_sensitive:"미동의", consent_ai:"미동의"};
 }
 
 const DATA = {
@@ -360,37 +375,109 @@ const DATA = {
  ],
  "overallFields": [
   {
-   "id": "overall_add",
+   "id": "overall_3rd_usability",
    "no": "1",
+   "title": "3차 약식 스크리닝(2026 포텐) — 현장에서 바로 쓸 수 있는지 (실무 활용성·소요시간·부담)",
+   "hint": "실무자 입장에서 3차 약식 스크리닝(2026 포텐) 18문항을 아웃리치·쉼터 현장에서 바로 쓸 수 있는지 적어 주세요. 소요시간, 실무자 확인·대응 부담, 1~9번과 10~18번을 나눠 제시한 방식 등에 대한 의견을 환영합니다.",
+   "placeholder": "예: 현장에서 3분 안팎이면 충분함 / 위기문항 ‘예’ 응답 후 대응 부담이 큼 / 실무자용 확인란·안내문이 함께 있으면 좋겠음 등.",
+   "rows": 4
+  },
+  {
+   "id": "overall_3rd_difficulty",
+   "no": "2",
+   "title": "문항 내용이 어렵거나 청소년이 읽고 응답하기 부담스러운 부분",
+   "hint": "청소년이 읽고 이해하기 어렵거나, 묻기·답하기 부담스러운 문항·표현이 있으면 3차 약식 스크리닝(2026 포텐) 문항 번호와 함께 적어 주세요.",
+   "placeholder": "예: 11번 ‘과도하게 좋은 기분’은 이해하기 어려움 / 9·12번은 부담스러워 쉬운 말로 바꿀 필요 / ‘예·아니오’만 있어 답하기 싫을 때 선택지가 필요함 등.",
+   "rows": 4
+  },
+  {
+   "id": "overall_3rd_elementary",
+   "no": "3",
+   "title": "초등학생(만 9~12세) 눈높이 조정 — 꼭 풀어야 할 문항·표현",
+   "hint": "초등학생(만 9~12세)용은 최종 문항이 선정된 뒤 눈높이에 맞춰 어휘·표현을 별도로 수정할 예정입니다. 초등 눈높이로 다듬을 때 꼭 풀어야 할 문항·표현(어려운 낱말, 성건강·자살·자해 문항의 표현 등)을 적어 주세요.",
+   "placeholder": "예: ‘성기 주변’·‘사마귀’·‘고름’ → 쉬운 말로 / 11번 ‘과도하게 좋은 기분’ → 행동으로 풀어쓰기 / 16·17번은 쉬운 말로 직접 묻되 ‘어른이 함께한다’는 안내 먼저 등.",
+   "rows": 4
+  },
+  {
+   "id": "overall_add",
+   "no": "4",
    "title": "추가가 필요한 문항이나 증상",
-   "hint": "2027년 문진표에 새로 넣었으면 하는 문항이나 증상이 있으면 적어 주세요.",
-   "placeholder": "예: ○○ 증상 관련 문항, ○○ 선별도구 문항 — 어떤 청소년에게 왜 필요한지 함께 적어 주세요.",
+   "hint": "2027년 문진표에 새로 넣었으면 하는 문항이나 증상이 있으면 적어 주세요. 1차 문진표(2018)·2차 문진표(2018)와 3차 약식 스크리닝(2026 포텐)을 비교해 보시고, 3차에 빠진 문항이나 새로 필요한 문항을 알려 주셔도 좋습니다.",
+   "placeholder": "예: 3차 약식 스크리닝(2026 포텐)에 ○○ 문항 추가 — 어떤 청소년에게 왜 필요한지 함께 적어 주세요.",
    "rows": 4
   },
   {
    "id": "overall_remove",
-   "no": "2",
+   "no": "5",
    "title": "현장에서 삭제·통합이 필요한 문항",
    "hint": "중복되거나 현장에서 쓰기 어렵다고 보는 문항이 있으면 문항 번호와 이유를 적어 주세요.",
-   "placeholder": "예: 2차① 15·16은 의미가 겹쳐 통합이 좋겠다 / 1차 11은 현장에서 묻기 어렵다.",
+   "placeholder": "예: 2차 문진표(2018) ① 15·16은 의미가 겹쳐 통합이 좋겠다 / 1차 문진표(2018) 11은 현장에서 묻기 어렵다.",
    "rows": 4
   },
   {
    "id": "overall_age_gender",
-   "no": "3",
-   "title": "연령(초등/중고)·성별 구분에 대한 의견",
+   "no": "6",
+   "title": "연령(초등/중고)·성별 문항 구분에 대한 의견",
    "hint": "초등학생용과 중·고등학생용을 나눌 필요가 있는지, 남자·여자 청소년 문항 구분이 적절한지에 대한 의견을 적어 주세요.",
    "placeholder": "예: 초등학생은 어휘를 더 쉽게 바꿔 별도 구성 필요 / 남자 청소년 전용 문항 보완 필요 등.",
    "rows": 4
   }
  ],
+ "stages": [
+  {
+   "id": "t1",
+   "tab": "1차 문진표(2018)",
+   "sub": "2018년 거리청소년 1차 문진표 · 22문항",
+   "note": "2018년 10월 의정부시일시청소년쉼터(이동형) ‘포텐’에서 개발한 거리청소년 1차 문진표(원문 1쪽)입니다. ① 남·여 청소년 모두 작성(1~18번, 18문항)과 ② 여자 청소년만 작성(19~22번, 4문항)으로 되어 있습니다.",
+   "sections": [
+    "t1a",
+    "t1b"
+   ],
+   "n": 22
+  },
+  {
+   "id": "t2",
+   "tab": "2차 문진표(2018)",
+   "sub": "2018년 거리청소년 2차 문진표 · 92문항",
+   "note": "2018년 10월 포텐에서 개발한 거리청소년 2차 문진표(원문 4쪽)입니다. ① 일반적인 증상부터 ⑥ 일반적 사항까지 6개 영역, 하위 문항을 포함해 92문항입니다.",
+   "sections": [
+    "t2a",
+    "t2b",
+    "t2c",
+    "t2d",
+    "t2e",
+    "t2f"
+   ],
+   "n": 92
+  },
+  {
+   "id": "t3",
+   "tab": "3차 약식 스크리닝(2026 포텐)",
+   "sub": "2026년 현장에서 쓴 약식 건강 문진 · 18문항",
+   "note": "2026년 11월 25일(수)~26일(목) 아웃리치에서 포텐이 QR 건강 문진표로 실제 활용한 18문항입니다(만 9~24세 114명 참여, 『2026년 청소년 건강 프로그램(건강 문진표) 결과보고서』). 2018년 1차 문진표 22문항에서 여성 전용 4문항을 빼고 추린 구성(신체 증상 10 · 정서·정신건강 6 · 위기문항 2)입니다. 2026년에는 응답 부담을 줄이려고 1~9번과 10~18번을 나눠 제시했습니다. 문항마다 2026년 실제 ‘예’ 응답 수·비율을 함께 표시했습니다(참고용이며 의학적 진단이 아닙니다).",
+   "sections": [
+    "t3a",
+    "t3b",
+    "t3c"
+   ],
+   "n": 18,
+   "pointsTitle": "3차 약식 스크리닝(2026 포텐) — 이 세 가지를 중점으로 봐 주세요",
+   "points": [
+    "실무자 입장에서 약식 스크리닝을 현장에서 바로 쓸 만한지 — 실무 활용성·소요시간·부담",
+    "문항 내용이 어렵거나 청소년이 읽고 응답하기 부담스러운 부분이 있는지",
+    "초등학생(만 9~12세)용은 최종 문항이 선정된 뒤 눈높이에 맞춰 어휘·표현을 별도로 수정할 예정입니다. 초등 눈높이로 다듬을 때 꼭 풀어야 할 문항·표현은 무엇인지"
+   ]
+  }
+ ],
  "sections": [
   {
    "id": "t1a",
+   "stage": "t1",
    "part": "1차",
-   "tab": "1차① 남·여 공통",
-   "prefix": "1차",
-   "kicker": "1차 문진표 · 원문 1쪽",
+   "short": "① 남·여 공통",
+   "tab": "① 남·여 공통",
+   "prefix": "1차 문진표(2018)",
+   "kicker": "1차 문진표(2018) · 원문 1쪽",
    "title": "① 남·여 청소년 모두 작성 (1~18번)",
    "note": "원문 「1. 다음과 같은 증상이 있으면 모두 ∨표를 해주십시오.」 · 응답 형식: 예 / 아니오",
    "items": [
@@ -399,153 +486,191 @@ const DATA = {
      "text": "현재 감기에 걸렸다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3a_1",
      "id": "t1a_1",
-     "label": "1차 1"
+     "label": "1차 문진표(2018) 1",
+     "stage": "t1"
     },
     {
      "no": "2",
      "text": "지난 한 주간 속쓰림이나 복통이 있었다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3a_2",
      "id": "t1a_2",
-     "label": "1차 2"
+     "label": "1차 문진표(2018) 2",
+     "stage": "t1"
     },
     {
      "no": "3",
      "text": "지난 한 주간 잇몸에 염증이나 치통이 있었다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3a_3",
      "id": "t1a_3",
-     "label": "1차 3"
+     "label": "1차 문진표(2018) 3",
+     "stage": "t1"
     },
     {
      "no": "4",
      "text": "지난 한 주간 피부 염증으로 가려움이나 통증이 있었다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3a_4",
      "id": "t1a_4",
-     "label": "1차 4"
+     "label": "1차 문진표(2018) 4",
+     "stage": "t1"
     },
     {
      "no": "5",
      "text": "지난 한 주간 눈에 눈꼽이 자주 끼거나 빨갛게 충혈된 적이 있다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3a_5",
      "id": "t1a_5",
-     "label": "1차 5"
+     "label": "1차 문진표(2018) 5",
+     "stage": "t1"
     },
     {
      "no": "6",
      "text": "지난 한 주간 귀에 통증이 있거나 고름이 나온 적이 있다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3a_6",
      "id": "t1a_6",
-     "label": "1차 6"
+     "label": "1차 문진표(2018) 6",
+     "stage": "t1"
     },
     {
      "no": "7",
      "text": "지금 현재 다치거나 찢어진 부위가 있다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3a_7",
      "id": "t1a_7",
-     "label": "1차 7"
+     "label": "1차 문진표(2018) 7",
+     "stage": "t1"
     },
     {
      "no": "8",
      "text": "지난 한 주간 소변을 볼 때 따끔거리거나 통증이 있었다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3a_8",
      "id": "t1a_8",
-     "label": "1차 8"
+     "label": "1차 문진표(2018) 8",
+     "stage": "t1"
     },
     {
      "no": "9",
      "text": "지난 한 주간 성기 주변에 사마귀가 있거나 고름이 나온 적이 있다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3a_9",
      "id": "t1a_9",
-     "label": "1차 9"
+     "label": "1차 문진표(2018) 9",
+     "stage": "t1"
     },
     {
      "no": "10",
      "text": "지난 한 달간 특별한 이유없이 슬프고 우울한 적이 많았다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3b_10",
      "id": "t1a_10",
-     "label": "1차 10"
+     "label": "1차 문진표(2018) 10",
+     "stage": "t1"
     },
     {
      "no": "11",
      "text": "지난 1년간 특별한 이유 없이 과도하게 좋은 기분이 일주일 이상 지속된 적이 있다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3b_11",
      "id": "t1a_11",
-     "label": "1차 11"
+     "label": "1차 문진표(2018) 11",
+     "stage": "t1"
     },
     {
      "no": "12",
      "text": "지난 한 달간 특별한 이유 없이 불안해지거나, 숨이 막혀 질식할 것 같은 공포를 느낀 적이 있다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3b_12",
      "id": "t1a_12",
-     "label": "1차 12"
+     "label": "1차 문진표(2018) 12",
+     "stage": "t1"
     },
     {
      "no": "13",
      "text": "지난 한 달간 잠들기가 어렵거나 자다가 깰 때가 자주 있었다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3b_13",
      "id": "t1a_13",
-     "label": "1차 13"
+     "label": "1차 문진표(2018) 13",
+     "stage": "t1"
     },
     {
      "no": "14",
      "text": "지난 한 달간 주변에 사람이 없는데도 어떤 소리가 들리거나 헛것을 본 적이 있다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3b_14",
      "id": "t1a_14",
-     "label": "1차 14"
+     "label": "1차 문진표(2018) 14",
+     "stage": "t1"
     },
     {
      "no": "15",
      "text": "지난 한 달간 누군가가 나를 해치려 하거나, 사람들이 나에 대해 수군대는 것 같은 느낌이 들 때가 있었다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3b_15",
      "id": "t1a_15",
-     "label": "1차 15"
+     "label": "1차 문진표(2018) 15",
+     "stage": "t1"
     },
     {
      "no": "16",
      "text": "지난 1년 동안 심각하게 자살을 생각하거나 시도한 적이 있다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3c_16",
      "id": "t1a_16",
-     "label": "1차 16"
+     "label": "1차 문진표(2018) 16",
+     "stage": "t1"
     },
     {
      "no": "17",
      "text": "지난 1년 동안 칼이나 날카로운 물건으로 몸에 상처를 낸 적이 있다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3c_17",
      "id": "t1a_17",
-     "label": "1차 17"
+     "label": "1차 문진표(2018) 17",
+     "stage": "t1"
     },
     {
      "no": "18",
      "text": "지난 한 주간 참기 힘든 두통이 있었다.",
      "tag": "common",
      "resp": "예 / 아니오",
+     "ref": "t3a_18",
      "id": "t1a_18",
-     "label": "1차 18"
+     "label": "1차 문진표(2018) 18",
+     "stage": "t1"
     }
    ]
   },
   {
    "id": "t1b",
+   "stage": "t1",
    "part": "1차",
-   "tab": "1차② 여자 청소년",
-   "prefix": "1차",
-   "kicker": "1차 문진표 · 원문 1쪽",
+   "short": "② 여자 청소년",
+   "tab": "② 여자 청소년",
+   "prefix": "1차 문진표(2018)",
+   "kicker": "1차 문진표(2018) · 원문 1쪽",
    "title": "② 여자 청소년만 작성 (19~22번)",
    "note": "원문 왼쪽 칸 표기 「여자 청소년만 작성」 · 응답 형식: 예 / 아니오",
    "items": [
@@ -555,7 +680,8 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t1b_19",
-     "label": "1차 19"
+     "label": "1차 문진표(2018) 19",
+     "stage": "t1"
     },
     {
      "no": "20",
@@ -563,7 +689,8 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t1b_20",
-     "label": "1차 20"
+     "label": "1차 문진표(2018) 20",
+     "stage": "t1"
     },
     {
      "no": "21",
@@ -571,7 +698,8 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t1b_21",
-     "label": "1차 21"
+     "label": "1차 문진표(2018) 21",
+     "stage": "t1"
     },
     {
      "no": "22",
@@ -579,16 +707,19 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t1b_22",
-     "label": "1차 22"
+     "label": "1차 문진표(2018) 22",
+     "stage": "t1"
     }
    ]
   },
   {
    "id": "t2a",
+   "stage": "t2",
    "part": "2차",
+   "short": "① 일반 증상",
    "tab": "2차① 일반 증상",
-   "prefix": "2차①",
-   "kicker": "2차 문진표 · 원문 1쪽",
+   "prefix": "2차 문진표(2018) ①",
+   "kicker": "2차 문진표(2018) · 원문 1쪽",
    "title": "① 일반적인 증상 (1~29번)",
    "note": "원문 「1. 다음은 일반적인 증상에 대한 내용입니다. 지난 한 주간 다음과 같은 증상이 있으면 모두 ∨표를 해주십시오.」 · 응답 형식: 예 / 아니오",
    "items": [
@@ -598,7 +729,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_1",
-     "label": "2차① 1"
+     "label": "2차 문진표(2018) ① 1",
+     "stage": "t2"
     },
     {
      "no": "2",
@@ -606,7 +738,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_2",
-     "label": "2차① 2"
+     "label": "2차 문진표(2018) ① 2",
+     "stage": "t2"
     },
     {
      "no": "3",
@@ -614,7 +747,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_3",
-     "label": "2차① 3"
+     "label": "2차 문진표(2018) ① 3",
+     "stage": "t2"
     },
     {
      "no": "4",
@@ -622,7 +756,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_4",
-     "label": "2차① 4"
+     "label": "2차 문진표(2018) ① 4",
+     "stage": "t2"
     },
     {
      "no": "5",
@@ -630,7 +765,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_5",
-     "label": "2차① 5"
+     "label": "2차 문진표(2018) ① 5",
+     "stage": "t2"
     },
     {
      "no": "6",
@@ -638,7 +774,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_6",
-     "label": "2차① 6"
+     "label": "2차 문진표(2018) ① 6",
+     "stage": "t2"
     },
     {
      "no": "7",
@@ -646,7 +783,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_7",
-     "label": "2차① 7"
+     "label": "2차 문진표(2018) ① 7",
+     "stage": "t2"
     },
     {
      "no": "8",
@@ -654,7 +792,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_8",
-     "label": "2차① 8"
+     "label": "2차 문진표(2018) ① 8",
+     "stage": "t2"
     },
     {
      "no": "9",
@@ -662,7 +801,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_9",
-     "label": "2차① 9"
+     "label": "2차 문진표(2018) ① 9",
+     "stage": "t2"
     },
     {
      "no": "10",
@@ -670,7 +810,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_10",
-     "label": "2차① 10"
+     "label": "2차 문진표(2018) ① 10",
+     "stage": "t2"
     },
     {
      "no": "11",
@@ -678,7 +819,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_11",
-     "label": "2차① 11"
+     "label": "2차 문진표(2018) ① 11",
+     "stage": "t2"
     },
     {
      "no": "12",
@@ -686,7 +828,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_12",
-     "label": "2차① 12"
+     "label": "2차 문진표(2018) ① 12",
+     "stage": "t2"
     },
     {
      "no": "13",
@@ -694,7 +837,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_13",
-     "label": "2차① 13"
+     "label": "2차 문진표(2018) ① 13",
+     "stage": "t2"
     },
     {
      "no": "14",
@@ -702,7 +846,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_14",
-     "label": "2차① 14"
+     "label": "2차 문진표(2018) ① 14",
+     "stage": "t2"
     },
     {
      "no": "15",
@@ -710,7 +855,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_15",
-     "label": "2차① 15"
+     "label": "2차 문진표(2018) ① 15",
+     "stage": "t2"
     },
     {
      "no": "16",
@@ -718,7 +864,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_16",
-     "label": "2차① 16"
+     "label": "2차 문진표(2018) ① 16",
+     "stage": "t2"
     },
     {
      "no": "17",
@@ -726,7 +873,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_17",
-     "label": "2차① 17"
+     "label": "2차 문진표(2018) ① 17",
+     "stage": "t2"
     },
     {
      "no": "18",
@@ -734,7 +882,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_18",
-     "label": "2차① 18"
+     "label": "2차 문진표(2018) ① 18",
+     "stage": "t2"
     },
     {
      "no": "19",
@@ -742,7 +891,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_19",
-     "label": "2차① 19"
+     "label": "2차 문진표(2018) ① 19",
+     "stage": "t2"
     },
     {
      "no": "20",
@@ -750,7 +900,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_20",
-     "label": "2차① 20"
+     "label": "2차 문진표(2018) ① 20",
+     "stage": "t2"
     },
     {
      "no": "21",
@@ -758,7 +909,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_21",
-     "label": "2차① 21"
+     "label": "2차 문진표(2018) ① 21",
+     "stage": "t2"
     },
     {
      "no": "22",
@@ -766,7 +918,8 @@ const DATA = {
      "tag": "male",
      "resp": "예 / 아니오",
      "id": "t2a_22",
-     "label": "2차① 22"
+     "label": "2차 문진표(2018) ① 22",
+     "stage": "t2"
     },
     {
      "no": "23",
@@ -774,7 +927,8 @@ const DATA = {
      "tag": "male",
      "resp": "예 / 아니오",
      "id": "t2a_23",
-     "label": "2차① 23"
+     "label": "2차 문진표(2018) ① 23",
+     "stage": "t2"
     },
     {
      "no": "24",
@@ -782,7 +936,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_24",
-     "label": "2차① 24"
+     "label": "2차 문진표(2018) ① 24",
+     "stage": "t2"
     },
     {
      "no": "25",
@@ -790,7 +945,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_25",
-     "label": "2차① 25"
+     "label": "2차 문진표(2018) ① 25",
+     "stage": "t2"
     },
     {
      "no": "26",
@@ -798,7 +954,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_26",
-     "label": "2차① 26"
+     "label": "2차 문진표(2018) ① 26",
+     "stage": "t2"
     },
     {
      "no": "27",
@@ -806,7 +963,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_27",
-     "label": "2차① 27"
+     "label": "2차 문진표(2018) ① 27",
+     "stage": "t2"
     },
     {
      "no": "28",
@@ -814,7 +972,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_28",
-     "label": "2차① 28"
+     "label": "2차 문진표(2018) ① 28",
+     "stage": "t2"
     },
     {
      "no": "29",
@@ -822,16 +981,19 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2a_29",
-     "label": "2차① 29"
+     "label": "2차 문진표(2018) ① 29",
+     "stage": "t2"
     }
    ]
   },
   {
    "id": "t2b",
+   "stage": "t2",
    "part": "2차",
+   "short": "② 한 달 경험",
    "tab": "2차② 한 달 경험",
-   "prefix": "2차②",
-   "kicker": "2차 문진표 · 원문 2쪽",
+   "prefix": "2차 문진표(2018) ②",
+   "kicker": "2차 문진표(2018) · 원문 2쪽",
    "title": "② 지난 한 달 간 자신이 경험한 것 (1~16번)",
    "note": "원문 「2. 다음 내용을 읽고 지난 한 달 간 자신이 경험한 것에 해당되면 ‘예’, 그렇지 않으면 ‘아니오’에 ∨표 해주십시오.」 · 응답 형식: 예 / 아니오",
    "items": [
@@ -841,7 +1003,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_1",
-     "label": "2차② 1"
+     "label": "2차 문진표(2018) ② 1",
+     "stage": "t2"
     },
     {
      "no": "2",
@@ -849,7 +1012,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_2",
-     "label": "2차② 2"
+     "label": "2차 문진표(2018) ② 2",
+     "stage": "t2"
     },
     {
      "no": "3",
@@ -857,7 +1021,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_3",
-     "label": "2차② 3"
+     "label": "2차 문진표(2018) ② 3",
+     "stage": "t2"
     },
     {
      "no": "4",
@@ -865,7 +1030,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_4",
-     "label": "2차② 4"
+     "label": "2차 문진표(2018) ② 4",
+     "stage": "t2"
     },
     {
      "no": "5",
@@ -873,7 +1039,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_5",
-     "label": "2차② 5"
+     "label": "2차 문진표(2018) ② 5",
+     "stage": "t2"
     },
     {
      "no": "6",
@@ -881,7 +1048,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_6",
-     "label": "2차② 6"
+     "label": "2차 문진표(2018) ② 6",
+     "stage": "t2"
     },
     {
      "no": "7",
@@ -889,7 +1057,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_7",
-     "label": "2차② 7"
+     "label": "2차 문진표(2018) ② 7",
+     "stage": "t2"
     },
     {
      "no": "8",
@@ -897,7 +1066,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_8",
-     "label": "2차② 8"
+     "label": "2차 문진표(2018) ② 8",
+     "stage": "t2"
     },
     {
      "no": "9",
@@ -905,7 +1075,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_9",
-     "label": "2차② 9"
+     "label": "2차 문진표(2018) ② 9",
+     "stage": "t2"
     },
     {
      "no": "10",
@@ -913,7 +1084,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_10",
-     "label": "2차② 10"
+     "label": "2차 문진표(2018) ② 10",
+     "stage": "t2"
     },
     {
      "no": "11",
@@ -921,7 +1093,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_11",
-     "label": "2차② 11"
+     "label": "2차 문진표(2018) ② 11",
+     "stage": "t2"
     },
     {
      "no": "12",
@@ -929,7 +1102,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_12",
-     "label": "2차② 12"
+     "label": "2차 문진표(2018) ② 12",
+     "stage": "t2"
     },
     {
      "no": "13",
@@ -937,7 +1111,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_13",
-     "label": "2차② 13"
+     "label": "2차 문진표(2018) ② 13",
+     "stage": "t2"
     },
     {
      "no": "14",
@@ -945,7 +1120,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_14",
-     "label": "2차② 14"
+     "label": "2차 문진표(2018) ② 14",
+     "stage": "t2"
     },
     {
      "no": "15",
@@ -953,7 +1129,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_15",
-     "label": "2차② 15"
+     "label": "2차 문진표(2018) ② 15",
+     "stage": "t2"
     },
     {
      "no": "16",
@@ -961,16 +1138,19 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2b_16",
-     "label": "2차② 16"
+     "label": "2차 문진표(2018) ② 16",
+     "stage": "t2"
     }
    ]
   },
   {
    "id": "t2c",
+   "stage": "t2",
    "part": "2차",
+   "short": "③ 여자 청소년",
    "tab": "2차③ 여자 청소년",
-   "prefix": "2차③",
-   "kicker": "2차 문진표 · 원문 2쪽",
+   "prefix": "2차 문진표(2018) ③",
+   "kicker": "2차 문진표(2018) · 원문 2쪽",
    "title": "③ 여자 청소년만 작성 (1~10번)",
    "note": "원문 「3. (여자 청소년만 작성) 다음 내용을 읽고 최근 한 달 간 자신이 경험한 증상에 해당되면 ‘예’, 그렇지 않으면 ‘아니오’에 ∨표하거나 응답해 주십시오.」 · 응답 형식: 예 / 아니오",
    "items": [
@@ -980,7 +1160,8 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t2c_1",
-     "label": "2차③ 1"
+     "label": "2차 문진표(2018) ③ 1",
+     "stage": "t2"
     },
     {
      "no": "2",
@@ -988,7 +1169,8 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t2c_2",
-     "label": "2차③ 2"
+     "label": "2차 문진표(2018) ③ 2",
+     "stage": "t2"
     },
     {
      "no": "3",
@@ -996,7 +1178,8 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t2c_3",
-     "label": "2차③ 3"
+     "label": "2차 문진표(2018) ③ 3",
+     "stage": "t2"
     },
     {
      "no": "4",
@@ -1004,7 +1187,8 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t2c_4",
-     "label": "2차③ 4"
+     "label": "2차 문진표(2018) ③ 4",
+     "stage": "t2"
     },
     {
      "no": "5",
@@ -1012,7 +1196,8 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t2c_5",
-     "label": "2차③ 5"
+     "label": "2차 문진표(2018) ③ 5",
+     "stage": "t2"
     },
     {
      "no": "6",
@@ -1020,7 +1205,8 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t2c_6",
-     "label": "2차③ 6"
+     "label": "2차 문진표(2018) ③ 6",
+     "stage": "t2"
     },
     {
      "no": "7",
@@ -1028,7 +1214,8 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t2c_7",
-     "label": "2차③ 7"
+     "label": "2차 문진표(2018) ③ 7",
+     "stage": "t2"
     },
     {
      "no": "8",
@@ -1036,7 +1223,8 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t2c_8",
-     "label": "2차③ 8"
+     "label": "2차 문진표(2018) ③ 8",
+     "stage": "t2"
     },
     {
      "no": "9",
@@ -1044,7 +1232,8 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t2c_9",
-     "label": "2차③ 9"
+     "label": "2차 문진표(2018) ③ 9",
+     "stage": "t2"
     },
     {
      "no": "10",
@@ -1052,16 +1241,19 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t2c_10",
-     "label": "2차③ 10"
+     "label": "2차 문진표(2018) ③ 10",
+     "stage": "t2"
     }
    ]
   },
   {
    "id": "t2d",
+   "stage": "t2",
    "part": "2차",
+   "short": "④ 건강생활 행동",
    "tab": "2차④ 건강생활 행동",
-   "prefix": "2차④",
-   "kicker": "2차 문진표 · 원문 3쪽",
+   "prefix": "2차 문진표(2018) ④",
+   "kicker": "2차 문진표(2018) · 원문 3쪽",
    "title": "④ 건강생활 행동 (1~18번, 15-1 포함)",
    "note": "원문 「※ 다음은 여러분의 건강생활행동에 대한 질문입니다. 각 영역을 읽고 해당되는 사항에 응답해주세요.」 · 「4. 아래 내용은 여러분의 건강생활과 관련된 행동을 나타낸 것입니다. 내용을 읽고 자신에게 해당되는 사항에 ∨표 하거나 응답해 주십시오.」",
    "items": [
@@ -1071,7 +1263,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_1",
-     "label": "2차④ 1"
+     "label": "2차 문진표(2018) ④ 1",
+     "stage": "t2"
     },
     {
      "no": "2",
@@ -1079,7 +1272,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_2",
-     "label": "2차④ 2"
+     "label": "2차 문진표(2018) ④ 2",
+     "stage": "t2"
     },
     {
      "no": "3",
@@ -1087,7 +1281,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_3",
-     "label": "2차④ 3"
+     "label": "2차 문진표(2018) ④ 3",
+     "stage": "t2"
     },
     {
      "no": "4",
@@ -1095,7 +1290,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_4",
-     "label": "2차④ 4"
+     "label": "2차 문진표(2018) ④ 4",
+     "stage": "t2"
     },
     {
      "no": "5",
@@ -1103,7 +1299,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_5",
-     "label": "2차④ 5"
+     "label": "2차 문진표(2018) ④ 5",
+     "stage": "t2"
     },
     {
      "no": "6",
@@ -1111,7 +1308,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_6",
-     "label": "2차④ 6"
+     "label": "2차 문진표(2018) ④ 6",
+     "stage": "t2"
     },
     {
      "no": "7",
@@ -1119,7 +1317,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_7",
-     "label": "2차④ 7"
+     "label": "2차 문진표(2018) ④ 7",
+     "stage": "t2"
     },
     {
      "no": "8",
@@ -1127,7 +1326,8 @@ const DATA = {
      "tag": "common",
      "resp": "주관식 ( )일",
      "id": "t2d_8",
-     "label": "2차④ 8"
+     "label": "2차 문진표(2018) ④ 8",
+     "stage": "t2"
     },
     {
      "no": "9",
@@ -1135,7 +1335,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_9",
-     "label": "2차④ 9"
+     "label": "2차 문진표(2018) ④ 9",
+     "stage": "t2"
     },
     {
      "no": "10",
@@ -1143,7 +1344,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_10",
-     "label": "2차④ 10"
+     "label": "2차 문진표(2018) ④ 10",
+     "stage": "t2"
     },
     {
      "no": "11",
@@ -1157,7 +1359,8 @@ const DATA = {
       "④ 2갑 이상"
      ],
      "id": "t2d_11",
-     "label": "2차④ 11"
+     "label": "2차 문진표(2018) ④ 11",
+     "stage": "t2"
     },
     {
      "no": "12",
@@ -1165,7 +1368,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_12",
-     "label": "2차④ 12"
+     "label": "2차 문진표(2018) ④ 12",
+     "stage": "t2"
     },
     {
      "no": "13",
@@ -1173,7 +1377,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_13",
-     "label": "2차④ 13"
+     "label": "2차 문진표(2018) ④ 13",
+     "stage": "t2"
     },
     {
      "no": "14",
@@ -1181,7 +1386,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_14",
-     "label": "2차④ 14"
+     "label": "2차 문진표(2018) ④ 14",
+     "stage": "t2"
     },
     {
      "no": "15",
@@ -1189,7 +1395,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_15",
-     "label": "2차④ 15"
+     "label": "2차 문진표(2018) ④ 15",
+     "stage": "t2"
     },
     {
      "no": "15-1",
@@ -1204,7 +1411,8 @@ const DATA = {
       "⑤ 기타: ( )"
      ],
      "id": "t2d_15_1",
-     "label": "2차④ 15-1"
+     "label": "2차 문진표(2018) ④ 15-1",
+     "stage": "t2"
     },
     {
      "no": "16",
@@ -1212,7 +1420,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_16",
-     "label": "2차④ 16"
+     "label": "2차 문진표(2018) ④ 16",
+     "stage": "t2"
     },
     {
      "no": "17",
@@ -1220,7 +1429,8 @@ const DATA = {
      "tag": "common",
      "resp": "예 / 아니오",
      "id": "t2d_17",
-     "label": "2차④ 17"
+     "label": "2차 문진표(2018) ④ 17",
+     "stage": "t2"
     },
     {
      "no": "18",
@@ -1228,16 +1438,19 @@ const DATA = {
      "tag": "female",
      "resp": "예 / 아니오",
      "id": "t2d_18",
-     "label": "2차④ 18"
+     "label": "2차 문진표(2018) ④ 18",
+     "stage": "t2"
     }
    ]
   },
   {
    "id": "t2e",
+   "stage": "t2",
    "part": "2차",
+   "short": "⑤ 건강 상담 추가질문",
    "tab": "2차⑤ 건강 상담 추가질문",
-   "prefix": "2차⑤",
-   "kicker": "2차 문진표 · 원문 3쪽",
+   "prefix": "2차 문진표(2018) ⑤",
+   "kicker": "2차 문진표(2018) · 원문 3쪽",
    "title": "⑤ 건강 상담을 위한 추가 질문 (1~5번, 하위 문항 포함)",
    "note": "원문 「※ 다음은 건강 상담을 위한 추가 질문입니다. 해당되는 사항에 ∨표 하거나 응답해 주십시오.」",
    "items": [
@@ -1247,7 +1460,8 @@ const DATA = {
      "tag": "common",
      "resp": "① 있다 ② 없다",
      "id": "t2e_1",
-     "label": "2차⑤ 1"
+     "label": "2차 문진표(2018) ⑤ 1",
+     "stage": "t2"
     },
     {
      "no": "1-1",
@@ -1258,7 +1472,8 @@ const DATA = {
       "(질병 이름: )"
      ],
      "id": "t2e_1_1",
-     "label": "2차⑤ 1-1"
+     "label": "2차 문진표(2018) ⑤ 1-1",
+     "stage": "t2"
     },
     {
      "no": "2",
@@ -1266,7 +1481,8 @@ const DATA = {
      "tag": "common",
      "resp": "① 있다 ② 없다",
      "id": "t2e_2",
-     "label": "2차⑤ 2"
+     "label": "2차 문진표(2018) ⑤ 2",
+     "stage": "t2"
     },
     {
      "no": "2-1",
@@ -1277,7 +1493,8 @@ const DATA = {
       "(질병 이름: )"
      ],
      "id": "t2e_2_1",
-     "label": "2차⑤ 2-1"
+     "label": "2차 문진표(2018) ⑤ 2-1",
+     "stage": "t2"
     },
     {
      "no": "3",
@@ -1285,7 +1502,8 @@ const DATA = {
      "tag": "common",
      "resp": "① 있다 ② 없다",
      "id": "t2e_3",
-     "label": "2차⑤ 3"
+     "label": "2차 문진표(2018) ⑤ 3",
+     "stage": "t2"
     },
     {
      "no": "3-1",
@@ -1296,7 +1514,8 @@ const DATA = {
       "( )"
      ],
      "id": "t2e_3_1",
-     "label": "2차⑤ 3-1"
+     "label": "2차 문진표(2018) ⑤ 3-1",
+     "stage": "t2"
     },
     {
      "no": "4",
@@ -1307,7 +1526,8 @@ const DATA = {
       "( )"
      ],
      "id": "t2e_4",
-     "label": "2차⑤ 4"
+     "label": "2차 문진표(2018) ⑤ 4",
+     "stage": "t2"
     },
     {
      "no": "5",
@@ -1315,16 +1535,19 @@ const DATA = {
      "tag": "common",
      "resp": "① 예 ② 아니오",
      "id": "t2e_5",
-     "label": "2차⑤ 5"
+     "label": "2차 문진표(2018) ⑤ 5",
+     "stage": "t2"
     }
    ]
   },
   {
    "id": "t2f",
+   "stage": "t2",
    "part": "2차",
+   "short": "⑥ 일반 사항",
    "tab": "2차⑥ 일반 사항",
-   "prefix": "2차⑥",
-   "kicker": "2차 문진표 · 원문 4쪽",
+   "prefix": "2차 문진표(2018) ⑥",
+   "kicker": "2차 문진표(2018) · 원문 4쪽",
    "title": "⑥ 일반적 사항 (1~6번, 하위 문항 포함)",
    "note": "원문 「※ 다음은 여러분의 일반적 사항에 대한 질문입니다. 해당되는 사항에 ∨표 하거나 응답해 주십시오.」",
    "items": [
@@ -1334,7 +1557,8 @@ const DATA = {
      "tag": "common",
      "resp": "① 남자 ② 여자",
      "id": "t2f_1",
-     "label": "2차⑥ 1"
+     "label": "2차 문진표(2018) ⑥ 1",
+     "stage": "t2"
     },
     {
      "no": "2",
@@ -1345,7 +1569,8 @@ const DATA = {
       "한국 나이로 ( )세"
      ],
      "id": "t2f_2",
-     "label": "2차⑥ 2"
+     "label": "2차 문진표(2018) ⑥ 2",
+     "stage": "t2"
     },
     {
      "no": "3",
@@ -1366,7 +1591,8 @@ const DATA = {
       "⑪ 기타( )"
      ],
      "id": "t2f_3",
-     "label": "2차⑥ 3"
+     "label": "2차 문진표(2018) ⑥ 3",
+     "stage": "t2"
     },
     {
      "no": "4",
@@ -1380,7 +1606,8 @@ const DATA = {
       "④ 기초생활보장 수급자"
      ],
      "id": "t2f_4",
-     "label": "2차⑥ 4"
+     "label": "2차 문진표(2018) ⑥ 4",
+     "stage": "t2"
     },
     {
      "no": "5",
@@ -1399,7 +1626,8 @@ const DATA = {
       "⑨ 기타( )"
      ],
      "id": "t2f_5",
-     "label": "2차⑥ 5"
+     "label": "2차 문진표(2018) ⑥ 5",
+     "stage": "t2"
     },
     {
      "no": "6",
@@ -1411,7 +1639,8 @@ const DATA = {
       "② 없다(☞ 응답 종료)"
      ],
      "id": "t2f_6",
-     "label": "2차⑥ 6"
+     "label": "2차 문진표(2018) ⑥ 6",
+     "stage": "t2"
     },
     {
      "no": "6-1",
@@ -1424,7 +1653,8 @@ const DATA = {
       "첫 가출 나이 한국 나이로 ( )세"
      ],
      "id": "t2f_6_1",
-     "label": "2차⑥ 6-1"
+     "label": "2차 문진표(2018) ⑥ 6-1",
+     "stage": "t2"
     },
     {
      "no": "6-2",
@@ -1436,7 +1666,8 @@ const DATA = {
       "② 가출하지 않은 상태이다(☞ 6-3번으로)"
      ],
      "id": "t2f_6_2",
-     "label": "2차⑥ 6-2"
+     "label": "2차 문진표(2018) ⑥ 6-2",
+     "stage": "t2"
     },
     {
      "no": "6-2-1",
@@ -1448,7 +1679,8 @@ const DATA = {
       "현재 가출한 친구들과 ① 함께 생활하고 있다 ② 함께 생활하고 있지 않다"
      ],
      "id": "t2f_6_2_1",
-     "label": "2차⑥ 6-2-1"
+     "label": "2차 문진표(2018) ⑥ 6-2-1",
+     "stage": "t2"
     },
     {
      "no": "6-3",
@@ -1467,29 +1699,276 @@ const DATA = {
      ],
      "note": "원문에 ⑦이 두 번 표기되어 있습니다(⑦ 청소년쉼터 · ⑦ 기타).",
      "id": "t2f_6_3",
-     "label": "2차⑥ 6-3"
+     "label": "2차 문진표(2018) ⑥ 6-3",
+     "stage": "t2"
+    }
+   ]
+  },
+  {
+   "id": "t3a",
+   "stage": "t3",
+   "part": "3차",
+   "short": "① 신체 증상",
+   "tab": "3차① 신체 증상",
+   "prefix": "3차 약식 스크리닝(2026 포텐)",
+   "kicker": "3차 약식 스크리닝(2026 포텐) · 2026년 결과보고서",
+   "title": "① 신체 증상 (1~9, 18번 · 10문항)",
+   "note": "『2026년 청소년 건강 프로그램(건강 문진표) 결과보고서』 문항별 ‘예’ 응답 표의 신체 증상 영역(1~9, 18번) 원문 그대로입니다. 응답 형식: 예 / 아니오. 2026년 현장 결과는 참고용이며 의학적 진단이 아닙니다.",
+   "items": [
+    {
+     "no": "1",
+     "text": "현재 감기에 걸렸다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 33명(28.9%)",
+     "ref": "t1a_1",
+     "id": "t3a_1",
+     "label": "3차 약식 스크리닝(2026 포텐) 1",
+     "stage": "t3"
+    },
+    {
+     "no": "2",
+     "text": "지난 한 주간 속 쓰림이나 복통이 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 38명(33.3%)",
+     "ref": "t1a_2",
+     "id": "t3a_2",
+     "label": "3차 약식 스크리닝(2026 포텐) 2",
+     "stage": "t3"
+    },
+    {
+     "no": "3",
+     "text": "지난 한 주간 잇몸에 염증이나 치통이 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 4명(3.5%)",
+     "ref": "t1a_3",
+     "id": "t3a_3",
+     "label": "3차 약식 스크리닝(2026 포텐) 3",
+     "stage": "t3"
+    },
+    {
+     "no": "4",
+     "text": "지난 한 주간 피부 염증으로 가려움이나 통증이 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 14명(12.3%)",
+     "ref": "t1a_4",
+     "id": "t3a_4",
+     "label": "3차 약식 스크리닝(2026 포텐) 4",
+     "stage": "t3"
+    },
+    {
+     "no": "5",
+     "text": "지난 한 주간 눈에 눈곱이 자주 끼거나 빨갛게 충혈 된 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 18명(15.8%)",
+     "ref": "t1a_5",
+     "id": "t3a_5",
+     "label": "3차 약식 스크리닝(2026 포텐) 5",
+     "stage": "t3"
+    },
+    {
+     "no": "6",
+     "text": "지난 한 주간 귀에 통증이 있거나 고름이 나온 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 6명(5.3%)",
+     "ref": "t1a_6",
+     "id": "t3a_6",
+     "label": "3차 약식 스크리닝(2026 포텐) 6",
+     "stage": "t3"
+    },
+    {
+     "no": "7",
+     "text": "지금 현재 다치거나 찢어진 부위가 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 31명(27.2%)",
+     "ref": "t1a_7",
+     "id": "t3a_7",
+     "label": "3차 약식 스크리닝(2026 포텐) 7",
+     "stage": "t3"
+    },
+    {
+     "no": "8",
+     "text": "지난 한 주간 소변을 볼 때 따끔거리거나 통증이 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 1명(0.9%)",
+     "ref": "t1a_8",
+     "id": "t3a_8",
+     "label": "3차 약식 스크리닝(2026 포텐) 8",
+     "stage": "t3"
+    },
+    {
+     "no": "9",
+     "text": "지난 한 주간 성기 주변에 사마귀가 있거나 고름이 나온 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 0명(0.0%)",
+     "ref": "t1a_9",
+     "id": "t3a_9",
+     "label": "3차 약식 스크리닝(2026 포텐) 9",
+     "stage": "t3"
+    },
+    {
+     "no": "18",
+     "text": "지난 한 주간 참기 힘든 두통이 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 9명(7.9%)",
+     "ref": "t1a_18",
+     "id": "t3a_18",
+     "label": "3차 약식 스크리닝(2026 포텐) 18",
+     "stage": "t3"
+    }
+   ]
+  },
+  {
+   "id": "t3b",
+   "stage": "t3",
+   "part": "3차",
+   "short": "② 정서·정신건강",
+   "tab": "3차② 정서·정신건강",
+   "prefix": "3차 약식 스크리닝(2026 포텐)",
+   "kicker": "3차 약식 스크리닝(2026 포텐) · 2026년 결과보고서",
+   "title": "② 정서·정신건강 (10~15번 · 6문항)",
+   "note": "『2026년 청소년 건강 프로그램(건강 문진표) 결과보고서』 문항별 ‘예’ 응답 표의 정서·정신건강 영역(10~15번) 원문 그대로입니다. 응답 형식: 예 / 아니오. 2026년 현장 결과는 참고용이며 의학적 진단이 아닙니다.",
+   "items": [
+    {
+     "no": "10",
+     "text": "지난 한 달간 특별한 이유 없이 슬프고 우울한 적이 많았다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 22명(19.3%)",
+     "ref": "t1a_10",
+     "id": "t3b_10",
+     "label": "3차 약식 스크리닝(2026 포텐) 10",
+     "stage": "t3"
+    },
+    {
+     "no": "11",
+     "text": "지난 1년간 특별한 이유 없이 과도하게 좋은 기분이 일주일 이상 지속된 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 15명(13.2%)",
+     "ref": "t1a_11",
+     "id": "t3b_11",
+     "label": "3차 약식 스크리닝(2026 포텐) 11",
+     "stage": "t3"
+    },
+    {
+     "no": "12",
+     "text": "지난 한 달간 특별한 이유 없이 불안해지거나, 숨이 막혀 질식할 것 같은 공포를 느낀 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 11명(9.6%)",
+     "ref": "t1a_12",
+     "id": "t3b_12",
+     "label": "3차 약식 스크리닝(2026 포텐) 12",
+     "stage": "t3"
+    },
+    {
+     "no": "13",
+     "text": "지난 한 달간 잠들기가 어렵거나 자다가 깰 때가 자주 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 20명(17.5%)",
+     "ref": "t1a_13",
+     "id": "t3b_13",
+     "label": "3차 약식 스크리닝(2026 포텐) 13",
+     "stage": "t3"
+    },
+    {
+     "no": "14",
+     "text": "지난 한 달간 주변에 사람이 없는데도 어떤 소리가 들리거나 헛것을 본 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 13명(11.4%)",
+     "ref": "t1a_14",
+     "id": "t3b_14",
+     "label": "3차 약식 스크리닝(2026 포텐) 14",
+     "stage": "t3"
+    },
+    {
+     "no": "15",
+     "text": "지난 한 달간 누군가가 나를 해치려 하거나, 사람들이 나에 대해 수군대는 것 같은 느낌이 들 때가 있었다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "stat": "‘예’ 응답 13명(11.4%)",
+     "ref": "t1a_15",
+     "id": "t3b_15",
+     "label": "3차 약식 스크리닝(2026 포텐) 15",
+     "stage": "t3"
+    }
+   ]
+  },
+  {
+   "id": "t3c",
+   "stage": "t3",
+   "part": "3차",
+   "short": "③ 위기문항",
+   "tab": "3차③ 위기문항",
+   "prefix": "3차 약식 스크리닝(2026 포텐)",
+   "kicker": "3차 약식 스크리닝(2026 포텐) · 2026년 결과보고서",
+   "title": "③ 위기문항 (16·17번 · 2문항)",
+   "note": "『2026년 청소년 건강 프로그램(건강 문진표) 결과보고서』 문항별 ‘예’ 응답 표의 위기문항 영역(16·17번) 원문 그대로입니다. 2026년 운영: 16·17번(자살·자해) ‘예’ 응답 시 자동 표시 → 담당 실무자 호출 → 현장 상태 확인·거리상담·버스상담 연계. 응답 형식: 예 / 아니오.",
+   "items": [
+    {
+     "no": "16",
+     "text": "지난 1년 동안 심각하게 자살을 생각하거나 시도한 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "note": "위기문항 — 2026년에는 ‘예’ 응답 시 담당 실무자가 현장에서 상태를 확인했습니다.",
+     "stat": "‘예’ 응답 4명(3.5%)",
+     "ref": "t1a_16",
+     "id": "t3c_16",
+     "label": "3차 약식 스크리닝(2026 포텐) 16",
+     "stage": "t3"
+    },
+    {
+     "no": "17",
+     "text": "지난 1년 동안 칼이나 날카로운 물건으로 몸에 상처를 낸 적이 있다.",
+     "tag": "common",
+     "resp": "예 / 아니오",
+     "note": "위기문항 — 2026년에는 ‘예’ 응답 시 담당 실무자가 현장에서 상태를 확인했습니다.",
+     "stat": "‘예’ 응답 7명(6.1%)",
+     "ref": "t1a_17",
+     "id": "t3c_17",
+     "label": "3차 약식 스크리닝(2026 포텐) 17",
+     "stage": "t3"
     }
    ]
   }
  ],
- "totalItems": 114
+ "totalItems": 132
 };
 const SECTIONS = DATA.sections;
+const STAGES = DATA.stages;
+const STAGE = {};
+STAGES.forEach(g => { STAGE[g.id] = g; });
 const ITEMS = [];
 const ITEM = {};
 const SEC = {};
 SECTIONS.forEach(s => { SEC[s.id] = s; s.items.forEach(it => { it.secId = s.id; ITEM[it.id] = it; ITEMS.push(it); }); });
 const TOTAL_ITEMS = ITEMS.length;
+const STAGE_OF_SEC = {};
+SECTIONS.forEach(s => { STAGE_OF_SEC[s.id] = s.stage; });
 
 const STEPS = [{kind:"intro", title:"안내 및 검토자 기본 정보", sub:"검토 목적 · 검토자 기본 정보"}];
-SECTIONS.forEach(s => STEPS.push({kind:"section", sec:s.id, title:s.tab, sub:s.title}));
-STEPS.push({kind:"overall", title:"종합 의견", sub:"추가 · 삭제 · 연령·성별 구분"});
+STAGES.forEach(g => STEPS.push({kind:"stage", stage:g.id, title:g.tab, sub:g.sub}));
+STEPS.push({kind:"overall", title:"종합 의견", sub:"3차 활용·난이도·초등 눈높이 · 추가·삭제·연령·성별"});
 STEPS.push({kind:"confirm", title:"마지막 확인", sub:"작성자 확인 (휴대전화 뒷자리 4자리)"});
 STEPS.push({kind:"review", title:"제출 전 확인", sub:""});
 
 const INTRO_STEP = 0;
+const STAGE_STEP = {};
+STAGES.forEach((g, i) => { STAGE_STEP[g.id] = i + 1; });
 const STEP_OF_SEC = {};
-SECTIONS.forEach((s, i) => { STEP_OF_SEC[s.id] = i + 1; });
+SECTIONS.forEach(s => { STEP_OF_SEC[s.id] = STAGE_STEP[s.stage]; });
 const OVERALL_STEP = STEPS.findIndex(s => s.kind === "overall");
 const CONFIRM_STEP = STEPS.findIndex(s => s.kind === "confirm");
 const REVIEW_STEP  = STEPS.findIndex(s => s.kind === "review");
@@ -1539,6 +2018,9 @@ function verdictStats(){
 function overallDone(){ return DATA.overallFields.filter(f => String(state.answers[f.id] || "").trim() !== "").length; }
 function overallDoneTag(){ return overallDone() + "/" + DATA.overallFields.length; }
 function secDone(sid){ return SEC[sid].items.filter(it => state.answers[it.id]).length; }
+function stageSecs(gid){ return STAGE[gid].sections.map(id => SEC[id]); }
+function stageTotal(gid){ return stageSecs(gid).reduce((a, s) => a + s.items.length, 0); }
+function stageDone(gid){ return stageSecs(gid).reduce((a, s) => a + secDone(s.id), 0); }
 function roleValid(){ return !!(state.answers.reviewer_role && String(state.answers.reviewer_role).trim() !== ""); }
 function phone4Value(){
   const input = $(".phone4-input");
@@ -1587,7 +2069,7 @@ function renderTopbar(){
   return `<header class="topbar"><div class="topbar-in">
     <div class="top-row"><span class="top-brand">2027 거리청소년 건강 스크리닝 · 문진표 검토</span>
       <span class="top-stepno">${stepNo}</span></div>
-    <div class="top-title"><span class="badge">검토</span><span>거리청소년 1·2차 문진표 문항 검토</span></div>
+    <div class="top-title"><span class="badge">검토</span><span>거리청소년 건강 스크리닝 문항 검토</span></div>
     <div class="top-step">${titleLine}</div>
     <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="검토 진행률"><i style="width:${pct}%"></i></div>
   </div></header>`;
@@ -1614,13 +2096,14 @@ function renderNavbar(){
 function tabChip(idx, label, cnt){
   const st = STEPS[idx];
   let cls = "tab" + (state.step === idx ? " on" : "");
-  if (st.kind === "section" && secDone(st.sec) === SEC[st.sec].items.length) cls += " done";
+  if (st.kind === "stage" && stageDone(st.stage) === stageTotal(st.stage)) cls += " done";
+  if (st.kind === "stage") cls += " tab-stage";
   return `<button type="button" class="${cls}" data-goto="${idx}"><span>${esc(label)}</span><span class="tab-cnt">${esc(cnt || "")}</span></button>`;
 }
 function renderTabs(){
   const chips = [];
   chips.push(tabChip(INTRO_STEP, "안내", ""));
-  SECTIONS.forEach(s => chips.push(tabChip(STEP_OF_SEC[s.id], s.tab, secDone(s.id) + "/" + s.items.length)));
+  STAGES.forEach(g => chips.push(tabChip(STAGE_STEP[g.id], g.tab, stageDone(g.id) + "/" + stageTotal(g.id))));
   chips.push(tabChip(OVERALL_STEP, "종합 의견", overallDoneTag()));
   chips.push(tabChip(CONFIRM_STEP, "작성자 확인", phone4Valid() ? "✓" : ""));
   chips.push(tabChip(REVIEW_STEP, "제출 확인", ""));
@@ -1631,8 +2114,8 @@ function updateTabs(){
     const idx = Number(t.dataset.goto);
     const st = STEPS[idx];
     const c = t.querySelector(".tab-cnt");
-    if (st.kind === "section"){
-      const done = secDone(st.sec), total = SEC[st.sec].items.length;
+    if (st.kind === "stage"){
+      const done = stageDone(st.stage), total = stageTotal(st.stage);
       if (c) c.textContent = done + "/" + total;
       t.classList.toggle("done", done === total);
     } else if (st.kind === "overall"){
@@ -1646,31 +2129,32 @@ function updateTabs(){
 
 /* ---------------- intro ---------------- */
 function renderIntroStep(){
-  const n1 = SECTIONS.filter(s => s.part === "1차").reduce((a, s) => a + s.items.length, 0);
-  const n2 = TOTAL_ITEMS - n1;
+  const nByStage = {};
+  STAGES.forEach(g => { nByStage[g.id] = stageTotal(g.id); });
+  const g3 = STAGE.t3 || {};
   return `<section class="intro-card">
     <div class="intro-top">
       <span class="big-badge">문항 검토</span>
-      <h1>거리청소년 1·2차 문진표<br>문항 검토</h1>
-      <p class="subtitle">2027년 거리·가정 밖 청소년 건강 스크리닝 · 의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’</p>
+      <h1>거리청소년 건강 스크리닝<br>문항 검토</h1>
+      <p class="subtitle">1차 문진표(2018) · 2차 문진표(2018) · 3차 약식 스크리닝(2026 포텐) — 2027년 거리·가정 밖 청소년 건강 스크리닝 · 의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’</p>
     </div>
     <div class="intro-block">
       <h2 class="sec-h">검토 목적</h2>
-      <p>2027년 거리·가정 밖 청소년 건강 스크리닝에 활용할 <b>「거리청소년 1차·2차 문진표」</b>의 문항을 검토받기 위한 페이지입니다. 문항마다 <b>현장 적합성</b>(현장에서 쓰기 적절한지)과 <b>의학적 타당성</b>(의학적으로 타당한지)을 살펴, <b>유지(적절) · 수정 필요 · 삭제 제안</b> 중 하나로 표시해 주세요.</p>
-      <p><b>문진표 안내</b> — 이 문진표는 2018년 10월 의정부시일시청소년쉼터(이동형) ‘포텐’에서 개발해 무료 배포한 문진표이나 의무 사용 양식은 아닙니다(포텐에서도 2026년에 일부 문항을 추려 다시 활용하기 시작함). 처음 보시는 분도 현장·의료 시각에서 자유롭게 검토해 주세요.</p>
-      <p class="src-note">문항마다 판정을 고르고, 고치거나 뺄 문항에는 의견(대체 문구)을 적어 주세요. 자세한 방법은 아래 <b>‘검토 방법 · 유의사항’</b>을 펼쳐 보실 수 있습니다.</p>
+      <p>2027년 거리·가정 밖 청소년 건강 스크리닝에 활용할 <b>「1차 문진표(2018)」 · 「2차 문진표(2018)」</b>와 2026년 포텐이 현장에서 약식으로 활용한 <b>「3차 약식 스크리닝(2026 포텐)」</b> 18문항을 함께 검토받기 위한 페이지입니다. 문항마다 <b>현장 적합성</b>(현장에서 쓰기 적절한지)과 <b>의학적 타당성</b>(의학적으로 타당한지)을 살펴, <b>유지(적절) · 수정 필요 · 삭제 제안</b> 중 하나로 표시해 주세요.</p>
+      <p><b>문진표 안내</b> — 1차 문진표(2018)·2차 문진표(2018)는 2018년 10월 의정부시일시청소년쉼터(이동형) ‘포텐’에서 개발해 무료 배포한 문진표이나 의무 사용 양식은 아닙니다. 3차 약식 스크리닝(2026 포텐)은 2026년 11월 아웃리치에서 포텐이 실제로 활용한 18문항(QR 건강 문진표)입니다. 처음 보시는 분도 현장·의료 시각에서 자유롭게 검토해 주세요.</p>
+      <p class="src-note">문항마다 판정을 고르고, 고치거나 뺄 문항에는 의견(대체 문구)을 적어 주세요. 3차 약식 스크리닝(2026 포텐) 문항에는 2026년 실제 ‘예’ 응답 수·비율과, 같은 번호의 1차 문진표(2018) 문항으로 바로 가는 단추를 함께 두었습니다. 자세한 방법은 아래 <b>‘검토 방법 · 유의사항’</b>을 펼쳐 보실 수 있습니다.</p>
     </div>
     <div class="quote-box">
-      <h3>검토 대상 — 원문 그대로, 모두 ${TOTAL_ITEMS}문항</h3>
+      <h3>검토 대상 — 원문 그대로, 모두 ${TOTAL_ITEMS}문항 (${nByStage.t1} + ${nByStage.t2} + ${nByStage.t3})</h3>
       <div class="src-group">
-        <div class="src-name">거리청소년 1차 문진표 <span>1쪽 · ${n1}문항</span></div>
+        <div class="src-name">1차 문진표(2018) <span>1쪽 · ${nByStage.t1}문항</span></div>
         <ul>
           <li>① 남·여 청소년 모두 작성 — 1~18번 (18문항)</li>
           <li>② 여자 청소년만 작성 — 19~22번 (4문항)</li>
         </ul>
       </div>
       <div class="src-group">
-        <div class="src-name">거리청소년 2차 문진표 <span>4쪽 · ${n2}문항</span></div>
+        <div class="src-name">2차 문진표(2018) <span>4쪽 · ${nByStage.t2}문항</span></div>
         <ul>
           <li>① 일반적인 증상 — 1~29번 (29문항)</li>
           <li>② 지난 한 달 간 자신이 경험한 것 — 1~16번 (16문항)</li>
@@ -1681,6 +2165,16 @@ function renderIntroStep(){
         </ul>
         <p class="src-sub">15-1, 1-1·2-1·3-1, 6-1·6-2·6-2-1·6-3 같은 하위 문항은 원문 번호를 살려 각각 따로 셉니다.</p>
       </div>
+      <div class="src-group">
+        <div class="src-name">3차 약식 스크리닝(2026 포텐) <span>2026년 결과보고서 · ${nByStage.t3}문항</span></div>
+        <ul>
+          <li>① 신체 증상 — 1~9, 18번 (10문항)</li>
+          <li>② 정서·정신건강 — 10~15번 (6문항)</li>
+          <li>③ 위기문항 — 16·17번 (2문항)</li>
+        </ul>
+        <p class="src-sub">2026년 11월 25~26일 아웃리치에서 만 9~24세 114명이 QR로 작성한 18문항입니다. 2018년 1차 문진표 22문항에서 여성 전용 4문항을 빼고 추린 구성으로, 문항마다 2026년 ‘예’ 응답 수·비율을 표시했습니다(원문 그대로 · 참고용이며 의학적 진단이 아님).</p>
+        <p class="src-sub"><b>초등학생(만 9~12세)용은 최종 문항이 선정된 뒤 눈높이에 맞춰 어휘·표현을 별도로 수정할 예정입니다.</b></p>
+      </div>
     </div>
 
     <details class="fold">
@@ -1688,14 +2182,15 @@ function renderIntroStep(){
       <div class="fold-body">
         <ol>
           <li>아래 <b>검토자 기본 정보</b>에서 직군을 고르고, 소속·경력과 기존 문진표 사용 경험은 아시는 범위에서 적거나 골라 주세요. (소속·경력, 사용 경험은 선택)</li>
-          <li>1차 → 2차 순서로 문항마다 <b>유지(적절) · 수정 필요 · 삭제 제안</b> 중 하나를 골라 주세요.</li>
-          <li>각 섹션 위의 <b>‘이 섹션 미응답 문항 일괄 유지(적절) 선택’</b> 버튼을 누르면, 고치지 않을 문항을 한 번에 ‘유지(적절)’로 채울 수 있습니다. <b>수정·삭제가 필요한 문항만 바꾸고</b> 의견이나 대체 문구를 적어 주세요.</li>
-          <li>마지막에 <b>추가·삭제·연령·성별 구분</b>에 대한 종합 의견을 자유롭게 적어 주세요.</li>
+          <li><b>1차 문진표(2018) → 2차 문진표(2018) → 3차 약식 스크리닝(2026 포텐)</b> 순서로 문항마다 <b>유지(적절) · 수정 필요 · 삭제 제안</b> 중 하나를 골라 주세요.</li>
+          <li>각 영역 위의 <b>‘이 영역 미응답 문항 일괄 유지(적절) 선택’</b> 버튼을 누르면, 고치지 않을 문항을 한 번에 ‘유지(적절)’로 채울 수 있습니다. <b>수정·삭제가 필요한 문항만 바꾸고</b> 의견이나 대체 문구를 적어 주세요.</li>
+          <li>3차 약식 스크리닝(2026 포텐) 문항의 <b>‘↔ 1차 문진표(2018) N’</b> 단추를 누르면 같은 문항의 2018년 원문으로 바로 이동해 나란히 비교할 수 있습니다.</li>
+          <li>마지막 <b>종합 의견</b>에서 3차 약식 스크리닝(2026 포텐)을 어떻게 보는지 — ① 현장에서 바로 쓸 수 있는지(실무 활용성·소요시간·부담) ② 내용이 어렵거나 청소년이 응답하기 부담스러운 부분 ③ 초등학생(만 9~12세) 눈높이 조정 시 꼭 풀어야 할 문항·표현 — 과 추가·삭제·연령·성별 의견을 적어 주세요.</li>
           <li><b>작성자 확인(휴대전화 뒷자리 4자리)</b>을 입력하고 제출합니다. (숫자 4자리 · 필수)</li>
         </ol>
         <ul>
           <li>문항은 건너뛰어도 됩니다. 검토하지 않은 문항은 ‘미검토’로 남으며, 제출 전 확인 화면에서 한눈에 볼 수 있습니다.</li>
-          <li>화면 위쪽의 <b>영역 탭</b>으로 원하는 영역을 바로 열 수 있습니다.</li>
+          <li>화면 위쪽의 <b>단계 탭</b>(1차 문진표(2018) · 2차 문진표(2018) · 3차 약식 스크리닝(2026 포텐))으로 원하는 단계를 바로 열 수 있습니다.</li>
           <li>검토 의견은 2027년 문진표 개정에만 사용합니다.</li>
           <li>입력 내용은 자동으로 임시 저장되지 않습니다. 제출 전에 창을 닫지 말아 주세요.</li>
         </ul>
@@ -1760,7 +2255,7 @@ function renderIntroStep(){
     <p class="src-note">응답은 익명으로 정리하며, 검토자 정보는 검토 결과를 해석하는 데에만 사용합니다.</p>
   </section>
 
-  <p class="site-foot"><b>의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’ · 사단법인 청소년문화공동체 십대지기</b><br>거리청소년 1차·2차 문진표 문항 검토 (2027년 건강 스크리닝)</p>`;
+  <p class="site-foot"><b>의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’ · 사단법인 청소년문화공동체 십대지기</b><br>1차 문진표(2018) · 2차 문진표(2018) · 3차 약식 스크리닝(2026 포텐) 문항 검토 (2027년 건강 스크리닝)</p>`;
 }
 
 function refreshRoleUI(){
@@ -1785,11 +2280,21 @@ function showRoleError(){
 }
 
 /* ---------------- item card ---------------- */
+function commentPlaceholder(it, k){
+  const isThird = !!(it && STAGE_OF_SEC[it.secId] === "t3");
+  if (k === "edit") return "어떻게 고칠지, 대체 문구를 적어 주세요.";
+  if (k === "del") return "왜 삭제(또는 통합)가 필요한지 적어 주세요.";
+  return isThird ? "수정 의견 / 대체 문구 · 어려운 표현, 초등 눈높이 대체 문구 (선택)" : "수정 의견 / 대체 문구 (선택)";
+}
 function renderItemCard(it){
   const v = state.answers[it.id] || "";
   const c = state.answers[it.id + "__c"] || "";
   const k = verdictKey(v);
-  const ph = k === "edit" ? "어떻게 고칠지, 대체 문구를 적어 주세요." : k === "del" ? "왜 삭제(또는 통합)가 필요한지 적어 주세요." : "수정 의견 / 대체 문구 (선택)";
+  const ph = commentPlaceholder(it, k);
+  const isThird = STAGE_OF_SEC[it.secId] === "t3";
+  const refIt = it.ref ? ITEM[it.ref] : null;
+  const refChip = it.ref ? `<button type="button" class="ref-chip js-ref-chip" data-target="${esc(it.ref)}" title="같은 문항으로 바로 가기">↔ ${esc(refIt ? refIt.label : it.ref)}</button>` : "";
+  const statHtml = it.stat ? `<p class="qstat"><span class="qstat-tag">2026년 현장 결과</span>${esc(it.stat)}</p>` : "";
   return `<article class="qcard${k ? " v-" + k : ""}" data-qid="${esc(it.id)}" data-verdict="${esc(v)}">
     <div class="qhead">
       <span class="qno">${esc(it.no)}</span>
@@ -1798,9 +2303,11 @@ function renderItemCard(it){
         <div class="qbadges">
           <span class="tag ${tagClass(it.tag)}">${tagLabel(it.tag)}</span>
           <span class="resp">${esc(it.resp)}</span>
+          ${refChip}
         </div>
       </div>
     </div>
+    ${statHtml}
     ${it.opts && it.opts.length ? `<div class="qopts">${it.opts.map(o => `<span>${esc(o)}</span>`).join("")}</div>` : ""}
     ${it.sub && it.sub.length ? `<ul class="qsub">${it.sub.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     ${it.note ? `<p class="qnote">${esc(it.note)}</p>` : ""}
@@ -1814,7 +2321,7 @@ function renderItemCard(it){
     </div>
     <div class="comment-wrap${k === "edit" ? " emph edit" : k === "del" ? " emph del" : ""}">
       <label class="comment-label" for="c-${esc(it.id)}">
-        <span class="cl-normal">수정 의견 / 대체 문구 <span class="opt-tag">선택</span></span>
+        <span class="cl-normal">${isThird ? "수정 의견 / 대체 문구 · 난이도·초등 눈높이 의견" : "수정 의견 / 대체 문구"} <span class="opt-tag">선택</span></span>
         <span class="cl-emph cl-edit">꼭 적어 주세요 — 어떻게 고칠지, 대체 문구</span>
         <span class="cl-emph cl-del">꼭 적어 주세요 — 왜 삭제·통합이 필요한지</span>
       </label>
@@ -1849,57 +2356,85 @@ function updateCardState(id){
   }
   const ta = card.querySelector(".comment-input");
   if (ta && !String(ta.value || "").trim()){
-    ta.placeholder = k === "edit" ? "어떻게 고칠지, 대체 문구를 적어 주세요." : k === "del" ? "왜 삭제(또는 통합)가 필요한지 적어 주세요." : "수정 의견 / 대체 문구 (선택)";
+    ta.placeholder = commentPlaceholder(ITEM[id], k);
   }
 }
 
-/* ---------------- section step ---------------- */
-function renderSectionStep(sid){
-  const s = SEC[sid];
-  const done = secDone(sid), total = s.items.length;
-  const allDone = done === total;
-  const bulkUndoVisible = !!(state.bulk && state.bulk.secId === sid);
-  return `<section>
-    ${renderTabs()}
+/* ---------------- stage step (1차 문진표(2018) · 2차 문진표(2018) · 3차 약식 스크리닝(2026 포텐)) ---------------- */
+function renderSectionBlock(s){
+  const done = secDone(s.id), total = s.items.length, allDone = done === total;
+  const bulkUndoVisible = !!(state.bulk && state.bulk.secId === s.id);
+  return `<section class="area-block" id="area-${esc(s.id)}" data-sec-block="${esc(s.id)}">
     <div class="step-head">
       <div class="step-kicker">${esc(s.kicker)}</div>
       <h2>${esc(s.title)}</h2>
       <div class="step-note">${esc(s.note)}</div>
     </div>
-    <div class="sec-tools">
-      <div class="sec-count">검토 완료 <b id="sec-done">${done}</b> / ${total} <span class="done-chip" id="sec-all-done" ${allDone ? "" : "hidden"}>✓ 모두 검토함</span></div>
-      <button type="button" class="btn-bulk js-bulk-keep" id="bulk-keep" ${allDone ? "disabled" : ""}>이 섹션 미응답 문항 일괄 ‘유지(적절)’ 선택 (${total - done}개)</button>
-      <button type="button" class="btn-undo" id="bulk-undo" ${bulkUndoVisible ? "" : "hidden"}>방금 일괄 선택 되돌리기</button>
+    <div class="sec-tools" data-sec="${esc(s.id)}">
+      <div class="sec-count">검토 완료 <b class="sec-done">${done}</b> / ${total} <span class="done-chip sec-all-done" ${allDone ? "" : "hidden"}>✓ 모두 검토함</span></div>
+      <button type="button" class="btn-bulk js-bulk-keep" data-sec="${esc(s.id)}" ${allDone ? "disabled" : ""}>이 영역 미응답 문항 일괄 ‘유지(적절)’ 선택 (${total - done}개)</button>
+      <button type="button" class="btn-undo js-bulk-undo" data-sec="${esc(s.id)}" ${bulkUndoVisible ? "" : "hidden"}>방금 일괄 선택 되돌리기</button>
     </div>
     ${s.items.map(renderItemCard).join("")}
     <div class="sec-tools" style="margin-top:2px">
-      <button type="button" class="btn-bulk js-bulk-keep" ${allDone ? "disabled" : ""}>이 섹션 미응답 문항 일괄 ‘유지(적절)’ 선택 (${total - done}개)</button>
+      <button type="button" class="btn-bulk js-bulk-keep" data-sec="${esc(s.id)}" ${allDone ? "disabled" : ""}>이 영역 미응답 문항 일괄 ‘유지(적절)’ 선택 (${total - done}개)</button>
     </div>
   </section>`;
 }
 
+function renderStageStep(gid){
+  const g = STAGE[gid];
+  const secs = stageSecs(gid);
+  const subChips = secs.map(s => `<button type="button" class="subchip${secDone(s.id) === s.items.length ? " done" : ""}" data-sec="${esc(s.id)}" data-jump="area-${esc(s.id)}"><span>${esc(s.short)}</span><span class="subchip-cnt">${secDone(s.id)}/${s.items.length}</span></button>`).join("");
+  const pointsHtml = g.points && g.points.length
+    ? `<div class="stage-points"><h3>${esc(g.pointsTitle || "이 세 가지를 중점으로 봐 주세요")}</h3><ol>${g.points.map(p => `<li>${esc(p)}</li>`).join("")}</ol></div>`
+    : "";
+  return `<section>
+    ${renderTabs()}
+    <div class="step-head">
+      <div class="step-kicker">검토 단계 · ${esc(g.tab)}</div>
+      <h2>${esc(g.tab)}</h2>
+      <div class="step-sub">${esc(g.sub)}</div>
+      <div class="step-note">${esc(g.note)}</div>
+      ${pointsHtml}
+    </div>
+    <nav class="subtabs" aria-label="${esc(g.tab)} 영역 바로가기">${subChips}</nav>
+    ${secs.map(renderSectionBlock).join("")}
+  </section>`;
+}
+
 function updateSectionUI(){
-  const st = STEPS[state.step];
-  if (!st || st.kind !== "section"){ updateTabs(); return; }
-  const s = SEC[st.sec];
-  const done = secDone(st.sec), total = s.items.length;
-  const d = $("#sec-done"); if (d) d.textContent = done;
-  const chip = $("#sec-all-done"); if (chip) chip.hidden = (done !== total);
-  $$(".js-bulk-keep").forEach(btn => {
-    btn.disabled = (done === total);
-    btn.textContent = "이 섹션 미응답 문항 일괄 ‘유지(적절)’ 선택 (" + (total - done) + "개)";
+  $$(".area-block[data-sec-block]").forEach(block => {
+    const sid = block.dataset.secBlock;
+    const s = SEC[sid];
+    if (!s) return;
+    const done = secDone(sid), total = s.items.length;
+    const d = block.querySelector(".sec-done"); if (d) d.textContent = done;
+    const chip = block.querySelector(".sec-all-done"); if (chip) chip.hidden = (done !== total);
+    block.querySelectorAll(".js-bulk-keep").forEach(btn => {
+      btn.disabled = (done === total);
+      btn.textContent = "이 영역 미응답 문항 일괄 ‘유지(적절)’ 선택 (" + (total - done) + "개)";
+    });
+    const ub = block.querySelector(".js-bulk-undo");
+    if (ub) ub.hidden = !(state.bulk && state.bulk.secId === sid);
+  });
+  $$(".subchip[data-sec]").forEach(c => {
+    const sid = c.dataset.sec, s = SEC[sid];
+    if (!s) return;
+    const cnt = c.querySelector(".subchip-cnt"); if (cnt) cnt.textContent = secDone(sid) + "/" + s.items.length;
+    c.classList.toggle("done", secDone(sid) === s.items.length);
   });
   updateTabs();
 }
 
-function bulkKeep(){
-  const st = STEPS[state.step];
-  if (!st || st.kind !== "section") return;
-  const s = SEC[st.sec];
+function bulkKeep(btn){
+  const sid = btn && btn.dataset ? btn.dataset.sec : "";
+  const s = SEC[sid];
+  if (!s) return;
   const ids = s.items.filter(it => !state.answers[it.id]).map(it => it.id);
   if (!ids.length) return;
   ids.forEach(id => { state.answers[id] = VERDICTS[0]; });
-  state.bulk = {secId: s.id, ids: ids};
+  state.bulk = {secId: sid, ids: ids};
   ids.forEach(id => {
     const card = $('.qcard[data-qid="' + cssEsc(id) + '"]');
     if (!card) return;
@@ -1908,12 +2443,12 @@ function bulkKeep(){
     updateCardState(id);
   });
   updateSectionUI();
-  const ub = $("#bulk-undo"); if (ub) ub.hidden = false;
   toast(ids.length + "문항을 ‘유지(적절)’로 선택했습니다.");
 }
 
-function bulkUndo(){
-  if (!state.bulk) return;
+function bulkUndo(btn){
+  const sid = btn && btn.dataset ? btn.dataset.sec : "";
+  if (!state.bulk || (sid && state.bulk.secId !== sid)) return;
   const ids = state.bulk.ids.slice();
   ids.forEach(id => {
     if (state.answers[id] === VERDICTS[0]) delete state.answers[id];
@@ -1925,7 +2460,6 @@ function bulkUndo(){
     }
   });
   state.bulk = null;
-  const ub = $("#bulk-undo"); if (ub) ub.hidden = true;
   updateSectionUI();
   toast(ids.length + "문항의 일괄 선택을 되돌렸습니다.");
 }
@@ -1948,8 +2482,8 @@ function renderOverallStep(){
     ${renderTabs()}
     <div class="step-head">
       <div class="step-kicker">종합 의견</div>
-      <h2>추가 · 삭제 · 연령·성별 구분에 대한 의견</h2>
-      <div class="step-note">문항별 검토에서 다 담지 못한 의견을 자유롭게 적어 주세요. 세 항목 모두 선택 사항이며, 적어 주신 내용은 2027년 문진표 개정에만 사용합니다.</div>
+      <h2>3차 약식 스크리닝(2026 포텐) 활용·난이도·초등 눈높이와 문항 개선 의견</h2>
+      <div class="step-note">3차 약식 스크리닝(2026 포텐)에 대한 세 가지 판단 포인트 — ① 실무자 입장에서 현장에서 바로 쓸 수 있는지(실무 활용성·소요시간·부담) ② 문항 내용이 어렵거나 청소년이 응답하기 부담스러운 부분 ③ 초등학생(만 9~12세) 눈높이 조정 시 꼭 풀어야 할 문항·표현 — 과 추가·삭제·통합·연령·성별 의견을 자유롭게 적어 주세요. 모든 항목은 선택 사항이며, 적어 주신 내용은 2027년 문진표 개정에만 사용합니다. 초등학생(만 9~12세)용은 최종 문항이 선정된 뒤 눈높이에 맞춰 어휘·표현을 별도로 수정할 예정입니다.</div>
     </div>
     ${fields}
   </section>`;
@@ -1984,6 +2518,7 @@ function renderConfirmStep(){
       <h3>지금까지의 검토 현황</h3>
       <ul>
         <li>문항 검토: <b>${st.answered}</b> / ${TOTAL_ITEMS} (유지(적절) ${st.keep} · 수정 필요 ${st.edit} · 삭제 제안 ${st.del})</li>
+        <li>단계별: ${STAGES.map(g => esc(g.tab) + " " + stageDone(g.id) + "/" + stageTotal(g.id)).join(" · ")}</li>
         <li>종합 의견: ${overallDoneTag()} 항목 작성</li>
         <li>검토자 직군: ${esc(state.answers.reviewer_role || "미선택")}</li>
         <li>기존 문진표 사용 경험: ${esc(state.answers.review_experience || "선택 안 함")}</li>
@@ -2074,7 +2609,7 @@ function renderReviewStep(){
     ${renderTabs()}
     <div class="review-card">
       <h1>제출 전 확인</h1>
-      <p class="subtitle">거리청소년 1·2차 문진표 문항 검토</p>
+      <p class="subtitle">1차 문진표(2018) · 2차 문진표(2018) · 3차 약식 스크리닝(2026 포텐)</p>
       <div class="review-stats"><b>${st.answered}</b> / ${TOTAL_ITEMS} 문항 검토함</div>
       <div class="stat-chips">
         <span class="chip keep">유지(적절) ${st.keep}</span>
@@ -2082,6 +2617,7 @@ function renderReviewStep(){
         <span class="chip del">삭제 제안 ${st.del}</span>
         ${missing.length ? `<span class="chip none">미검토 ${missing.length}</span>` : ""}
       </div>
+      <p class="qhint">단계별: ${STAGES.map(g => esc(g.tab) + " " + stageDone(g.id) + "/" + stageTotal(g.id)).join(" · ")}</p>
       ${missHtml}
 
       <h2 class="rev-h">수정 · 삭제 제안 <span class="cnt">${changes.length}</span></h2>
@@ -2100,7 +2636,6 @@ function renderReviewStep(){
       <p class="kv"><b>① 연구 참여 (필수)</b> ${consentChecked("participation") ? "동의" : "미동의"}</p>
       <p class="kv"><b>② 민감정보 처리 (필수)</b> ${consentChecked("sensitive") ? "동의" : "미동의"}</p>
       <p class="kv"><b>③ AI 보조처리 (선택)</b> ${consentChecked("ai") ? "동의" : "미동의 — AI 처리에서 분리"}</p>
-      <p class="kv"><b>④ 면담 녹음·전사 (선택)</b> ${consentChecked("recording") ? "동의" : "미동의"}</p>
 
       <h2 class="rev-h">작성자 확인</h2>
       <p class="kv"><b>휴대전화 뒷자리 4자리</b> ${phone4Valid() ? "입력됨 ✓" : "<span style='color:var(--err);font-weight:800'>미입력 — ‘마지막 확인’ 단계에서 입력해 주세요</span>"}</p>
@@ -2116,12 +2651,14 @@ function render(){
   const st = STEPS[state.step];
   let body = "";
   if (st.kind === "intro") body = renderIntroStep();
-  else if (st.kind === "section") body = renderSectionStep(st.sec);
+  else if (st.kind === "stage") body = renderStageStep(st.stage);
   else if (st.kind === "overall") body = renderOverallStep();
   else if (st.kind === "confirm") body = renderConfirmStep();
   else if (st.kind === "review") body = renderReviewStep();
   $("#app").innerHTML = renderTopbar() + `<main class="wrap" id="main">${body}</main>` + renderNavbar();
   $$("textarea.comment-input").forEach(autoGrow);
+  const tabsEl = $(".tabs"), onTab = $(".tab.on");
+  if (tabsEl && onTab && tabsEl.clientWidth){ tabsEl.scrollLeft = Math.max(0, onTab.offsetLeft - (tabsEl.clientWidth - onTab.offsetWidth) / 2); }
   window.scrollTo(0, 0);
 }
 function gotoStep(idx){
@@ -2129,6 +2666,24 @@ function gotoStep(idx){
   if (idx > INTRO_STEP && !consentValid()){ showConsentError(); return; }
   if (idx === REVIEW_STEP && !phone4Valid()){ showPhone4Error(); return; }
   state.step = idx; render();
+}
+function gotoItem(qid){
+  const it = ITEM[qid];
+  if (!it) return;
+  if (!consentValid()){ showConsentError(); return; }
+  const gid = STAGE_OF_SEC[it.secId];
+  state.step = STAGE_STEP[gid];
+  render();
+  const card = $('.qcard[data-qid="' + cssEsc(qid) + '"]');
+  if (card){
+    if (card.scrollIntoView) card.scrollIntoView({block:"center"});
+    card.classList.add("flash");
+    setTimeout(() => card.classList.remove("flash"), 2000);
+  }
+}
+function jumpArea(sid){
+  const el = document.getElementById("area-" + sid);
+  if (el && el.scrollIntoView) el.scrollIntoView({block:"start"});
 }
 function handleNext(){
   const st = STEPS[state.step];
@@ -2162,6 +2717,9 @@ function buildColumns(){
     cols.push({id: it.id, label: it.label + " 판정"});
     cols.push({id: it.id + "__c", label: it.label + " 의견"});
   }));
+  cols.push({id:"overall_3rd_usability", label:"종합의견_3차_현장활용성·소요시간·부담"});
+  cols.push({id:"overall_3rd_difficulty", label:"종합의견_3차_문항난이도·응답부담"});
+  cols.push({id:"overall_3rd_elementary", label:"종합의견_3차_초등눈높이_꼭풀문항·표현"});
   cols.push({id:"overall_add", label:"종합의견_추가가_필요한_문항·증상"});
   cols.push({id:"overall_remove", label:"종합의견_삭제·통합이_필요한_문항"});
   cols.push({id:"overall_age_gender", label:"종합의견_연령·성별_구분"});
@@ -2241,7 +2799,7 @@ async function doSubmit(){
 function payloadToText(p){
   const st = verdictStats();
   const L = [];
-  L.push("[거리청소년 건강 스크리닝 1·2차 문진표 문항 검토 — 응답 내역]");
+  L.push("[1차 문진표(2018) · 2차 문진표(2018) · 3차 약식 스크리닝(2026 포텐) 문항 검토 — 응답 내역]");
   L.push("검토: " + p.survey_type + " · " + p.survey_title);
   L.push("제출시각: " + p.submitted_at + " (KST)");
   L.push("응답ID: " + p.submission_id);
@@ -2249,10 +2807,11 @@ function payloadToText(p){
   L.push("검토자 직군: " + (p.answers.reviewer_role || "(미선택)") + (p.answers.reviewer_role_other ? " — " + p.answers.reviewer_role_other : ""));
   L.push("소속/경력: " + (p.answers.reviewer_affiliation || "(작성하지 않음)"));
   L.push("기존 문진표 사용 경험: " + (p.answers.review_experience || "(선택하지 않음)"));
-  L.push("동의 ① 연구 참여(필수): " + (p.answers.consent_participation || "미동의") + " · ② 민감정보(필수): " + (p.answers.consent_sensitive || "미동의") + " · ③ AI 보조처리(선택): " + (p.answers.consent_ai || "미동의") + " · ④ 면담 녹음·전사(선택): " + (p.answers.consent_recording || "미동의"));
+  L.push("동의 ① 연구 참여(필수): " + (p.answers.consent_participation || "미동의") + " · ② 민감정보(필수): " + (p.answers.consent_sensitive || "미동의") + " · ③ AI 보조처리(선택): " + (p.answers.consent_ai || "미동의"));
   L.push("작성자 확인(휴대전화 뒷자리): " + (p.answers.respondent_phone_last4 || "(미입력)"));
   L.push("──────────────────────────────");
   L.push("문항 검토: " + st.answered + " / " + TOTAL_ITEMS + " (유지(적절) " + st.keep + " · 수정 필요 " + st.edit + " · 삭제 제안 " + st.del + " · 미검토 " + (TOTAL_ITEMS - st.answered) + ")");
+  L.push("단계별: " + STAGES.map(g => g.tab + " " + stageDone(g.id) + "/" + stageTotal(g.id)).join(" · "));
   L.push("");
   L.push("[수정 · 삭제 제안 문항]");
   const ch = ITEMS.filter(it => state.answers[it.id] === VERDICTS[1] || state.answers[it.id] === VERDICTS[2]);
@@ -2316,7 +2875,7 @@ function renderResult(){
       <span class="result-ico">${ico}</span>
       <h1>${h1}</h1>
       <p>${desc}</p>
-      <p class="src-note">거리청소년 1·2차 문진표 문항 검토 · 응답 유형 7 (7_스크리닝검토)</p>
+      <p class="src-note">1차 문진표(2018) · 2차 문진표(2018) · 3차 약식 스크리닝(2026 포텐) 문항 검토 · 응답 유형 7 (7_스크리닝검토)</p>
 
       <details class="fold" ${r.status === "sent" ? "" : "open"}>
         <summary>응답 내역 복사 · 파일 저장 (담당자에게 보낼 때)</summary>
@@ -2411,9 +2970,14 @@ document.addEventListener("click", (e) => {
   if (tab){ gotoStep(Number(tab.dataset.goto)); return; }
   if (e.target.closest("#btn-next")){ handleNext(); return; }
   if (e.target.closest("#btn-prev")){ handlePrev(); return; }
-  if (e.target.closest("#bulk-keep")){ bulkKeep(); return; }
-  if (e.target.closest(".js-bulk-keep")){ bulkKeep(); return; }
-  if (e.target.closest("#bulk-undo")){ bulkUndo(); return; }
+  const bk = e.target.closest(".js-bulk-keep");
+  if (bk){ bulkKeep(bk); return; }
+  const bu = e.target.closest(".js-bulk-undo");
+  if (bu){ bulkUndo(bu); return; }
+  const sc = e.target.closest(".subchip[data-sec]");
+  if (sc){ jumpArea(sc.dataset.sec); return; }
+  const rf = e.target.closest(".js-ref-chip");
+  if (rf){ gotoItem(rf.dataset.target); return; }
 });
 
 window.addEventListener("beforeunload", (e) => {
