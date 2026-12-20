@@ -144,5 +144,5 @@
 - 신규: `shelter/forms/health-consent-2026/{index.html, Code.gs, README.md}` (main), `consent/index.html` (gh-pages).
 - `Code.gs` 통합 업데이트(8_전문가_동의서 · `doGet` 관리 조회 · LIST_KEY) — 6개 사본 동일 md5 `d301c1456e7971beff0b20850a456fbd`. **Apps Script 재배포 필요.**
 - 로컬 검증 `build/verify.py` **96 / 96**, `build/test_codegs.py` **33 / 33**, 문항 검토 `test_codegs.py` **24 / 24**.
-- live: `build/verify.py --url https://hamun94.github.io/youth-policy-research/consent/ --live` **__LIVE_OK__ / __LIVE_TOTAL__ 통과** (POST 0 · JS 오류 0), 라이브 `index.html` md5 `__LIVE_MD5__` (로컬과 바이트 일치).
-- 배포 커밋: `main` `__MAIN_SHA__`, `gh-pages` `__GHP_SHA__`.
+- live: `build/verify.py --url https://hamun94.github.io/youth-policy-research/consent/ --live` **58 / 58 통과** (POST 0 · JS 오류 0), 라이브 `index.html` md5 `ea46c8f357d7fcd749a8b4807a18bc1a` (로컬과 바이트 일치).
+- 배포 커밋: `main` `a4641fc`, `gh-pages` `b31c77d`.
