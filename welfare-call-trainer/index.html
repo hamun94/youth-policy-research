@@ -1263,6 +1263,7 @@ function startPractice(){
   $('#input-hint').hidden = true;
   $('#tips-details').open = false;
   resetMicBtn();
+  if(SpeechRecognitionCtor) noteMsg('🎤 버튼을 누르고 말하면 입력창에 자동으로 받아 적습니다. (마이크 권한 필요 · 지원 브라우저에서만)');
   renderLiveChecklist();
   updateVoiceControls();
   showView('practice');
@@ -2135,6 +2136,10 @@ function bindEvents(){
   $('#custom-form').addEventListener('submit', function(e){
     e.preventDefault();
     saveCustomScenario();
+  });
+  $('#custom-form').addEventListener('input', function(){
+    const err = $('#cs-error');
+    if(err && !err.hidden){ err.hidden = true; err.textContent = ''; }
   });
   $('#btn-add-check').addEventListener('click', function(){
     addCheckRow();
