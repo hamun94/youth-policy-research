@@ -347,15 +347,15 @@ const CONSENT_COLS = [
   {id:"consent_ai", label:"동의_3_AI보조처리_필수"},
 ];
 const CONSENT_TEXT = {
-  all: "전체 동의 — 아래 세 항목을 모두 읽고 동의합니다. (전체 동의는 세 항목을 한 번에 체크하는 기능이며, 항목별로 따로 체크·해제할 수도 있습니다.)",
+  all: "전체 동의 — 아래 세 항목에 한 번에 동의합니다. 항목별로 따로 동의하거나 동의를 해제할 수도 있습니다.",
   participation: "① 연구 참여에 동의합니다. (필수 — 동의하지 않으면 설문이 열리지 않습니다.)",
   sensitive: "② 건강·정신건강 등 민감정보를 연구 목적으로 수집·처리하는 데 동의합니다. (필수 — 본 검토는 문항 검토용이나 연구 자료 관리 기준에 따릅니다.)",
-  ai: "③ 익명화한 자료를 요약·분류 등 연구 보조 목적으로 AI로 처리하는 데 동의합니다. (필수 — 웹 설문·자문서 정리에 AI 보조 처리가 포함되며, AI는 진단·판정을 하지 않습니다.)",
+  ai: "③ 개인을 알아볼 수 없도록 처리한 응답 자료를 요약·분류하는 등 연구 보조 작업에 AI를 활용하는 데 동의합니다. (필수 — 웹 설문·자료 정리에 AI 보조 처리가 포함되며, AI는 진단·판정을 하지 않습니다.)",
 };
-const CONSENT_NOTE = "실명·연락처·학교명·상세 사례는 AI에 입력하지 않습니다.";
+const CONSENT_NOTE = "이름·연락처·기관명 등 개인이나 기관을 알아볼 수 있는 정보는 AI에 입력하지 않습니다.";
 const CONSENT_RETENTION = [
-  "개인정보는 기초연구 검증과 참여자 확인을 위해 2027년 2월까지 보관한 뒤 파기합니다.",
-  "응답 자료는 식별번호로 바꿔 별도 DB로 관리하며, 연구책임자인 소장만 취급합니다.",
+  "기초연구 검증과 참여자 확인에 필요한 개인정보와 응답 자료는 2027년 2월까지 보관한 뒤 파기합니다.",
+  "응답 자료에는 식별번호를 부여해 별도 데이터베이스(DB)로 관리하며, 연구책임자만 취급합니다.",
   "사례비 지급 정보는 별도 신청서로 분리해 받습니다.",
 ];
 function defaultAnswers(){
@@ -396,9 +396,9 @@ const DATA = {
   {
    "id": "overall_3rd_elementary",
    "no": "3",
-   "title": "초등학생(만 9~12세) 눈높이 조정 — 꼭 풀어야 할 문항·표현",
-   "hint": "초등학생(만 9~12세)용은 최종 문항이 선정된 뒤 눈높이에 맞춰 어휘·표현을 별도로 수정할 예정입니다. 초등 눈높이로 다듬을 때 꼭 풀어야 할 문항·표현(어려운 낱말, 성건강·자살·자해 문항의 표현 등)을 적어 주세요.",
-   "placeholder": "예: ‘성기 주변’·‘사마귀’·‘고름’ → 쉬운 말로 / 11번 ‘과도하게 좋은 기분’ → 행동으로 풀어쓰기 / 16·17번은 쉬운 말로 직접 묻되 ‘어른이 함께한다’는 안내 먼저 등.",
+   "title": "초등학생(만 9~12세) 눈높이 조정 — 이해하기 쉽도록 바꾸어야 할 문항·표현",
+   "hint": "초등학생(만 9~12세)용은 최종 문항이 선정된 뒤 눈높이에 맞춰 어휘·표현을 별도로 수정할 예정입니다. 초등 눈높이로 다듬을 때 이해하기 쉽도록 바꾸어야 할 문항·표현(어려운 낱말, 성건강·자살·자해 문항의 표현 등)을 적어 주세요.",
+   "placeholder": "예: ‘성기 주변’·‘사마귀’·‘고름’ → 쉬운 말로 / 11번 ‘과도하게 좋은 기분’ → 행동으로 풀어쓰기 / 16·17번은 쉬운 표현으로 질문하고, 응답 전후에 도움을 줄 수 있는 담당자가 함께한다는 안내가 필요함 등.",
    "rows": 4
   },
   {
@@ -430,7 +430,7 @@ const DATA = {
   {
    "id": "t1",
    "tab": "1차 문진표(2018)",
-   "sub": "2018년 거리청소년 1차 문진표 · 22문항",
+   "sub": "2018년 거리청소년 1차 문진표 · 22개 검토 항목",
    "note": "2018년 10월 의정부시일시청소년쉼터(이동형) ‘포텐’에서 개발한 거리청소년 1차 문진표(원문 1쪽)입니다. ① 남·여 청소년 모두 작성(1~18번, 18문항)과 ② 여자 청소년만 작성(19~22번, 4문항)으로 되어 있습니다.",
    "sections": [
     "t1a",
@@ -441,8 +441,8 @@ const DATA = {
   {
    "id": "t2",
    "tab": "2차 문진표(2018)",
-   "sub": "2018년 거리청소년 2차 문진표 · 92문항",
-   "note": "2018년 10월 포텐에서 개발한 거리청소년 2차 문진표(원문 4쪽)입니다. ① 일반적인 증상부터 ⑥ 일반적 사항까지 6개 영역, 하위 문항을 포함해 92문항입니다.",
+   "sub": "2018년 거리청소년 2차 문진표 · 하위 문항 포함 92개 검토 항목",
+   "note": "2018년 10월 포텐에서 개발한 거리청소년 2차 문진표(원문 4쪽)입니다. ① 일반적인 증상부터 ⑥ 일반적 사항까지 6개 영역, 하위 문항을 포함해 92개 검토 항목입니다.",
    "sections": [
     "t2a",
     "t2b",
@@ -456,8 +456,8 @@ const DATA = {
   {
    "id": "t3",
    "tab": "3차 약식 스크리닝(2026 포텐)",
-   "sub": "2026년 현장에서 쓴 약식 건강 문진 · 18문항",
-   "note": "2026년 11월 25일(수)~26일(목) 아웃리치에서 포텐이 QR 건강 문진표로 실제 활용한 18문항입니다(만 9~24세 114명 참여, 『2026년 청소년 건강 프로그램(건강 문진표) 결과보고서』). 2018년 1차 문진표 22문항에서 여성 전용 4문항을 빼고 추린 구성(신체 증상 10 · 정서·정신건강 6 · 위기문항 2)입니다. 2026년에는 응답 부담을 줄이려고 1~9번과 10~18번을 나눠 제시했습니다. 문항마다 2026년 실제 ‘예’ 응답 수·비율을 함께 표시했습니다(참고용이며 의학적 진단이 아닙니다).",
+   "sub": "2026년 현장에서 쓴 약식 건강 문진 · 18개 검토 항목",
+   "note": "2026년 11월 25일(수)~26일(목) 아웃리치에서 포텐이 QR 건강 문진표로 실제 활용한 18문항입니다(만 9~24세 참여자 114명, 『2026년 청소년 건강 프로그램(건강 문진표) 결과보고서』). 2018년 1차 문진표 22문항에서 여성 전용 4문항을 빼고 추린 구성(신체 증상 10 · 정서·정신건강 6 · 위기문항 2)입니다. 2026년에는 응답 부담을 줄이려고 1~9번과 10~18번을 나눠 제시했습니다. 문항마다 2026년 실제 ‘예’ 응답 수·비율을 함께 표시했습니다(참고용이며 의학적 진단이 아닙니다).",
    "sections": [
     "t3a",
     "t3b",
@@ -468,7 +468,7 @@ const DATA = {
    "points": [
     "실무자 입장에서 약식 스크리닝을 현장에서 바로 쓸 만한지 — 실무 활용성·소요시간·부담",
     "문항 내용이 어렵거나 청소년이 읽고 응답하기 부담스러운 부분이 있는지",
-    "초등학생(만 9~12세)용은 최종 문항이 선정된 뒤 눈높이에 맞춰 어휘·표현을 별도로 수정할 예정입니다. 초등 눈높이로 다듬을 때 꼭 풀어야 할 문항·표현은 무엇인지"
+    "초등학생(만 9~12세)용은 최종 문항이 선정된 뒤 눈높이에 맞춰 어휘·표현을 별도로 수정할 예정입니다. 초등 눈높이로 다듬을 때 이해하기 쉽도록 바꾸어야 할 문항·표현은 무엇인지"
    ]
   }
  ],
@@ -1700,7 +1700,7 @@ const DATA = {
       "⑦ 청소년쉼터",
       "⑦ 기타( )"
      ],
-     "note": "원문에 ⑦이 두 번 표기되어 있습니다(⑦ 청소년쉼터 · ⑦ 기타).",
+     "note": "원문에서 보기 번호가 ⑦로 중복 표기되어 있습니다.",
      "id": "t2f_6_3",
      "label": "2차 문진표(2018) ⑥ 6-3",
      "stage": "t2"
@@ -2148,10 +2148,10 @@ function renderIntroStep(){
       <p class="src-note">문항마다 판정을 고르고, 고치거나 뺄 문항에는 의견(대체 문구)을 적어 주세요. 3차 약식 스크리닝(2026 포텐) 문항에는 2026년 실제 ‘예’ 응답 수·비율과, 같은 번호의 1차 문진표(2018) 문항으로 바로 가는 단추를 함께 두었습니다. 자세한 방법은 아래 <b>‘검토 방법 · 유의사항’</b>을 펼쳐 보실 수 있습니다.</p>
     </div>
     <div class="quote-box">
-      <h3>검토 대상 — 원문 그대로, 모두 ${TOTAL_ITEMS}문항 (${nByStage.t1} + ${nByStage.t2} + ${nByStage.t3})</h3>
+      <h3>검토 대상 — 원문 그대로, 총 ${TOTAL_ITEMS}개 검토 항목 (1차 ${nByStage.t1}개 + 2차 ${nByStage.t2}개 + 3차 ${nByStage.t3}개)</h3>
       <div class="src-group">
         <div class="src-head">
-          <div class="src-name">1차 문진표(2018) <span>1쪽 · ${nByStage.t1}문항</span></div>
+          <div class="src-name">1차 문진표(2018) <span>1쪽 · ${nByStage.t1}개</span></div>
           <a class="src-pdf" href="files/1st-screening-2018.pdf" target="_blank" rel="noopener" title="1차 문진표(2018) 원문 PDF (새 탭에서 열기)">1차 문진표.pdf</a>
         </div>
         <ul>
@@ -2161,7 +2161,7 @@ function renderIntroStep(){
       </div>
       <div class="src-group">
         <div class="src-head">
-          <div class="src-name">2차 문진표(2018) <span>4쪽 · ${nByStage.t2}문항</span></div>
+          <div class="src-name">2차 문진표(2018) <span>4쪽 · ${nByStage.t2}개</span></div>
           <a class="src-pdf" href="files/2nd-screening-2018.pdf" target="_blank" rel="noopener" title="2차 문진표(2018) 원문 PDF (새 탭에서 열기)">2차 문진표.pdf</a>
         </div>
         <ul>
@@ -2172,16 +2172,16 @@ function renderIntroStep(){
           <li>⑤ 건강 상담을 위한 추가 질문 — 1~5번 + 1-1·2-1·3-1 (8문항)</li>
           <li>⑥ 일반적 사항 — 1~6번 + 6-1·6-2·6-2-1·6-3 (10문항)</li>
         </ul>
-        <p class="src-sub">15-1, 1-1·2-1·3-1, 6-1·6-2·6-2-1·6-3 같은 하위 문항은 원문 번호를 살려 각각 따로 셉니다.</p>
+        <p class="src-sub">하위 문항 포함 92개 검토 항목입니다 — 15-1, 1-1·2-1·3-1, 6-1·6-2·6-2-1·6-3 같은 하위 문항은 원문 번호를 살려 각각 따로 셉니다.</p>
       </div>
       <div class="src-group">
-        <div class="src-name">3차 약식 스크리닝(2026 포텐) <span>2026년 결과보고서 · ${nByStage.t3}문항</span></div>
+        <div class="src-name">3차 약식 스크리닝(2026 포텐) <span>2026년 결과보고서 · ${nByStage.t3}개</span></div>
         <ul>
           <li>① 신체 증상 — 1~9, 18번 (10문항)</li>
           <li>② 정서·정신건강 — 10~15번 (6문항)</li>
           <li>③ 위기문항 — 16·17번 (2문항)</li>
         </ul>
-        <p class="src-sub">2026년 11월 25~26일 아웃리치에서 만 9~24세 114명이 QR로 작성한 18문항입니다. 2018년 1차 문진표 22문항에서 여성 전용 4문항을 빼고 추린 구성으로, 문항마다 2026년 ‘예’ 응답 수·비율을 표시했습니다(원문 그대로 · 참고용이며 의학적 진단이 아님).</p>
+        <p class="src-sub">2026년 11월 25~26일 아웃리치에서 만 9~24세 참여자 114명이 QR로 응답한 18문항입니다. 2018년 1차 문진표 22문항에서 여성 전용 4문항을 빼고 추린 구성으로, 문항마다 2026년 ‘예’ 응답 수·비율을 표시했습니다(원문 그대로 · 참고용이며 의학적 진단이 아님).</p>
         <p class="src-sub"><b>초등학생(만 9~12세)용은 최종 문항이 선정된 뒤 눈높이에 맞춰 어휘·표현을 별도로 수정할 예정입니다.</b></p>
       </div>
     </div>
@@ -2192,10 +2192,10 @@ function renderIntroStep(){
         <ol>
           <li>아래 <b>검토자 기본 정보</b>에서 직군을 고르고, 소속·경력과 기존 문진표 사용 경험은 아시는 범위에서 적거나 골라 주세요. (소속·경력, 사용 경험은 선택)</li>
           <li><b>1차 문진표(2018) → 2차 문진표(2018) → 3차 약식 스크리닝(2026 포텐)</b> 순서로 문항마다 <b>유지(적절) · 수정 필요 · 삭제 제안</b> 중 하나를 골라 주세요.</li>
-          <li>각 영역 위의 <b>‘이 영역 미응답 문항 일괄 유지(적절) 선택’</b> 버튼을 누르면, 고치지 않을 문항을 한 번에 ‘유지(적절)’로 채울 수 있습니다. <b>수정·삭제가 필요한 문항만 바꾸고</b> 의견이나 대체 문구를 적어 주세요.</li>
+          <li>각 영역 위의 <b>‘미판정 문항 N개를 유지(적절)로 표시’</b> 버튼을 누르면, 별도 판정을 하지 않은 문항을 한 번에 ‘유지(적절)’로 표시할 수 있습니다. <b>수정·삭제가 필요한 문항만 바꾸고</b> 의견이나 대체 문구를 적어 주세요.</li>
           <li>3차 약식 스크리닝(2026 포텐) 문항의 <b>‘↔ 1차 문진표(2018) N’</b> 단추를 누르면 같은 문항의 2018년 원문으로 바로 이동해 나란히 비교할 수 있습니다.</li>
-          <li>마지막 <b>종합 의견</b>에서 3차 약식 스크리닝(2026 포텐)을 어떻게 보는지 — ① 현장에서 바로 쓸 수 있는지(실무 활용성·소요시간·부담) ② 내용이 어렵거나 청소년이 응답하기 부담스러운 부분 ③ 초등학생(만 9~12세) 눈높이 조정 시 꼭 풀어야 할 문항·표현 — 과 추가·삭제·연령·성별 의견을 적어 주세요.</li>
-          <li><b>작성자 확인(휴대전화 뒷자리 4자리)</b>을 입력하고 제출합니다. (숫자 4자리 · 필수)</li>
+          <li>마지막 <b>종합 의견</b>에서 3차 약식 스크리닝(2026 포텐)을 어떻게 보는지 — ① 현장에서 바로 쓸 수 있는지(실무 활용성·소요시간·부담) ② 내용이 어렵거나 청소년이 응답하기 부담스러운 부분 ③ 초등학생(만 9~12세)이 이해하기 쉽도록 바꾸어야 할 문항·표현 — 과 추가·삭제·연령·성별 의견을 적어 주세요.</li>
+          <li><b>휴대전화 뒷자리 4자리</b>를 입력해 작성자 확인을 마친 뒤 제출합니다. (숫자 4자리 · 필수)</li>
         </ol>
         <ul>
           <li>문항은 건너뛰어도 됩니다. 검토하지 않은 문항은 ‘미검토’로 남으며, 제출 전 확인 화면에서 한눈에 볼 수 있습니다.</li>
@@ -2331,8 +2331,8 @@ function renderItemCard(it){
     <div class="comment-wrap${k === "edit" ? " emph edit" : k === "del" ? " emph del" : ""}">
       <label class="comment-label" for="c-${esc(it.id)}">
         <span class="cl-normal">${isThird ? "수정 의견 / 대체 문구 · 난이도·초등 눈높이 의견" : "수정 의견 / 대체 문구"} <span class="opt-tag">선택</span></span>
-        <span class="cl-emph cl-edit">꼭 적어 주세요 — 어떻게 고칠지, 대체 문구</span>
-        <span class="cl-emph cl-del">꼭 적어 주세요 — 왜 삭제·통합이 필요한지</span>
+        <span class="cl-emph cl-edit">수정이 필요한 이유와 수정 문구를 적어 주세요</span>
+        <span class="cl-emph cl-del">삭제·통합이 필요한 이유를 적어 주세요</span>
       </label>
       <textarea id="c-${esc(it.id)}" class="text-input comment-input" rows="1" data-field="${esc(it.id)}__c" placeholder="${esc(ph)}" aria-label="${esc(it.label)}번 문항 수정 의견 또는 대체 문구">${esc(c)}</textarea>
     </div>
@@ -2381,12 +2381,12 @@ function renderSectionBlock(s){
     </div>
     <div class="sec-tools" data-sec="${esc(s.id)}">
       <div class="sec-count">검토 완료 <b class="sec-done">${done}</b> / ${total} <span class="done-chip sec-all-done" ${allDone ? "" : "hidden"}>✓ 모두 검토함</span></div>
-      <button type="button" class="btn-bulk js-bulk-keep" data-sec="${esc(s.id)}" ${allDone ? "disabled" : ""}>이 영역 미응답 문항 일괄 ‘유지(적절)’ 선택 (${total - done}개)</button>
-      <button type="button" class="btn-undo js-bulk-undo" data-sec="${esc(s.id)}" ${bulkUndoVisible ? "" : "hidden"}>방금 일괄 선택 되돌리기</button>
+      <button type="button" class="btn-bulk js-bulk-keep" data-sec="${esc(s.id)}" ${allDone ? "disabled" : ""}>미판정 문항 ${total - done}개를 ‘유지(적절)’로 표시</button>
+      <button type="button" class="btn-undo js-bulk-undo" data-sec="${esc(s.id)}" ${bulkUndoVisible ? "" : "hidden"}>방금 표시 되돌리기</button>
     </div>
     ${s.items.map(renderItemCard).join("")}
     <div class="sec-tools" style="margin-top:2px">
-      <button type="button" class="btn-bulk js-bulk-keep" data-sec="${esc(s.id)}" ${allDone ? "disabled" : ""}>이 영역 미응답 문항 일괄 ‘유지(적절)’ 선택 (${total - done}개)</button>
+      <button type="button" class="btn-bulk js-bulk-keep" data-sec="${esc(s.id)}" ${allDone ? "disabled" : ""}>미판정 문항 ${total - done}개를 ‘유지(적절)’로 표시</button>
     </div>
   </section>`;
 }
@@ -2422,7 +2422,7 @@ function updateSectionUI(){
     const chip = block.querySelector(".sec-all-done"); if (chip) chip.hidden = (done !== total);
     block.querySelectorAll(".js-bulk-keep").forEach(btn => {
       btn.disabled = (done === total);
-      btn.textContent = "이 영역 미응답 문항 일괄 ‘유지(적절)’ 선택 (" + (total - done) + "개)";
+      btn.textContent = "미판정 문항 " + (total - done) + "개를 ‘유지(적절)’로 표시";
     });
     const ub = block.querySelector(".js-bulk-undo");
     if (ub) ub.hidden = !(state.bulk && state.bulk.secId === sid);
@@ -2470,7 +2470,7 @@ function bulkUndo(btn){
   });
   state.bulk = null;
   updateSectionUI();
-  toast(ids.length + "문항의 일괄 선택을 되돌렸습니다.");
+  toast(ids.length + "문항의 ‘유지(적절)’ 표시를 되돌렸습니다.");
 }
 
 /* ---------------- overall step ---------------- */
@@ -2492,7 +2492,7 @@ function renderOverallStep(){
     <div class="step-head">
       <div class="step-kicker">종합 의견</div>
       <h2>3차 약식 스크리닝(2026 포텐) 활용·난이도·초등 눈높이와 문항 개선 의견</h2>
-      <div class="step-note">3차 약식 스크리닝(2026 포텐)에 대한 세 가지 판단 포인트 — ① 실무자 입장에서 현장에서 바로 쓸 수 있는지(실무 활용성·소요시간·부담) ② 문항 내용이 어렵거나 청소년이 응답하기 부담스러운 부분 ③ 초등학생(만 9~12세) 눈높이 조정 시 꼭 풀어야 할 문항·표현 — 과 추가·삭제·통합·연령·성별 의견을 자유롭게 적어 주세요. 모든 항목은 선택 사항이며, 적어 주신 내용은 2027년 문진표 개정에만 사용합니다. 초등학생(만 9~12세)용은 최종 문항이 선정된 뒤 눈높이에 맞춰 어휘·표현을 별도로 수정할 예정입니다.</div>
+      <div class="step-note">3차 약식 스크리닝(2026 포텐)에 대한 세 가지 판단 포인트 — ① 실무자 입장에서 현장에서 바로 쓸 수 있는지(실무 활용성·소요시간·부담) ② 문항 내용이 어렵거나 청소년이 응답하기 부담스러운 부분 ③ 초등학생(만 9~12세)이 이해하기 쉽도록 바꾸어야 할 문항·표현 — 과 추가·삭제·통합·연령·성별 의견을 자유롭게 적어 주세요. 모든 항목은 선택 사항이며, 적어 주신 내용은 2027년 문진표 개정에만 사용합니다. 초등학생(만 9~12세)용은 최종 문항이 선정된 뒤 눈높이에 맞춰 어휘·표현을 별도로 수정할 예정입니다.</div>
     </div>
     ${fields}
   </section>`;
@@ -2514,7 +2514,7 @@ function renderConfirmStep(){
         <h3 class="qtext">작성자 확인 (휴대전화 뒷자리 4자리)</h3>
         <span class="req-badge">* 필수</span>
       </div>
-      <p class="qhint">미참여자 안내와 참여 확인용입니다. 응답 내용과 연결해 분석하지 않으며, 참여자 코드와 함께 확인합니다.</p>
+      <p class="qhint">휴대전화 뒷자리 4자리는 참여 확인과 미참여자 안내에 사용합니다. 응답 내용의 분석에는 사용하지 않습니다.</p>
       <div class="qbody">
         <div class="phone4-wrap">
           <input class="text-input phone4-input" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" data-field="respondent_phone_last4" value="${esc(v)}" placeholder="숫자 4자리" aria-label="작성자 확인 — 휴대전화 뒷자리 4자리" aria-describedby="phone4-msg" required aria-required="true">
@@ -2607,7 +2607,7 @@ function renderReviewStep(){
     return `<div class="ov-item"><div class="ov-t">${esc(f.no)}. ${esc(f.title)}</div><div class="ov-v${v ? "" : " empty"}">${v ? esc(v) : "작성하지 않음"}</div></div>`;
   }).join("");
 
-  const commentOnlyHtml = commentOnly.length ? `<h2 class="rev-h">판정은 그대로 두고 의견만 적은 문항 <span class="cnt">${commentOnly.length}</span></h2>
+  const commentOnlyHtml = commentOnly.length ? `<h2 class="rev-h">판정 변경 없이 의견만 작성한 문항 <span class="cnt">${commentOnly.length}</span></h2>
     <ul class="chg-list">` + commentOnly.map(it => `<li class="chg-item"><div class="chg-head"><span class="chg-no">${esc(it.label)}</span><span class="chip none">${esc(state.answers[it.id] || "미검토")}</span></div><div class="chg-text">${esc(it.text)}</div><div class="chg-comment">${esc(state.answers[it.id + "__c"])}</div></li>`).join("") + `</ul>` : "";
 
   const missHtml = missing.length
@@ -2619,7 +2619,7 @@ function renderReviewStep(){
     <div class="review-card">
       <h1>제출 전 확인</h1>
       <p class="subtitle">1차 문진표(2018) · 2차 문진표(2018) · 3차 약식 스크리닝(2026 포텐)</p>
-      <div class="review-stats"><b>${st.answered}</b> / ${TOTAL_ITEMS} 문항 검토함</div>
+      <div class="review-stats"><b>${st.answered}</b> / ${TOTAL_ITEMS}개 검토 항목 확인함</div>
       <div class="stat-chips">
         <span class="chip keep">유지(적절) ${st.keep}</span>
         <span class="chip edit">수정 필요 ${st.edit}</span>
@@ -2870,14 +2870,14 @@ function renderResult(){
   const stamp = fileStamp();
   let cls = "ok", ico = "✓", h1 = "제출되었습니다. 감사합니다.", desc = "";
   if (r.status === "sent"){
-    desc = "검토 의견이 안전하게 전송되어 저장되었습니다. 검토해 주셔서 감사합니다.";
+    desc = "검토 의견이 전송되었습니다. 검토해 주셔서 감사합니다.";
   } else if (r.status === "unconfigured"){
     cls = "warn"; ico = "!";
     h1 = "자동 저장이 아직 연결되지 않았습니다";
     desc = "이 페이지는 구글 시트 전송 주소(APPS_SCRIPT_URL)가 설정되지 않아 응답이 서버로 보내지지 않았습니다. 번거롭지만 아래의 <b>응답 내역 복사</b> 또는 <b>파일 저장</b>으로 응답을 담당자에게 보내 주세요.";
   } else {
     cls = "err"; ico = "!"; h1 = "자동 전송에 실패했습니다";
-    desc = "응답이 서버로 전송되지 않았습니다(" + esc(r.message || "오류") + "). 아래의 <b>응답 내역 복사</b> 또는 <b>파일 저장</b>으로 응답을 담당자에게 보내 주세요.";
+    desc = "응답이 서버로 전송되지 않았습니다(" + esc(r.message || "오류") + "). 아래에서 응답 내역을 복사하거나 파일로 저장한 뒤 담당자에게 보내 주세요.";
   }
   $("#app").innerHTML = renderTopbar() + `<main class="wrap" id="main">
     <section class="result-card ${cls}">
