@@ -338,19 +338,19 @@ const SHEET_TAB = "7_스크리닝검토";
 const VERDICTS = ["유지(적절)", "수정 필요", "삭제 제안"];
 const PHONE4_MSG = "작성자 확인을 위해 휴대전화 뒷자리 4자리를 입력해 주세요.";
 
-/* ---- 참여 전 동의 단계 (개인정보 보호법 제22조·제23조에 따른 필수/선택 분리 동의) ---- */
-const CONSENT_MSG = "필수 동의 항목(①, ②)에 체크해 주세요.";
+/* ---- 참여 전 필수 동의 단계 (① 연구참여 · ② 민감정보 처리 · ③ AI 보조처리 — 모두 필수) ---- */
+const CONSENT_MSG = "필수 동의 항목(①, ②, ③)에 체크해 주세요.";
 const CONSENT_KEYS = ["participation", "sensitive", "ai"];
 const CONSENT_COLS = [
   {id:"consent_participation", label:"동의_1_연구참여_필수"},
   {id:"consent_sensitive", label:"동의_2_민감정보_필수"},
-  {id:"consent_ai", label:"동의_3_AI보조처리_선택"},
+  {id:"consent_ai", label:"동의_3_AI보조처리_필수"},
 ];
 const CONSENT_TEXT = {
   all: "전체 동의 — 아래 세 항목을 모두 읽고 동의합니다. (전체 동의는 세 항목을 한 번에 체크하는 기능이며, 항목별로 따로 체크·해제할 수도 있습니다.)",
   participation: "① 연구 참여에 동의합니다. (필수 — 동의하지 않으면 설문이 열리지 않습니다.)",
   sensitive: "② 건강·정신건강 등 민감정보를 연구 목적으로 수집·처리하는 데 동의합니다. (필수 — 본 검토는 문항 검토용이나 연구 자료 관리 기준에 따릅니다.)",
-  ai: "③ 익명화한 자료를 요약·분류 등 연구 보조 목적으로 AI로 처리하는 데 동의합니다. (선택 — AI는 진단·판정을 하지 않으며, 동의하지 않아도 참여할 수 있습니다.)",
+  ai: "③ 익명화한 자료를 요약·분류 등 연구 보조 목적으로 AI로 처리하는 데 동의합니다. (필수 — 웹 설문·자문서 정리에 AI 보조 처리가 포함되며, AI는 진단·판정을 하지 않습니다.)",
 };
 const CONSENT_NOTE = "실명·연락처·학교명·상세 사례는 AI에 입력하지 않습니다.";
 const CONSENT_RETENTION = [
@@ -2031,7 +2031,7 @@ function phone4Value(){
 }
 function phone4Valid(){ return /^[0-9]{4}$/.test(phone4Value()); }
 function consentChecked(k){ return state.answers["consent_" + k] === "동의"; }
-function consentValid(){ return consentChecked("participation") && consentChecked("sensitive"); }
+function consentValid(){ return consentChecked("participation") && consentChecked("sensitive") && consentChecked("ai"); }
 function consentAll(){ return CONSENT_KEYS.every(consentChecked); }
 function refreshConsentUI(){
   $$(".consent-cb").forEach(cb => {
@@ -2644,7 +2644,7 @@ function renderReviewStep(){
       <h2 class="rev-h">동의 현황</h2>
       <p class="kv"><b>① 연구 참여 (필수)</b> ${consentChecked("participation") ? "동의" : "미동의"}</p>
       <p class="kv"><b>② 민감정보 처리 (필수)</b> ${consentChecked("sensitive") ? "동의" : "미동의"}</p>
-      <p class="kv"><b>③ AI 보조처리 (선택)</b> ${consentChecked("ai") ? "동의" : "미동의 — AI 처리에서 분리"}</p>
+      <p class="kv"><b>③ AI 보조처리 (필수)</b> ${consentChecked("ai") ? "동의" : "미동의"}</p>
 
       <h2 class="rev-h">작성자 확인</h2>
       <p class="kv"><b>휴대전화 뒷자리 4자리</b> ${phone4Valid() ? "입력됨 ✓" : "<span style='color:var(--err);font-weight:800'>미입력 — ‘마지막 확인’ 단계에서 입력해 주세요</span>"}</p>
@@ -2816,7 +2816,7 @@ function payloadToText(p){
   L.push("검토자 직군: " + (p.answers.reviewer_role || "(미선택)") + (p.answers.reviewer_role_other ? " — " + p.answers.reviewer_role_other : ""));
   L.push("소속/경력: " + (p.answers.reviewer_affiliation || "(작성하지 않음)"));
   L.push("기존 문진표 사용 경험: " + (p.answers.review_experience || "(선택하지 않음)"));
-  L.push("동의 ① 연구 참여(필수): " + (p.answers.consent_participation || "미동의") + " · ② 민감정보(필수): " + (p.answers.consent_sensitive || "미동의") + " · ③ AI 보조처리(선택): " + (p.answers.consent_ai || "미동의"));
+  L.push("동의 ① 연구 참여(필수): " + (p.answers.consent_participation || "미동의") + " · ② 민감정보(필수): " + (p.answers.consent_sensitive || "미동의") + " · ③ AI 보조처리(필수): " + (p.answers.consent_ai || "미동의"));
   L.push("작성자 확인(휴대전화 뒷자리): " + (p.answers.respondent_phone_last4 || "(미입력)"));
   L.push("──────────────────────────────");
   L.push("문항 검토: " + st.answered + " / " + TOTAL_ITEMS + " (유지(적절) " + st.keep + " · 수정 필요 " + st.edit + " · 삭제 제안 " + st.del + " · 미검토 " + (TOTAL_ITEMS - st.answered) + ")");
