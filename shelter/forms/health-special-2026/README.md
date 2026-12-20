@@ -270,3 +270,15 @@
 - `scripts/verify_survey_wording_live.py`: `?type=2` 검증을 새 기준으로 갱신 — SURVEY 데이터·첫 화면·모든 문항 단계 화면에서 `'말하고 싶지 않아요'` 0건, 전 문항 `refuse`·`allowRefuse`·거부 보기·거부 열 0건, `t2p1__refuse` 열 삭제(응답칸 71), `t2p4`·`t2p8`·`t2p9` 보기·힌트 확인.
 - `scripts/test_survey_xlsx_roundtrip.py`: 보기 수 기대값 갱신(`t2p11` 체크박스 4개·`t2p7` 8개·`t2p16` 보기 3개).
 - 엑셀 편집본(`downloads/건강특화_6종_웹설문_문항편집용.xlsx`) 재추출 및 편집기 미니앱 BASE 동기화 완료.
+
+## 2026-12-20 반영 — 3·4·5·6번 '면담 녹음과 전사에 동의' 삭제 (1·2번 유지)
+
+사용자 요청(#28731·#28747·#28752 "면담 녹음과 전사에 동의는 삭제. 본 조사는 웹 진행이라서… 부적합" / "2번 청소년은 면담 병행이라서 그대로 유지" / "1차 면담, 2차 추가 설문임")에 따라, **현장전문가·검수용 3·4·5·6번 설문에서 ④ `면담 녹음과 전사에 동의합니다.` 항목을 삭제**했습니다. 1·2번은 기존 4항목 동의를 그대로 유지합니다.
+
+- **1·2번(청소년용 — 4항목 유지)**: 1번 초등학생은 쉬운 말 4항목, 2번은 1차 대면면담·2차 추가설문 병행이라 ③ `전사·요약·분류 등`, ④ `면담 녹음과 전사에 동의합니다.`를 그대로 둡니다.
+- **3·4·5·6번(현장전문가·검수용 — 웹 진행, 3항목)**: ④ 면담 녹음·전사 항목을 완전히 삭제(`consent_recording` / `동의_4_면담녹음_선택` 저장 열 없음)하고, ③ 문구에서도 `전사·`를 빼 `요약·분류 등`으로 정리했습니다. 전체 동의 문구는 `아래 세 항목을…`으로 바뀝니다. (6번 ② 의료검수용 문구는 그대로)
+- 구현: `build/common.py`(`CONSENT_COLUMNS_WEB`·`CONSENT_WEB`·`consent_columns(id)`·`consent_keys(id)`), `build/build.py`(설문별 동의 열·override `consent_web`), `build/template.html`(설문별 `SURVEY.consent.keys`로 동적 처리 — 전체 동의·개별 동기화·`writeConsentAnswers`). 응답 칸 수: 3번 69→**68**, 4번 87→**86**, 5번 57→**56**, 6번 61→**60** (1번 23·2번 71 그대로).
+- 엑셀 편집본·편집기: `scripts/survey_edit_lib.py`(2번 general 4항목 / 3~6번 web 3항목으로 분리), `scripts/apply_survey_xlsx.py`(정합성 검사), `scripts/export_survey_xlsx.py`(공통_동의_안내 36행 — 2번 4항목·3~6번 3항목), `scripts/test_survey_xlsx_roundtrip.py` **103 / 103 통과**(변경 23건). 엑셀 재추출: `downloads/건강특화_6종_웹설문_문항편집용.xlsx` (200,347바이트 · 편집 행 1,257개 · 공통 36행).
+- 편집기 미니앱 BASE 동기화: `documents/health-special-web-survey-editor-verify/build_base.py`·`test_ui.py`(`공통 동의·안내` 그룹 16개, `g-consent-web` 추가) → 미니앱 `8e8e56a5-0062-48a9-8e55-b1d9c72c5ee5` 갱신, `test_ui.py` **58 / 58**, `api/changes` count 0·`api/load` n 0.
+- 검증: `scripts/test_consent_survey.py` 통과(1·2번 4항목 / 3~6번 3항목 · payload 열 분리), 라이브 `scripts/verify_survey_wording_live.py` **278 / 278 통과**(2번 4항목·‘전사·’ 유지, 3~6번 ‘면담 녹음’·‘전사’ 0건, 동의 열 3개, POST 0·JS 오류 0).
+- 배포: `main` `2c71e62`, `gh-pages` `5b287ab` (231,527바이트 · md5 `bd6816fd…`).
