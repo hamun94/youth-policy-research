@@ -333,6 +333,6 @@
   - `PRIVACY_BULLETS_STAFF` — 3·4·5번 현장전문가 첫 화면 ‘개인정보 보호 안내’의 `강화물 분리 — 간식·기프티콘 등은 설문 완료와 무관하게 제공합니다. 사례비·자문비는 지급 신청서로 분리하며, 응답서 안에 계좌·주민등록번호를 넣지 않습니다.`
   - `common.COMMON_PRINCIPLES`(현재 미사용 정의)와 `build/template.html`의 랜딩 ‘공통 원칙 여섯’ 접기 상자(`COMMON_PRINCIPLES_HTML`) — `?type=` 없이 여는 6종 선택 화면의 접기 상자에 `강화물 분리` 항목이 남아 있습니다(6번 의료검수 첫 화면에도 개인정보 보호 안내 상자는 없음).
   - 1번 초등(`PRIVACY_BULLETS_CHILD`)의 ‘선물’ 항목은 다른 문구(“이야기를 하든 안 하든 드려요.”)라 유지.
-- 엑셀·편집기: `downloads/건강특화_6종_웹설문_문항편집용.xlsx` 재추출(200,384바이트 · 편집 행 1,254개 — 공통 35행, `g-privacy-youth` 4항목), 편집기 미니앱 `8e8e56a5-0062-48a9-8e55-b1d9c72c5ee5` BASE 동기화(`test_ui.py` **58 / 58**, `api/changes` count 0·`api/load` n 0).
+- 엑셀·편집기: `downloads/건강특화_6종_웹설문_문항편집용.xlsx` 재추출(약 200KB · 편집 행 1,254개 — 공통 35행, `g-privacy-youth` 4항목, 2번 시트에 ‘강화물 분리’ 0건), 편집기 미니앱 `8e8e56a5-0062-48a9-8e55-b1d9c72c5ee5` BASE 동기화(`test_ui.py` **58 / 58**, `api/changes` count 0·`api/load` n 0).
 - 검증: `scripts/test_survey_xlsx_roundtrip.py` **103 / 103** 통과, 라이브 `scripts/verify_survey_wording_live.py` **316 / 316** 통과(2번 ‘강화물 분리’·‘설문 완료와 무관하게’ 0건·개인정보 보호 안내 4항목, POST 0·JS 오류 0). `?type=2` 설문 데이터·화면에 두 문구 0건(같은 HTML 안의 랜딩 접기 상자와 3~5번 현장전문가 설문에는 남아 있음).
 - 배포: `main` `0299eb7`, `gh-pages` `b23f261` (232,297바이트 · md5 `d241a6d47e608d68175ecd66308759d2` · 라이브 동일).
