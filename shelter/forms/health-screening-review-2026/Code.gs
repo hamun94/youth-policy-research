@@ -211,7 +211,7 @@ function testInsert() {
       { id: "respondent_phone_last4", label: "작성자_휴대전화_뒷자리" }
     ],
     answers: {
-      reviewer_role: "의사",
+      reviewer_role: "의료진(의사, 한의사, 치과, 간호사, 약사 등)",
       review_experience: "처음 봄(모름)",
       t1a_1: "수정 필요",
       t1a_1__c: "테스트 의견",
