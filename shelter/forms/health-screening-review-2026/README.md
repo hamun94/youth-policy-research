@@ -133,7 +133,7 @@
 |---|---|
 | `index.html` | 완성된 단일 파일 정적 HTML (외부 CDN·폰트 없음, CSS·JS·문항 데이터 내장, 약 135KB) |
 | `files/1st-screening-2018.pdf` · `files/2nd-screening-2018.pdf` | 첫 화면 ‘검토 대상’의 `1차 문진표.pdf`·`2차 문진표.pdf` 링크가 여는 원문 PDF (1차 1쪽 77,269바이트, 2차 4쪽 198,301바이트 — `downloads/거리청소년1차문진표.pdf`·`downloads/거리청소년2차문진표.pdf`와 md5 동일) |
-| `Code.gs` | Google Apps Script — `SHEET_TABS["7"] = "7_스크리닝검토"` 탭에 한 줄씩 누적 저장. `LEGACY_HEADER_RENAMES` 로 예전 헤더 이름(`동의_3_AI보조처리_선택`)을 새 이름(`동의_3_AI보조처리_필수`)으로 제자리 변경 |
+| `Code.gs` | Google Apps Script — `SHEET_TABS["7"] = "7_스크리닝검토"`·`"8" = "8_전문가_동의서"` 탭에 한 줄씩 누적 저장. `LEGACY_HEADER_RENAMES` 로 예전 헤더 이름(`동의_3_AI보조처리_선택`)을 새 이름(`동의_3_AI보조처리_필수`)으로 제자리 변경. `doGet` 은 파라미터 없으면 `OK`, `?action=list&tab=8_전문가_동의서`(또는 `?survey_type=8`)이면 8번 탭 목록 JSON(관리 미니앱용 · 선택 `LIST_KEY`) |
 | `build/data.py` | 원문 PDF 5쪽 + 2026년 결과보고서 표에서 옮긴 문항 데이터(132문항 · 3단계 · 3차 18문항/‘예’ 응답/대응) |
 | `build/template.html` | 화면 CSS·JS 템플릿 (`__REVIEW_DATA__` 자리에 데이터 주입) |
 | `build/build.py` | `python3 build/build.py` → `index.html` 재생성 (3단계 명칭 assert 포함) |
@@ -176,7 +176,7 @@
 - `Code.gs` 사용법: 시트의 `[확장 프로그램 → Apps Script]`에 붙여넣고 `[배포 → 새 배포 → 웹 앱]`(실행: 나, 액세스: 모든 사람) → URL을 `APPS_SCRIPT_URL` 에 넣기.
   - 기존 6종 스프레드시트를 그대로 쓴다면: 기존 스크립트의 `SHEET_TABS` 에 `"7": "7_스크리닝검토"` 줄이 있는지 확인하고 새 버전으로 다시 배포하면 6종 탭(1~6)과 같은 시트에 `7_스크리닝검토` 탭이 함께 생깁니다.
   - **2026-12-20 5차 변경부터는 `Code.gs` 재배포가 필요합니다.** `ensureHeader_` 에 `LEGACY_HEADER_RENAMES`(예전 헤더 `동의_3_AI보조처리_선택` → `동의_3_AI보조처리_필수` 제자리 변경)를 추가했기 때문입니다. 새 버전으로 다시 배포하지 않으면, 이미 헤더가 있는 탭(`1_청소년_초등`·`7_스크리닝검토`)에서는 새 라벨 열이 맨 오른쪽에 자동 추가되고 예전 `동의_3_AI보조처리_선택` 열은 빈칸으로 남습니다.
-- 보안: `doGet` 은 `OK` 만 반환하며 시트 내용 조회 기능이 없습니다. `LockService` 로 동시 제출을 보호하고, `= + - @` 로 시작하는 응답은 시트 수식 인젝션 방지를 위해 `'` 를 앞에 붙여 저장합니다.
+- 보안: `doGet` 은 파라미터가 없으면 `OK` 만 반환합니다. 2026-12-20 통합 스크립트부터는 관리 조회(`?action=list&tab=8_전문가_동의서` 또는 `?survey_type=8`)에 한해 **8_전문가_동의서 탭만** JSON 으로 돌려주며, 다른 탭(1~7) 요청은 거부합니다(스크립트 속성 `LIST_KEY` 로 키 보호 가능). `LockService` 로 동시 제출을 보호하고, `= + - @` 로 시작하는 응답은 시트 수식 인젝션 방지를 위해 `'` 를 앞에 붙여 저장합니다.
 
 ## 검증
 
@@ -187,6 +187,15 @@
 - 로컬·라이브 검증 결과는 아래 5차 배포 기록을 참고. 2026-12-20 5차에서 루트 6종 설문지(`https://hamun94.github.io/youth-policy-research/`)도 함께 바뀌었습니다.
 
 ## 배포 기록
+
+### 2026-12-20 — 통합 Code.gs: 8_전문가_동의서 탭 · doGet 관리 조회 추가 (전문가 연구참여 동의서 웹 전자서명)
+
+- `documents/health-consent-web/` (라이브 <https://hamun94.github.io/youth-policy-research/consent/>) 추가와 함께 `Code.gs` 를 통합 업데이트했습니다. 이 디렉터리의 `Code.gs` 와 `documents/health-special-web-survey/Code.gs`, `documents/health-consent-web/Code.gs`, `repo-youth` `shelter/forms/{health-screening-review-2026, health-special-2026, health-consent-2026}/Code.gs`, `gh-pages` 루트 `Code.gs` 가 모두 같은 내용(md5 `d301c1456e7971beff0b20850a456fbd`)입니다.
+  - `SHEET_TABS["8"] = "8_전문가_동의서"` 추가
+  - `doGet(e)` 확장: `?action=list&tab=8_전문가_동의서`(또는 `tab=8`, `?survey_type=8`, `?action=list`) → `{ok, tab, count, headers, rows:[{헤더:값}]}` JSON. 다른 탭(1~7) 조회는 거부. 파라미터 없는 `doGet()` 은 기존대로 `"OK"`. 스크립트 속성 `LIST_KEY` 가 있으면 `key` 파라미터 일치 시에만 허용.
+  - **2026-12-20 5차 변경에 이어 이 변경도 Apps Script 재배포([배포 → 배포 관리 → 수정 → 새 버전 → 배포])가 필요합니다.** 재배포 전에는 동의서 페이지 제출은 백업(응답 내역 복사·JSON 저장)로 받고, 관리 미니앱은 JSON 붙여넣기로 불러옵니다.
+- 검증: `documents/health-consent-web/build/test_codegs.py` **33 / 33 통과**(8번 탭 저장·목록 조회·다른 탭 거부·LIST_KEY), 이 문서 디렉터리의 `build/test_codegs.py` **24 / 24 통과**(7_스크리닝검토·6종 1번 탭 호환 — `doGet()` → `OK` 유지).
+- 상세: `documents/health-consent-web/README.md`.
 
 ### 2026-12-20 5차 반영 — ③ AI 보조처리 동의를 필수로 변경 (전문가용 + 1·2번 청소년용 전체)
 
