@@ -10,7 +10,7 @@
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 완성된 단일 파일 웹 설문 (외부 CDN·폰트 없음, CSS·JS·문항 데이터 내장) |
-| `Code.gs` | Google Apps Script — 설문 번호별 탭 자동 생성·한 줄씩 누적 저장, `doGet`은 `OK`만 반환 |
+| `Code.gs` | Google Apps Script — 설문 번호별 탭 자동 생성·한 줄씩 누적 저장(1~8 탭, 8=8_전문가_동의서). `doGet`은 파라미터 없으면 `OK`, 관리 조회(`?action=list&tab=8_전문가_동의서`·`?survey_type=8`)면 8번 탭 JSON만 반환 |
 | `build/` | 문항 데이터·엔진 원본 (`t1.py`~`t6.py`, `common.py`, `template.html`, `build.py`) |
 | `build/build.py` | `python3 build/build.py` 로 `index.html` 재생성 (문항 고칠 때만). `build/survey_overrides.json` 이 있으면 덧씌워 반영 |
 | `build/survey_overrides.json` | 엑셀 편집본으로 고친 수정분(자동 생성). 없으면 원본 `t1.py`~`t6.py` 그대로 |
@@ -108,7 +108,7 @@
 
 ## 보안
 
-- `Code.gs`의 `doGet` 은 문자열 `OK` 만 반환합니다. 시트 조회 기능은 없습니다.
+- `Code.gs`의 `doGet` 은 파라미터가 없으면 문자열 `OK` 만 반환합니다. 2026-12-20 통합 스크립트부터 관리 조회(`?action=list&tab=8_전문가_동의서` 또는 `?survey_type=8`)에 한해 **8_전문가_동의서 탭만** JSON 으로 돌려주며(스크립트 속성 `LIST_KEY` 로 키 보호 가능), 다른 탭(1~7) 응답은 조회되지 않습니다.
 - 스프레드시트는 소장님 Google 계정 소유이며, 웹 설문은 시트에 직접 접근하지 않습니다(웹 앱 URL로 POST만).
 - 스프레드시트 수식 인젝션 방지를 위해 `= + - @` 로 시작하는 응답은 `'` 를 앞에 붙여 저장합니다.
 - `LockService` 로 동시 제출 시 행이 겹치지 않게 했습니다.
@@ -298,3 +298,11 @@
 - 엑셀·편집기: `downloads/건강특화_6종_웹설문_문항편집용.xlsx` 재추출(200,542바이트 · 편집 행 1,257개), `scripts/test_survey_xlsx_roundtrip.py` **103 / 103**, 편집기 미니앱 `8e8e56a5-0062-48a9-8e55-b1d9c72c5ee5` BASE 동기화(`test_ui.py` **58 / 58**, `api/changes` count 0·`api/load` n 0).
 - 검증: `scripts/test_consent_survey.py` 통과(6종 모두 ①②③ 필수·①②만 체크 시 차단·payload 라벨 `동의_3_AI보조처리_필수`), 라이브 `scripts/verify_survey_wording_live.py` **305 / 305 통과**(POST 0·JS 오류 0, screening-review 포함).
 - 배포: `main` `3a35b09`, `gh-pages` `116f9f2` (232,081바이트 · md5 `28d9bb20c8bb129a2d2d81607f6e18c0`).
+
+
+## 2026-12-20 — 전문가 연구참여 동의서 웹 전자서명 페이지 추가 (`/consent/`)
+
+- 페이지: <https://hamun94.github.io/youth-policy-research/consent/> (`consent/index.html`, `main` 은 `shelter/forms/health-consent-2026/`). 원문은 `downloads/전문가_연구참여_동의서_안.hwpx` 2부(4~5쪽) 그대로이며, 동의 1~9번 모두 필수 · 참여자 정보 · Canvas 전자서명 · 제출 전 확인 · JSON/텍스트 백업을 제공합니다.
+- 제출 `survey_type: "8"` → 스프레드시트 `8_전문가_동의서` 탭(관리 열 7 + 17열 = 24열). `Code.gs` 통합 업데이트(`SHEET_TABS["8"]`, `doGet` 관리 조회, 선택 `LIST_KEY`) — **Apps Script 재배포 필요.**
+- 수락·PDF 생성: 미니앱 `연구참여 동의서 · 서명 관리` (`documents/health-consent-admin/`). 연구책임자 서명 등록 → 참여자별 수락 및 `downloads/전문가 연구참여 동의서(성명).pdf` 생성(A4 2쪽) · 미리보기·다운로드. 연구자 서명과 PDF는 외부 웹에 올리지 않습니다.
+- 상세: `documents/health-consent-web/README.md` · `documents/health-consent-admin.md`.
