@@ -80,7 +80,7 @@
 
 ## Code.gs 변경 (2026-12-20 · 통합 스크립트)
 
-`documents/health-screening-review-web/Code.gs` 를 고쳐 아래 사본을 **모두 같은 내용으로 통일**했습니다(md5 `d301c1456e7971beff0b20850a456fbd`):
+`documents/health-screening-review-web/Code.gs` 를 고쳐 아래 7개 파일을 **모두 같은 내용으로 통일**했습니다(md5 `d301c1456e7971beff0b20850a456fbd`):
 `documents/health-screening-review-web/Code.gs`, `documents/health-special-web-survey/Code.gs`, `documents/health-consent-web/Code.gs`, `repo-youth` 의 `shelter/forms/{health-screening-review-2026, health-special-2026, health-consent-2026}/Code.gs`, `gh-pages` 루트 `Code.gs`.
 
 1. `SHEET_TABS["8"] = "8_전문가_동의서"` 추가.
@@ -142,7 +142,7 @@
 ### 2026-12-20 — 전문가 연구참여 동의서 웹 전자서명 페이지 최초 배포
 
 - 신규: `shelter/forms/health-consent-2026/{index.html, Code.gs, README.md}` (main), `consent/index.html` (gh-pages).
-- `Code.gs` 통합 업데이트(8_전문가_동의서 · `doGet` 관리 조회 · LIST_KEY) — 6개 사본 동일 md5 `d301c1456e7971beff0b20850a456fbd`. **Apps Script 재배포 필요.**
+- `Code.gs` 통합 업데이트(8_전문가_동의서 · `doGet` 관리 조회 · LIST_KEY) — 7개 파일 동일 md5 `d301c1456e7971beff0b20850a456fbd`. **Apps Script 재배포 필요.**
 - 로컬 검증 `build/verify.py` **96 / 96**, `build/test_codegs.py` **33 / 33**, 문항 검토 `test_codegs.py` **24 / 24**.
 - live: `build/verify.py --url https://hamun94.github.io/youth-policy-research/consent/ --live` **58 / 58 통과** (POST 0 · JS 오류 0), 라이브 `index.html` md5 `ea46c8f357d7fcd749a8b4807a18bc1a` (로컬과 바이트 일치).
 - 배포 커밋: `main` `a4641fc`, `gh-pages` `b31c77d`.
