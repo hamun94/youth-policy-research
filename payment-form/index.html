@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16506f">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316506f'/%3E%3Crect x='18' y='11' width='28' height='42' rx='3' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M24 23h16M24 31h16M24 39h10' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>지급 확인서 — 연구수당 지급확인서 (무전송 웹 양식) | 의정부시일시청소년쉼터(이동형)</title>
+<meta name="description" content="의정부시일시청소년쉼터(이동형) 2026년 기초연구 연구수당 지급 확인서 — 입력한 주민등록번호·계좌번호·서명은 어떤 서버나 구글 시트에도 저장·전송되지 않으며, 내 기기 안에서만 A4 1장 PDF로 만들어지는 단일 HTML 양식입니다.">
+<style>
+/* ============================================================
+   연구수당 지급확인서 — 무전송(send-free) 단일 HTML 양식
+   · 외부 CDN·폰트·스크립트·서버 통신 없음 (시스템 폰트만 사용)
+   · 저장소(브라우저 저장) 사용 없음 — 새로고침/창 닫기로 즉시 소멸
+   · 인쇄: A4 세로 1장 (@page margin 10mm)
+   ============================================================ */
+:root{
+  --bg:#f3f6fb; --card:#fff; --ink:#13202c; --sub:#586a7c; --line:#d8e0eb; --line-soft:#e9eef5;
+  --brand:#16506f; --brand-2:#2b7fae; --brand-soft:#e7f1f8; --accent:#f2b33d;
+  --ok:#1f7a53; --ok-bg:#e8f6ef; --warn:#8a5a00; --warn-bg:#fff5df; --err:#b3261e; --err-bg:#fdeceb;
+  --radius:16px; --shadow:0 1px 2px rgba(16,40,70,.05), 0 10px 26px rgba(16,40,70,.06);
+  --touch:48px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:16px;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4{margin:0;line-height:1.35;letter-spacing:-.02em}
+p{margin:.45em 0}
+button{font:inherit;cursor:pointer}
+b,strong{font-weight:800}
+[hidden]{display:none !important}
+.skip-link{position:absolute;left:-9999px;top:0}
+.skip-link:focus{left:12px;top:12px;z-index:100;background:#fff;padding:8px 12px;border-radius:8px}
+
+/* ===================== TOP BAR ===================== */
+.topbar{position:sticky;top:0;z-index:60;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 2px 12px rgba(10,36,60,.2)}
+.topbar-in{max-width:780px;margin:0 auto;padding:9px 16px 10px}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.7rem;opacity:.92;letter-spacing:.01em;white-space:nowrap}
+.top-brand{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.top-right{flex:0 0 auto;display:inline}
+@media (max-width:560px){ .top-right{display:none} }
+.top-title{display:flex;align-items:center;gap:8px;font-size:1.02rem;font-weight:800;margin-top:1px;line-height:1.35}
+.top-title .badge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;padding:0 7px;border-radius:9px;background:rgba(255,255,255,.2);font-size:.78rem;font-weight:800;flex:0 0 auto}
+
+/* ===================== LAYOUT ===================== */
+.wrap{max-width:780px;margin:0 auto;padding:12px 14px 34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px 18px;margin:0 0 14px;box-shadow:var(--shadow);scroll-margin-top:84px}
+.kicker{font-size:.76rem;font-weight:800;color:var(--brand-2);letter-spacing:.02em;margin:0 0 3px}
+.sec-h2{font-size:1.14rem;color:var(--brand);margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec-note{font-size:.8rem;color:var(--sub);margin:8px 0 0;line-height:1.55}
+.hint{font-size:.78rem;color:var(--sub);margin:5px 0 0;line-height:1.5}
+.req{display:inline-flex;align-items:center;margin-left:4px;font-size:.68rem;font-weight:800;line-height:1.3;color:#fff;background:var(--err);border-radius:999px;padding:2px 8px;vertical-align:middle;white-space:nowrap}
+.optbadge{display:inline-flex;align-items:center;margin-left:4px;font-size:.68rem;font-weight:800;line-height:1.3;color:var(--sub);background:#eef3f9;border-radius:999px;padding:2px 8px;vertical-align:middle;white-space:nowrap}
+
+/* ===================== PRIVACY BANNER (screen only) ===================== */
+.banner{background:linear-gradient(135deg,#e9f7f0,#eaf3fb);border:1.5px solid #9fd0b9;border-radius:18px;padding:15px 15px 12px;margin:0 0 14px;box-shadow:var(--shadow)}
+.banner-head{display:flex;gap:11px;align-items:flex-start}
+.banner-icon{font-size:1.5rem;line-height:1.1;flex:0 0 auto}
+.banner-title{display:block;font-size:.98rem;color:#0f4d34;letter-spacing:-.01em;line-height:1.45}
+.banner-lead{font-size:.9rem;color:#1d4737;margin:5px 0 0;line-height:1.6;font-weight:700}
+.banner-chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0}
+.banner-chips li{font-size:.72rem;font-weight:800;color:#0f5a3c;background:#fff;border:1px solid #b7dfcb;border-radius:999px;padding:3px 9px}
+
+/* ===================== STEPS / FIXED INFO ===================== */
+.steps{margin:4px 0 0;padding-left:1.15em;font-size:.9rem;line-height:1.65;color:#243746}
+.steps li{margin:4px 0}
+.steps b{color:#0f2b40}
+.fixed-list{margin:0 0 14px;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
+.fixed-row{display:flex;gap:10px;padding:9px 11px;border-bottom:1px solid var(--line-soft);font-size:.88rem;line-height:1.55}
+.fixed-row:last-child{border-bottom:0}
+.fixed-row dt{flex:0 0 84px;color:var(--sub);font-weight:800;font-size:.78rem;padding-top:2px}
+.fixed-row dd{margin:0;flex:1;min-width:0;color:var(--ink)}
+
+/* ===================== FORM FIELDS ===================== */
+.field{margin:0 0 13px}
+.field:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid2 .span2{grid-column:1 / -1}
+@media (max-width:620px){ .grid2{grid-template-columns:1fr} .grid2 .span2{grid-column:auto} }
+.flabel{display:block;font-size:.86rem;font-weight:800;color:#1b3449;margin:0 0 5px}
+.flabel .req,.flabel .optbadge{vertical-align:middle}
+input[type=text],input[type=email],input[type=tel],input[type=date]{
+  width:100%;min-height:var(--touch);padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);
+  background:#fff;border:1.5px solid var(--line);border-radius:12px;outline:none;transition:border-color .12s,box-shadow .12s;
+}
+input::placeholder{color:#9aabba;opacity:1}
+input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(43,127,174,.16)}
+.field.err input{border-color:var(--err);background:#fff7f6}
+.field.err input:focus{box-shadow:0 0 0 3px rgba(179,38,30,.15)}
+.err-msg{font-size:.78rem;font-weight:700;color:var(--err);margin:5px 0 0;line-height:1.45}
+.date-range{display:flex;align-items:center;gap:8px}
+.date-range input{flex:1;min-width:0}
+.date-range .tilde{flex:0 0 auto;color:var(--sub);font-weight:800}
+
+/* radio cards (소득구분) */
+.field-group{border:0;padding:0;margin:0 0 14px;min-width:0}
+.radio-cards{display:grid;gap:7px}
+.radio-card{display:flex;align-items:center;gap:10px;min-height:var(--touch);padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;position:relative;font-size:.9rem;font-weight:700;color:#23384a;transition:border-color .12s,background .12s}
+.radio-card input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.r-dot{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:2px solid #9fb2c6;display:inline-flex;align-items:center;justify-content:center;transition:border-color .12s}
+.r-dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--brand);transform:scale(0);transition:transform .1s}
+.radio-card input:checked + .r-dot{border-color:var(--brand)}
+.radio-card input:checked + .r-dot::after{transform:scale(1)}
+.radio-card:has(input:checked){border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.radio-card input:focus-visible + .r-dot{box-shadow:0 0 0 3px rgba(43,127,174,.25)}
+
+/* ===================== NOTICE (form card) ===================== */
+.notice-panel{border:1px solid var(--line);border-radius:14px;background:#fbfdff;padding:13px 12px 10px;font-size:.82rem;line-height:1.62;color:#243746}
+.notice-panel .n-title{font-size:.96rem;font-weight:800;margin:0 0 6px;color:#0f2b40}
+.notice-panel .n-p{margin:0 0 8px}
+.notice-panel .n-num{font-weight:800;margin:10px 0 5px;color:#12324a;font-size:.85rem}
+.notice-panel .nt-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 4px;font-size:.75rem;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.notice-panel .nt-table th,.notice-panel .nt-table td{border:1px solid #a9b6c5;padding:6px 4px;text-align:center;vertical-align:middle;color:#22374a}
+.notice-panel .nt-table th{background:#eef4fa;font-weight:800;color:#173a54}
+
+/* consent checkbox */
+.consent-row{display:flex;gap:11px;align-items:flex-start;padding:12px 12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;position:relative;transition:border-color .12s,background .12s}
+.consent-row input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.cbox{flex:0 0 auto;width:24px;height:24px;border:2px solid #8fa4b8;border-radius:7px;background:#fff;display:inline-flex;align-items:center;justify-content:center;margin-top:1px;transition:background .12s,border-color .12s}
+.cbox::after{content:"";width:12px;height:7px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(0,-1px);opacity:0}
+.consent-row input:checked + .cbox{background:var(--brand);border-color:var(--brand)}
+.consent-row input:checked + .cbox::after{opacity:1}
+.consent-row input:focus-visible + .cbox{box-shadow:0 0 0 3px rgba(43,127,174,.25)}
+.consent-row:has(input:checked){border-color:#9bc7b1;background:#f3fbf7}
+.ctext{font-size:.88rem;line-height:1.6;color:#243746}
+.field.err .consent-row{border-color:var(--err);background:#fff7f6}
+
+/* signature pad */
+.sigpad{position:relative;border:1.5px dashed #9fb2c6;border-radius:14px;background:#fff;overflow:hidden;touch-action:none;max-width:720px}
+.sigpad canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;background:transparent;position:relative;z-index:1;outline:none}
+.sigpad canvas:focus-visible{box-shadow:inset 0 0 0 3px rgba(43,127,174,.35)}
+.sigpad .sig-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#9aabba;font-size:.88rem;font-weight:700;z-index:0;padding:0 12px;text-align:center}
+.sigpad.has-ink{border-style:solid;border-color:#9bc7b1}
+.field.err .sigpad{border-color:var(--err);background:#fffafa}
+.sigbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0 0}
+.sig-status{font-size:.8rem;color:var(--sub);font-weight:700;line-height:1.45}
+.sig-status.ok{color:var(--ok)}
+.btn-clear{flex:0 0 auto;min-height:40px;padding:6px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:#3a4b5d;font-size:.82rem;font-weight:800}
+.btn-clear:hover{background:#f5f8fc}
+
+/* ===================== ACTION CARD ===================== */
+.action-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;margin:0 0 18px;box-shadow:var(--shadow)}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:14px 16px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:1.04rem;font-weight:800;letter-spacing:-.01em;box-shadow:0 8px 20px rgba(22,80,111,.28);transition:transform .08s,box-shadow .12s}
+.btn-primary:hover{box-shadow:0 10px 24px rgba(22,80,111,.34)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-primary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.action-note{font-size:.8rem;color:var(--sub);text-align:center;margin:9px 2px 0;line-height:1.55}
+.action-note b{color:#17415e}
+.btn-ghost{display:block;margin:12px auto 0;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:#3a4b5d;font-size:.84rem;font-weight:800}
+.btn-ghost:hover{background:#f5f8fc}
+.error-summary{background:var(--err-bg);border:1.5px solid #e6a9a3;border-radius:14px;padding:12px 13px;margin:0 0 13px;outline:none}
+.error-summary strong{display:block;color:#8f1c15;font-size:.9rem;margin-bottom:3px}
+.error-summary p{font-size:.8rem;color:#8f1c15;margin:0 0 6px}
+.error-summary ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.err-jump{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e6b4af;border-radius:10px;padding:8px 10px;color:#8f1c15;font-size:.8rem;font-weight:700;line-height:1.45;min-height:40px}
+.err-jump:hover{background:#fff5f4}
+
+/* ===================== A4 SHEET (preview + print) ===================== */
+.preview-section{max-width:860px;margin:0 auto;padding:2px 14px 48px}
+.preview-head{padding:0 2px 10px}
+.preview-viewport{background:#dde5ee;border:1px solid #c6d2e0;border-radius:16px;padding:12px;overflow:hidden;position:relative}
+.preview-scaler{transform-origin:top left;width:210mm}
+.paper{width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:10mm;box-sizing:border-box;box-shadow:0 2px 12px rgba(16,40,70,.16);border-radius:2px}
+.sheet{width:190mm;margin:0;color:#000;
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  font-size:10pt;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:0}
+.sheet .doc-title{width:88mm;margin:0 auto 4.5mm;padding:2.2mm 0 2.5mm;border:.5mm solid #000;text-align:center;font-size:24pt;font-weight:800;letter-spacing:.08em;line-height:1.15;color:#000}
+.sheet .pay-table{width:100%;border-collapse:collapse;table-layout:fixed;border:.45mm solid #000}
+.sheet .pay-table col.cw0{width:19.2%}
+.sheet .pay-table col.cw1{width:32.2%}
+.sheet .pay-table col.cw2{width:10.4%}
+.sheet .pay-table col.cw3{width:9.8%}
+.sheet .pay-table col.cw4{width:28.4%}
+.sheet .pay-table > tbody > tr > th,
+.sheet .pay-table > tbody > tr > td{border:.25mm solid #000;padding:1.35mm 1.6mm;vertical-align:middle;font-size:10pt;line-height:1.4;font-weight:400;text-align:center;color:#000;background:#fff}
+.sheet .pay-table > tbody > tr > th.lbl{font-weight:600;white-space:pre-wrap}
+.sheet .pay-table > tbody > tr > td.val{height:8.4mm;font-weight:500;padding-left:2mm;padding-right:2mm}
+.sheet .pay-table > tbody > tr > td.txt{text-align:center}
+.sheet .pay-table > tbody > tr > td.amount{text-align:center;letter-spacing:.01em}
+.sheet .income{text-align:left !important;padding:1.5mm 2mm 1.5mm 5.6mm !important}
+.sheet .income .inc-row{display:flex;align-items:center;gap:1.2mm;line-height:1.55;font-size:9.8pt;white-space:nowrap}
+.sheet .income .inc-row .box{display:inline-block;width:3.4mm;text-align:center;font-size:10pt;line-height:1}
+.sheet .income .inc-row.indent{padding-left:2.6mm}
+.sheet .pay-table .acct{text-align:left}
+.sheet .pay-table .acct .circ{display:inline-block;width:3.2mm;text-align:center}
+.sheet .pay-table .acct .fill{font-weight:600;padding-left:.6mm}
+.sheet .email-val .at{margin:0 1.2mm}
+.sheet .pay-table > tbody > tr > td.privacy-cell{padding:2mm 2.2mm 2.2mm;text-align:left;vertical-align:top}
+.sheet .notice{font-size:8.9pt;line-height:1.46;color:#000}
+.sheet .notice .n-title{font-size:10pt;font-weight:700;margin:0 0 .8mm}
+.sheet .notice .n-p{margin:0 0 1mm;text-align:left}
+.sheet .notice .n-num{font-size:9.1pt;font-weight:700;margin:1.6mm 0 .7mm;text-align:left}
+.sheet .nt-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 .8mm;font-size:8.6pt;line-height:1.35}
+.sheet .nt-table th,.sheet .nt-table td{border:.25mm solid #000;padding:.85mm 1mm;text-align:center;vertical-align:middle;font-weight:400;background:#fff;color:#000}
+.sheet .nt-table th{font-weight:600}
+.sheet .consent-line{margin:3.6mm 0 0;font-size:9.8pt;line-height:1.45}
+.sheet .consent-date{margin:3.2mm 6mm 0 0;text-align:right;font-size:10.5pt;white-space:pre-wrap}
+.sheet .consent-signer{display:flex;justify-content:flex-end;align-items:center;gap:1.5mm;margin:2.4mm 6mm 0 0;min-height:13mm;font-size:10.5pt}
+.sheet .consent-signer .signer-name{min-width:24mm;text-align:center;font-weight:700;white-space:nowrap}
+.sheet .consent-signer .signer-sig{width:35mm;height:13mm;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sheet .consent-signer .signer-sig img{max-width:100%;max-height:100%;display:block}
+.sheet .consent-signer .signer-note{white-space:nowrap;font-size:10pt}
+.sheet .addressee{margin:4.6mm 0 0;padding-bottom:2.2mm;border-bottom:.35mm solid #000;font-size:14.5pt;font-weight:800;letter-spacing:-.01em}
+
+/* ===================== FOOTER ===================== */
+.site-foot{max-width:780px;margin:0 auto;padding:0 16px 44px;text-align:center;color:#7a8a9b;font-size:.74rem;line-height:1.6}
+.site-foot p{margin:2px 0}
+
+/* ===================== PRINT: A4 1장 ===================== */
+@page{ size:A4 portrait; margin:10mm; }
+@media print{
+  html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .preview-section{max-width:none !important;margin:0 !important;padding:0 !important}
+  .preview-viewport{background:#fff !important;border:0 !important;border-radius:0 !important;padding:0 !important;margin:0 !important;overflow:visible !important;height:auto !important;width:auto !important}
+  .preview-scaler{transform:none !important;width:auto !important;height:auto !important}
+  .paper{width:auto !important;min-height:0 !important;height:auto !important;padding:0 !important;margin:0 !important;box-shadow:none !important;border-radius:0 !important}
+  #sheet{width:190mm !important;margin:0 !important}
+  .sheet .pay-table tr{break-inside:avoid;page-break-inside:avoid}
+  .sheet .pay-table{break-inside:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip-link no-print" href="#mainForm">본문으로 건너뛰기</a>
+
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="top-row">
+      <span class="top-brand">2026년 의정부시일시청소년쉼터(이동형) 기초연구</span>
+      <span class="top-right">연구수당 지급확인서 · 무전송 웹 양식</span>
+    </div>
+    <div class="top-title"><span class="badge">서식</span>연구수당 지급 확인서</div>
+  </div>
+</header>
+
+<main id="appUi" class="wrap no-print">
+
+  <!-- ══════════ 무전송 보안 안내 배너 (인쇄 시 숨김) ══════════ -->
+  <section class="banner" id="privacyBanner" aria-label="무전송 처리 안내">
+    <div class="banner-head">
+      <span class="banner-icon" aria-hidden="true">🔒</span>
+      <div>
+        <strong class="banner-title">무전송(No-send) 웹 양식 — 100% 내 기기 안에서만 처리</strong>
+        <p class="banner-lead">입력하신 주민등록번호·계좌번호·서명은 어떤 서버나 구글 시트에도 저장·전송되지 않으며, 내 기기 안에서만 PDF로 만들어집니다.</p>
+      </div>
+    </div>
+    <ul class="banner-chips">
+      <li>외부 전송 0건</li>
+      <li>서버·시트 저장 0건</li>
+      <li>브라우저 저장 0건</li>
+      <li>창을 닫으면 즉시 사라짐</li>
+    </ul>
+  </section>
+
+  <!-- ══════════ 작성 방법 ══════════ -->
+  <section class="card" aria-labelledby="howto-h">
+    <h2 id="howto-h" class="sec-h2">작성 방법</h2>
+    <ol class="steps">
+      <li>아래 <b>수령인 정보 · 동의 · 서명</b>을 입력합니다. 맨 아래 <b>미리보기</b>에 지급 확인서가 실시간으로 완성됩니다.</li>
+      <li><b>📄 A4 지급확인서 PDF 저장 · 인쇄</b> 버튼을 누르면 필수 항목을 확인한 뒤 인쇄 창이 열립니다.</li>
+      <li>인쇄 창에서 대상을 <b>‘PDF로 저장’</b>으로 고르고 저장한 뒤, 그 파일을 소장님께 카톡·메일로 보내 주세요.</li>
+    </ol>
+    <p class="sec-note">원본 서식 <b>연구수당 지급확인서(실무자용).hwp</b>의 문구·표를 그대로 옮겼습니다. 이 페이지는 외부 CDN·폰트·스크립트·서버를 일절 쓰지 않는 단일 HTML 파일입니다.</p>
+  </section>
+
+  <form id="payForm" autocomplete="off" novalidate>
+
+    <!-- ══════════ 1. 지급 정보 ══════════ -->
+    <section class="card" aria-labelledby="sec1-h">
+      <p class="kicker">1 · 지급 정보</p>
+      <h2 id="sec1-h" class="sec-h2">지급 정보 확인</h2>
+      <dl class="fixed-list">
+        <div class="fixed-row"><dt>지급금액 (세전)</dt><dd><b>금100,000(금일십만원)</b></dd></div>
+        <div class="fixed-row"><dt>사 업 명</dt><dd>가정 밖·위기 청소년의 건강지원 경험과 건강특화사업의 발전 방향 연구</dd></div>
+        <div class="fixed-row"><dt>지급내용</dt><dd>위기 청소년 건강지원을 위한 현장 경험 FGI 참여<br>(1차 웹 설문, 2차 건강 스크리닝 검토)</dd></div>
+      </dl>
+
+      <fieldset class="field-group">
+        <legend class="flabel">소득구분 <span class="req">필수</span></legend>
+        <div class="radio-cards">
+          <label class="radio-card"><input type="radio" name="incomeType" value="none" checked><span class="r-dot" aria-hidden="true"></span><span>공제 비해당</span></label>
+          <label class="radio-card"><input type="radio" name="incomeType" value="biz"><span class="r-dot" aria-hidden="true"></span><span>사업소득자(3.3% 공제)</span></label>
+          <label class="radio-card"><input type="radio" name="incomeType" value="etc"><span class="r-dot" aria-hidden="true"></span><span>기타소득자(8.8% 공제)</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field" id="wrapPeriod">
+        <label class="flabel" for="fPeriodStart">기 간 <span class="optbadge">선택 · 비워 두셔도 됩니다</span></label>
+        <div class="date-range">
+          <input type="date" id="fPeriodStart" aria-label="기간 시작일">
+          <span class="tilde" aria-hidden="true">~</span>
+          <input type="date" id="fPeriodEnd" aria-label="기간 종료일">
+        </div>
+        <p class="hint"><b>기간은 연구책임자(소장)가 추후 기입</b>하므로 비워 두셔도 됩니다. 비워 두면 원본 서식처럼 ‘2026년  12월    일(  ) ~ 2026년  12월    일(  )’ 빈칸으로 출력됩니다.</p>
+      </div>
+    </section>
+
+    <!-- ══════════ 2. 수령인 정보 ══════════ -->
+    <section class="card" aria-labelledby="sec2-h">
+      <p class="kicker">2 · 수령인 정보</p>
+      <h2 id="sec2-h" class="sec-h2">수령인 정보 입력</h2>
+      <div class="grid2">
+        <div class="field" id="wrapName">
+          <label class="flabel" for="fName">수령인 성명 <span class="req">필수</span></label>
+          <input id="fName" name="name" type="text" autocomplete="off" spellcheck="false" placeholder="성명" maxlength="30">
+          <p class="err-msg" id="errName" hidden></p>
+        </div>
+        <div class="field" id="wrapRrn">
+          <label class="flabel" for="fRrn">주민등록번호 <span class="req">필수</span></label>
+          <input id="fRrn" name="rrn" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="######-#######" maxlength="14">
+          <p class="hint">‘-’는 자동으로 들어갑니다.</p>
+          <p class="err-msg" id="errRrn" hidden></p>
+        </div>
+        <div class="field span2" id="wrapAddr">
+          <label class="flabel" for="fAddr">주 소 <span class="req">필수</span></label>
+          <input id="fAddr" name="addr" type="text" autocomplete="off" placeholder="예: 경기도 의정부시 시민로 1" maxlength="120">
+          <p class="err-msg" id="errAddr" hidden></p>
+        </div>
+        <div class="field" id="wrapEmail">
+          <label class="flabel" for="fEmail">e-mail <span class="req">필수</span></label>
+          <input id="fEmail" name="email" type="email" inputmode="email" autocomplete="off" spellcheck="false" placeholder="name@example.com" maxlength="80">
+          <p class="err-msg" id="errEmail" hidden></p>
+        </div>
+        <div class="field" id="wrapPhone">
+          <label class="flabel" for="fPhone">연락처 <span class="req">필수</span></label>
+          <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000" maxlength="13">
+          <p class="err-msg" id="errPhone" hidden></p>
+        </div>
+        <div class="field" id="wrapBank">
+          <label class="flabel" for="fBank">은행명 <span class="req">필수</span></label>
+          <input id="fBank" name="bank" type="text" autocomplete="off" list="bankList" placeholder="예: 국민은행" maxlength="30">
+          <datalist id="bankList">
+            <option value="KB국민은행"></option>
+            <option value="신한은행"></option>
+            <option value="우리은행"></option>
+            <option value="하나은행"></option>
+            <option value="NH농협은행"></option>
+            <option value="IBK기업은행"></option>
+            <option value="SC제일은행"></option>
+            <option value="카카오뱅크"></option>
+            <option value="토스뱅크"></option>
+            <option value="케이뱅크"></option>
+            <option value="우체국"></option>
+            <option value="수협은행"></option>
+            <option value="부산은행"></option>
+            <option value="대구은행"></option>
+            <option value="광주은행"></option>
+            <option value="전북은행"></option>
+            <option value="경남은행"></option>
+          </datalist>
+          <p class="err-msg" id="errBank" hidden></p>
+        </div>
+        <div class="field" id="wrapAccount">
+          <label class="flabel" for="fAccount">계좌번호 <span class="req">필수</span></label>
+          <input id="fAccount" name="account" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="숫자 입력(‘-’ 허용)" maxlength="24">
+          <p class="err-msg" id="errAccount" hidden></p>
+        </div>
+      </div>
+      <p class="sec-note">입금계좌는 반드시 <b>수령인 본인 명의</b>로 적어 주세요.</p>
+    </section>
+
+    <!-- ══════════ 3. 개인정보 수집·이용 안내 및 동의 ══════════ -->
+    <section class="card" aria-labelledby="sec3-h">
+      <p class="kicker">3 · 개인정보 수집·이용 안내 및 동의</p>
+      <h2 id="sec3-h" class="sec-h2">개인정보 수집·이용 안내</h2>
+
+      <div class="notice-panel">
+        <p class="n-title">&lt;개인정보 수집·이용 안내&gt;</p>
+        <p class="n-p">수당지급 및 소득신고를 위해 개인정보 보호법 제15조의 규정에 의거하여 아래의 내용과 같이 개인정보를 수집ㆍ이용 및 제3자 제공하고자 하오니 본 안내문을 상세히 읽어보신 후에 동의 여부를 결정하여 주시기 바랍니다.</p>
+        <p class="n-num">1. 개인정보 수집ㆍ이용에 관한 사항</p>
+        <table class="nt-table">
+          <colgroup><col style="width:36%"><col style="width:40%"><col style="width:24%"></colgroup>
+          <thead><tr><th>항목</th><th>수집‧이용 목적</th><th>보유기간</th></tr></thead>
+          <tbody><tr><td>성명, 주소, 전화번호, e-mail, <br>계좌정보(금융기관명, 계좌번호)</td><td>쉼터의 회계증빙 및 사업과 관련된 <br>행정업무처리에 활용</td><td>10년</td></tr></tbody>
+        </table>
+        <p class="n-num">2. 고유식별번호(주민등록번호) 수집‧이용</p>
+        <table class="nt-table">
+          <colgroup><col style="width:30%"><col style="width:46%"><col style="width:24%"></colgroup>
+          <thead><tr><th>항목</th><th>수집‧이용 목적</th><th>보유기간</th></tr></thead>
+          <tbody><tr><td>주민등록번호</td><td>지급명세서(소득세 납부) 제출 항목</td><td>5년</td></tr></tbody>
+        </table>
+        <p class="n-num">3. 개인정보 및 고유식별번호 제3자 제공‧이용</p>
+        <table class="nt-table">
+          <colgroup><col style="width:23%"><col style="width:27%"><col style="width:21%"><col style="width:29%"></colgroup>
+          <thead><tr><th>제공받는 곳</th><th>항목</th><th>제공목적</th><th>제공기간</th></tr></thead>
+          <tbody><tr><td>국세청, 세무서</td><td>성명, 주소, 주민등록번호</td><td>원천세신고</td><td>국세청 자료 제공시 까지</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="field" id="wrapConsent" style="margin-top:12px">
+        <label class="consent-row" for="fConsent">
+          <input type="checkbox" id="fConsent" name="consent">
+          <span class="cbox" aria-hidden="true"></span>
+          <span class="ctext"><b>동의합니다.</b> 위 개인정보 수집·이용 안내 및 제3자 제공 내용을 모두 읽었으며, ｢개인정보보호법｣ 등 관련 법규에 의거하여 개인정보 수집 및 활용에 동의합니다. <span class="req">필수</span></span>
+        </label>
+        <p class="err-msg" id="errConsent" hidden></p>
+      </div>
+    </section>
+
+    <!-- ══════════ 4. 서명 ══════════ -->
+    <section class="card" aria-labelledby="sec4-h">
+      <p class="kicker">4 · 서명 및 서명일</p>
+      <h2 id="sec4-h" class="sec-h2">전자서명</h2>
+
+      <div class="field" id="wrapDate">
+        <label class="flabel" for="fConsentDate">동의일 <span class="optbadge">기본: 오늘</span></label>
+        <input id="fConsentDate" name="consentDate" type="date" class="date-input">
+        <p class="hint">서명일로 출력됩니다. 기본값은 이 기기의 오늘 날짜이며 바꿀 수 있습니다.</p>
+      </div>
+
+      <div class="field" id="wrapSig">
+        <label class="flabel" id="sigLabel" for="sigCanvas">서명 <span class="req">필수</span></label>
+        <div class="sigpad" id="sigPad">
+          <canvas id="sigCanvas" width="1000" height="340" tabindex="0" aria-labelledby="sigLabel" aria-describedby="sigHelp"></canvas>
+          <div class="sig-placeholder" id="sigPlaceholder">여기에 손가락이나 마우스로 서명해 주세요</div>
+        </div>
+        <div class="sigbar">
+          <span class="sig-status" id="sigStatus" aria-live="polite">아직 서명하지 않았습니다</span>
+          <button type="button" class="btn-clear" id="sigClear">지우기</button>
+        </div>
+        <p class="hint" id="sigHelp">서명은 이 브라우저 안에서만 이미지로 만들어지며 어디에도 전송·저장되지 않습니다.</p>
+        <p class="err-msg" id="errSig" hidden></p>
+      </div>
+    </section>
+
+    <!-- ══════════ 저장 · 인쇄 ══════════ -->
+    <section class="action-card" aria-label="PDF 저장 및 인쇄">
+      <div class="error-summary" id="errorSummary" role="alert" tabindex="-1" hidden>
+        <strong>아직 비어 있거나 형식이 맞지 않는 항목이 있습니다.</strong>
+        <p id="errorLead"></p>
+        <ul id="errorList"></ul>
+      </div>
+      <button type="button" id="printBtn" class="btn-primary">📄 A4 지급확인서 PDF 저장 · 인쇄</button>
+      <p class="action-note">버튼을 누르면 필수 항목을 확인한 뒤 인쇄 창이 열립니다. 인쇄 창에서 대상을 <b>‘PDF로 저장’</b>으로 고르세요.</p>
+      <button type="button" id="resetBtn" class="btn-ghost">입력 내용 전체 지우기</button>
+    </section>
+
+  </form>
+</main>
+
+<!-- ══════════ A4 지급 확인서 (미리보기 = 인쇄 결과, A4 1장) ══════════ -->
+<section class="preview-section" id="previewSection" aria-labelledby="preview-h">
+  <div class="preview-head no-print">
+    <p class="kicker">미리보기</p>
+    <h2 id="preview-h" class="sec-h2">지급 확인서 (인쇄 결과 · A4 1장)</h2>
+    <p class="sec-note">입력한 내용이 아래 서식에 바로 반영됩니다. 폰에서는 작게 보이므로 실제 크기는 인쇄(또는 PDF 저장)로 확인해 주세요.</p>
+  </div>
+  <div class="preview-viewport" id="previewViewport">
+    <div class="preview-scaler" id="previewScaler">
+      <div class="paper">
+        <article class="sheet" id="sheet" aria-label="지급 확인서">
+          <div class="doc-title">지급 확인서</div>
+
+          <table class="pay-table" aria-label="지급 확인서 서식">
+            <colgroup>
+              <col class="cw0"><col class="cw1"><col class="cw2"><col class="cw3"><col class="cw4">
+            </colgroup>
+            <tbody>
+              <tr>
+                <th scope="row" class="lbl">지급금액<br>(세전)</th>
+                <td colspan="2" class="amount">금100,000(금일십만원)</td>
+                <td colspan="2" class="income">
+                  <div class="inc-row"><span class="box" id="chkBiz">□</span> 사업소득자(3.3% 공제)</div>
+                  <div class="inc-row"><span class="box" id="chkEtc">□</span> 기타소득자(8.8% 공제)</div>
+                  <div class="inc-row indent"><span class="box" id="chkNone">☑</span> 공제 비해당</div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="lbl">사 업 명</th>
+                <td colspan="4" class="txt">가정 밖·위기 청소년의 건강지원 경험과 건강특화사업의 발전 방향 연구</td>
+              </tr>
+              <tr>
+                <th scope="row" class="lbl">지급내용</th>
+                <td colspan="4" class="txt">위기 청소년 건강지원을 위한 현장 경험 FGI 참여<br>(1차 웹 설문, 2차 건강 스크리닝 검토)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="lbl">기    간</th>
+                <td colspan="4" class="txt" id="pPeriod" style="white-space:pre-wrap">2026년  12월    일(  ) ~ 2026년  12월    일(  )</td>
+              </tr>
+              <tr>
+                <th scope="row" class="lbl">수 령 인</th>
+                <td class="val" id="pName"></td>
+                <th scope="row" class="lbl" colspan="2">주민등록번호</th>
+                <td class="val" id="pRrn"></td>
+              </tr>
+              <tr>
+                <th scope="row" class="lbl">주    소</th>
+                <td colspan="4" class="val" id="pAddr"></td>
+              </tr>
+              <tr>
+                <th scope="row" class="lbl">e-mail</th>
+                <td class="val email-val" id="pEmailCell"><span id="pEmailLocal"></span><span class="at">@</span><span id="pEmailDomain"></span></td>
+                <th scope="row" class="lbl" colspan="2">연 락 처</th>
+                <td class="val" id="pPhone"></td>
+              </tr>
+              <tr>
+                <th scope="row" class="lbl">입금계좌<br>(수령인 명의)</th>
+                <td class="acct"><span class="circ">◦</span>은행명 : <span id="pBank" class="fill"></span></td>
+                <td colspan="3" class="acct"><span class="circ">◦</span>계좌 : <span id="pAccount" class="fill"></span></td>
+              </tr>
+              <tr>
+                <td colspan="5" class="privacy-cell">
+                  <div class="notice">
+                    <p class="n-title">&lt;개인정보 수집·이용 안내&gt;</p>
+                    <p class="n-p">수당지급 및 소득신고를 위해 개인정보 보호법 제15조의 규정에 의거하여 아래의 내용과 같이 개인정보를 수집ㆍ이용 및 제3자 제공하고자 하오니 본 안내문을 상세히 읽어보신 후에 동의 여부를 결정하여 주시기 바랍니다.</p>
+                    <p class="n-num">1. 개인정보 수집ㆍ이용에 관한 사항</p>
+                    <table class="nt-table">
+                      <colgroup><col style="width:36%"><col style="width:40%"><col style="width:24%"></colgroup>
+                      <thead><tr><th>항목</th><th>수집‧이용 목적</th><th>보유기간</th></tr></thead>
+                      <tbody><tr><td>성명, 주소, 전화번호, e-mail, <br>계좌정보(금융기관명, 계좌번호)</td><td>쉼터의 회계증빙 및 사업과 관련된 <br>행정업무처리에 활용</td><td>10년</td></tr></tbody>
+                    </table>
+                    <p class="n-num">2. 고유식별번호(주민등록번호) 수집‧이용</p>
+                    <table class="nt-table">
+                      <colgroup><col style="width:30%"><col style="width:46%"><col style="width:24%"></colgroup>
+                      <thead><tr><th>항목</th><th>수집‧이용 목적</th><th>보유기간</th></tr></thead>
+                      <tbody><tr><td>주민등록번호</td><td>지급명세서(소득세 납부) 제출 항목</td><td>5년</td></tr></tbody>
+                    </table>
+                    <p class="n-num">3. 개인정보 및 고유식별번호 제3자 제공‧이용</p>
+                    <table class="nt-table">
+                      <colgroup><col style="width:23%"><col style="width:27%"><col style="width:21%"><col style="width:29%"></colgroup>
+                      <thead><tr><th>제공받는 곳</th><th>항목</th><th>제공목적</th><th>제공기간</th></tr></thead>
+                      <tbody><tr><td>국세청, 세무서</td><td>성명, 주소, 주민등록번호</td><td>원천세신고</td><td>국세청 자료 제공시 까지</td></tr></tbody>
+                    </table>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="consent-line">상기 본인은 위와 같이 ｢개인정보보호법｣ 등 관련 법규에 의거하여 개인정보 수집 및 활용에 동의합니다.</p>
+          <p class="consent-date" id="pConsentDate">2026년  12월    일</p>
+          <div class="consent-signer">
+            <span class="signer-label">동의인 :</span>
+            <span class="signer-name" id="pSignName"></span>
+            <span class="signer-sig"><img id="pSignatureImg" alt="동의인 전자서명" hidden></span>
+            <span class="signer-note">(서명 또는 인)</span>
+          </div>
+          <p class="addressee">의정부시일시청소년쉼터(이동형) 귀하</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot no-print">
+  <p>의정부시일시청소년쉼터(이동형) ‘포텐(FORTEN)’ · 사단법인 청소년문화공동체 십대지기</p>
+  <p>무전송 단일 HTML — 외부 서버·CDN·저장소를 사용하지 않습니다. 입력 내용은 이 창을 닫으면 사라집니다.</p>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  var form = $('#payForm');
+  var canvas = $('#sigCanvas');
+  var ctx = canvas.getContext('2d');
+  var sigPad = $('#sigPad');
+  var sigPlaceholder = $('#sigPlaceholder');
+  var sigStatus = $('#sigStatus');
+  var printSig = $('#pSignatureImg');
+  var errorSummary = $('#errorSummary');
+  var errorList = $('#errorList');
+  var errorLead = $('#errorLead');
+
+  var hasInk = false;
+  var drawing = false;
+  var lastPoint = null;
+
+  /* ───────────── 기본값 · 한국어 날짜 ───────────── */
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  var WEEKDAY = '일월화수목금토';
+  var BLANK_PERIOD_SIDE = '2026년  12월    일(  )';
+  var BLANK_CONSENT_DATE = '2026년  12월    일';
+
+  function fmtPeriodSide(v){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if(!m) return BLANK_PERIOD_SIDE;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var wd = WEEKDAY[new Date(y, mo - 1, d).getDay()];
+    return y + '년 ' + mo + '월 ' + d + '일(' + wd + ')';
+  }
+  function fmtConsentDate(v){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if(!m) return BLANK_CONSENT_DATE;
+    return (+m[1]) + '년 ' + (+m[2]) + '월 ' + (+m[3]) + '일';
+  }
+
+  /* ───────────── 입력값 자동 서식 ───────────── */
+  function fmtRrn(v){
+    var d = (v || '').replace(/\D/g, '').slice(0, 13);
+    return d.length > 6 ? d.slice(0, 6) + '-' + d.slice(6) : d;
+  }
+  function fmtPhone(v){
+    var d = (v || '').replace(/\D/g, '').slice(0, 11);
+    if(!d) return '';
+    if(d.charAt(0) === '0' && d.charAt(1) === '2'){
+      if(d.length <= 2) return d;
+      if(d.length <= 5) return d.slice(0, 2) + '-' + d.slice(2);
+      if(d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+      return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6, 10);
+    }
+    if(d.length <= 3) return d;
+    if(d.length <= 6) return d.slice(0, 3) + '-' + d.slice(3);
+    if(d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
+  }
+  function fmtAccount(v){
+    return (v || '').replace(/[^\d-]/g, '').replace(/-{2,}/g, '-').slice(0, 24);
+  }
+  function reformatCaret(el, fn){
+    var raw = el.value;
+    var sel = el.selectionStart == null ? raw.length : el.selectionStart;
+    var digitsBefore = raw.slice(0, sel).replace(/\D/g, '').length;
+    var out = fn(raw);
+    el.value = out;
+    if(document.activeElement === el){
+      var idx = 0, count = 0;
+      while(idx < out.length && count < digitsBefore){
+        if(/\d/.test(out.charAt(idx))) count++;
+        idx++;
+      }
+      try{ el.setSelectionRange(idx, idx); }catch(_e){}
+    }
+  }
+
+  /* ───────────── 미리보기(인쇄 서식) 실시간 반영 ───────────── */
+  function setText(sel, val){ $(sel).textContent = val; }
+
+  function syncAll(){
+    var name = $('#fName').value.trim();
+    setText('#pName', name);
+    setText('#pRrn', $('#fRrn').value.trim());
+    setText('#pAddr', $('#fAddr').value.trim());
+
+    var email = $('#fEmail').value.trim();
+    var at = email.indexOf('@');
+    var local = at >= 0 ? email.slice(0, at) : email;
+    var domain = at >= 0 ? email.slice(at + 1) : '';
+    setText('#pEmailLocal', local);
+    setText('#pEmailDomain', domain);
+
+    setText('#pPhone', $('#fPhone').value.trim());
+    setText('#pBank', $('#fBank').value.trim());
+    setText('#pAccount', $('#fAccount').value.trim());
+    setText('#pSignName', name);
+
+    setText('#pPeriod', fmtPeriodSide($('#fPeriodStart').value) + ' ~ ' + fmtPeriodSide($('#fPeriodEnd').value));
+    setText('#pConsentDate', fmtConsentDate($('#fConsentDate').value));
+
+    var checked = document.querySelector('input[name="incomeType"]:checked');
+    var income = checked ? checked.value : 'none';
+    $('#chkBiz').textContent = income === 'biz' ? '☑' : '□';
+    $('#chkEtc').textContent = income === 'etc' ? '☑' : '□';
+    $('#chkNone').textContent = income === 'none' ? '☑' : '□';
+
+    fitPreview();
+  }
+
+  /* ───────────── A4 미리보기 배율 맞춤 (화면 전용) ───────────── */
+  var vp = $('#previewViewport');
+  var scaler = $('#previewScaler');
+  var rafId = null;
+
+  function fitPreview(){
+    if(rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(function(){
+      rafId = null;
+      var cs = getComputedStyle(vp);
+      var padL = parseFloat(cs.paddingLeft) || 0;
+      var padR = parseFloat(cs.paddingRight) || 0;
+      var padT = parseFloat(cs.paddingTop) || 0;
+      var padB = parseFloat(cs.paddingBottom) || 0;
+      var innerW = vp.clientWidth - padL - padR;
+      var baseW = scaler.offsetWidth || 1;
+      var scale = Math.min(1, innerW / baseW);
+      if(!(scale > 0)) scale = 1;
+      scaler.style.transform = 'scale(' + scale + ')';
+      vp.style.height = Math.ceil(scaler.offsetHeight * scale + padT + padB) + 'px';
+    });
+  }
+
+  /* ───────────── 전자서명 패드 (Canvas · 포인터/터치) ───────────── */
+  function pointerPos(e){
+    var r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (canvas.width / r.width),
+      y: (e.clientY - r.top) * (canvas.height / r.height)
+    };
+  }
+  function setStroke(){
+    ctx.strokeStyle = '#111111';
+    ctx.fillStyle = '#111111';
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  }
+  function startStroke(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    try{ if(canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId); }catch(_e){}
+    drawing = true;
+    lastPoint = pointerPos(e);
+    setStroke();
+    ctx.beginPath();
+    ctx.arc(lastPoint.x, lastPoint.y, 3.4, 0, Math.PI * 2);
+    ctx.fill();
+    markInk();
+  }
+  function moveStroke(e){
+    if(!drawing) return;
+    e.preventDefault();
+    var p = pointerPos(e);
+    setStroke();
+    ctx.beginPath();
+    ctx.moveTo(lastPoint.x, lastPoint.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    lastPoint = p;
+  }
+  function endStroke(e){
+    if(!drawing) return;
+    drawing = false;
+    try{ if(e && canvas.releasePointerCapture && e.pointerId != null) canvas.releasePointerCapture(e.pointerId); }catch(_e){}
+    syncSignature();
+  }
+  function markInk(){
+    if(!hasInk){
+      hasInk = true;
+      sigPad.classList.add('has-ink');
+      sigPlaceholder.hidden = true;
+      sigStatus.textContent = '서명이 입력되었습니다 ✓ (다시 쓰려면 지우기를 누르세요)';
+      sigStatus.classList.add('ok');
+      clearFieldError('sig');
+    }
+  }
+  function syncSignature(){
+    if(!hasInk) return;
+    try{
+      printSig.src = canvas.toDataURL('image/png');
+      printSig.hidden = false;
+    }catch(_e){}
+  }
+  function clearSignature(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hasInk = false;
+    drawing = false;
+    lastPoint = null;
+    sigPad.classList.remove('has-ink');
+    sigPlaceholder.hidden = false;
+    sigStatus.textContent = '아직 서명하지 않았습니다';
+    sigStatus.classList.remove('ok');
+    printSig.hidden = true;
+    printSig.removeAttribute('src');
+  }
+
+  /* ───────────── 검증 ───────────── */
+  var FIELDS = [
+    { key:'name', wrap:'#wrapName', input:'#fName', err:'#errName', label:'수령인 성명',
+      test:function(v){ return v.trim().length > 0; },
+      msg:'수령인 성명을 입력해 주세요.' },
+    { key:'rrn', wrap:'#wrapRrn', input:'#fRrn', err:'#errRrn', label:'주민등록번호',
+      test:function(v){ return /^\d{6}-\d{7}$/.test(v.trim()); },
+      msg:'주민등록번호 13자리를 입력해 주세요. (예: 900101-1234567)' },
+    { key:'addr', wrap:'#wrapAddr', input:'#fAddr', err:'#errAddr', label:'주소',
+      test:function(v){ return v.trim().length > 0; },
+      msg:'주소를 입력해 주세요.' },
+    { key:'email', wrap:'#wrapEmail', input:'#fEmail', err:'#errEmail', label:'e-mail',
+      test:function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+      msg:'e-mail 형식을 확인해 주세요. (예: name@example.com)' },
+    { key:'phone', wrap:'#wrapPhone', input:'#fPhone', err:'#errPhone', label:'연락처',
+      test:function(v){ var n = v.replace(/\D/g, ''); return n.length >= 9 && n.length <= 11; },
+      msg:'연락처를 입력해 주세요. (예: 010-1234-5678)' },
+    { key:'bank', wrap:'#wrapBank', input:'#fBank', err:'#errBank', label:'은행명',
+      test:function(v){ return v.trim().length > 0; },
+      msg:'은행명을 입력해 주세요.' },
+    { key:'account', wrap:'#wrapAccount', input:'#fAccount', err:'#errAccount', label:'계좌번호',
+      test:function(v){ return v.replace(/\D/g, '').length >= 6; },
+      msg:'계좌번호를 입력해 주세요. (숫자 6자리 이상)' },
+    { key:'consent', wrap:'#wrapConsent', input:'#fConsent', err:'#errConsent', label:'개인정보 수집·이용 동의',
+      test:function(){ return $('#fConsent').checked; },
+      msg:'개인정보 수집·이용 안내를 확인하고 동의에 체크해 주세요.' },
+    { key:'sig', wrap:'#wrapSig', input:'#sigCanvas', err:'#errSig', label:'서명',
+      test:function(){ return hasInk; },
+      msg:'서명란에 손가락이나 마우스로 서명해 주세요.' }
+  ];
+
+  function fieldByKey(key){
+    for(var i = 0; i < FIELDS.length; i++){ if(FIELDS[i].key === key) return FIELDS[i]; }
+    return null;
+  }
+  function fieldValue(f){
+    if(f.key === 'consent') return $('#fConsent').checked ? 'y' : '';
+    return $(f.input).value || '';
+  }
+  function clearFieldError(key){
+    var f = fieldByKey(key);
+    if(!f) return;
+    $(f.wrap).classList.remove('err');
+    $(f.err).hidden = true;
+    $(f.input).removeAttribute('aria-invalid');
+  }
+  function recheckField(key){
+    var f = fieldByKey(key);
+    if(!f) return;
+    if(!$(f.wrap).classList.contains('err')) return;
+    if(f.test(fieldValue(f))) clearFieldError(key);
+  }
+  function validate(){
+    var failures = [];
+    FIELDS.forEach(function(f){
+      var ok = f.test(fieldValue(f));
+      var wrap = $(f.wrap), err = $(f.err), el = $(f.input);
+      if(ok){
+        wrap.classList.remove('err');
+        err.hidden = true;
+        el.removeAttribute('aria-invalid');
+      } else {
+        wrap.classList.add('err');
+        err.textContent = f.msg;
+        err.hidden = false;
+        el.setAttribute('aria-invalid', 'true');
+        failures.push(f);
+      }
+    });
+    return failures;
+  }
+  function showErrorSummary(failures){
+    errorList.innerHTML = '';
+    if(!failures.length){
+      errorSummary.hidden = true;
+      return;
+    }
+    failures.forEach(function(f){
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'err-jump';
+      btn.textContent = f.label + ' — ' + f.msg;
+      btn.addEventListener('click', function(){
+        var el = $(f.input);
+        el.scrollIntoView({behavior:'smooth', block:'center'});
+        try{ el.focus({preventScroll:true}); }catch(_e){ el.focus(); }
+      });
+      li.appendChild(btn);
+      errorList.appendChild(li);
+    });
+    errorLead.textContent = '아래 ' + failures.length + '개 항목을 눌러 해당 입력란으로 바로 이동해 입력해 주세요.';
+    errorSummary.hidden = false;
+    errorSummary.scrollIntoView({behavior:'smooth', block:'center'});
+    try{ errorSummary.focus({preventScroll:true}); }catch(_e){ errorSummary.focus(); }
+  }
+
+  /* ───────────── 저장·인쇄 동작 ───────────── */
+  function doPrint(){
+    syncAll();
+    var failures = validate();
+    showErrorSummary(failures);
+    if(failures.length) return;
+    syncSignature();
+    window.print();
+  }
+
+  /* ───────────── 이벤트 연결 ───────────── */
+  form.addEventListener('submit', function(e){ e.preventDefault(); doPrint(); });
+  $('#printBtn').addEventListener('click', doPrint);
+  $('#sigClear').addEventListener('click', function(){ clearSignature(); });
+
+  function bindTextInput(id, key, formatter){
+    var el = $('#' + id);
+    el.addEventListener('input', function(){
+      if(formatter) reformatCaret(el, formatter);
+      recheckField(key);
+      syncAll();
+    });
+  }
+  bindTextInput('fName', 'name');
+  bindTextInput('fRrn', 'rrn', fmtRrn);
+  bindTextInput('fAddr', 'addr');
+  bindTextInput('fEmail', 'email');
+  bindTextInput('fPhone', 'phone', fmtPhone);
+  bindTextInput('fBank', 'bank');
+  bindTextInput('fAccount', 'account', fmtAccount);
+
+  $('#fPeriodStart').addEventListener('change', syncAll);
+  $('#fPeriodEnd').addEventListener('change', syncAll);
+  $('#fConsentDate').addEventListener('change', syncAll);
+  $('#fConsentDate').addEventListener('input', syncAll);
+
+  $$('input[name="incomeType"]').forEach(function(r){
+    r.addEventListener('change', syncAll);
+  });
+  $('#fConsent').addEventListener('change', function(){ recheckField('consent'); });
+
+  canvas.addEventListener('pointerdown', startStroke);
+  canvas.addEventListener('pointermove', moveStroke);
+  canvas.addEventListener('pointerup', endStroke);
+  canvas.addEventListener('pointercancel', endStroke);
+  canvas.addEventListener('lostpointercapture', function(){ if(drawing){ drawing = false; syncSignature(); } });
+
+  /* 전체 지우기 */
+  $('#resetBtn').addEventListener('click', function(){
+    var ok = window.confirm('입력한 내용(주민등록번호·계좌번호·서명 포함)을 모두 지우고 처음부터 다시 작성할까요?');
+    if(!ok) return;
+    form.reset();
+    $('#fConsentDate').value = todayISO();
+    clearSignature();
+    FIELDS.forEach(function(f){
+      $(f.wrap).classList.remove('err');
+      $(f.err).hidden = true;
+      $(f.input).removeAttribute('aria-invalid');
+    });
+    errorSummary.hidden = true;
+    errorList.innerHTML = '';
+    syncAll();
+    $('#fName').focus();
+  });
+
+  /* 인쇄 파일 이름(브라우저 ‘PDF로 저장’ 기본 이름) — 화면 제목은 인쇄 후 복원 */
+  var origTitle = document.title;
+  window.addEventListener('beforeprint', function(){
+    syncAll();
+    syncSignature();
+    var nm = ($('#fName').value || '').trim().replace(/\s+/g, '');
+    var d = ($('#fConsentDate').value || '').replace(/-/g, '');
+    document.title = '지급확인서' + (nm ? '_' + nm : '') + (d ? '_' + d : '');
+  });
+  window.addEventListener('afterprint', function(){ document.title = origTitle; });
+
+  /* ───────────── 초기화 ───────────── */
+  if(!$('#fConsentDate').value) $('#fConsentDate').value = todayISO();
+  window.addEventListener('resize', fitPreview);
+  window.addEventListener('load', fitPreview);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitPreview); }
+  syncAll();
+})();
+</script>
+</body>
+</html>
