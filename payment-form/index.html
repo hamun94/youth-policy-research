@@ -211,6 +211,30 @@ input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(43,127,174,.16
 .site-foot{max-width:780px;margin:0 auto;padding:0 16px 44px;text-align:center;color:#7a8a9b;font-size:.74rem;line-height:1.6}
 .site-foot p{margin:2px 0}
 
+/* ===================== PDF 전달 안내 팝업 (화면 전용 · 인쇄 시 숨김) ===================== */
+body.modal-open{overflow:hidden}
+.print-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.print-modal[hidden]{display:none !important}
+.print-modal-backdrop{position:absolute;inset:0;background:rgba(9,28,44,.58);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.print-modal-card{position:relative;width:100%;max-width:420px;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:22px;padding:24px 20px 20px;box-shadow:0 22px 60px rgba(6,24,40,.38);text-align:center;animation:pm-in .18s ease-out}
+@keyframes pm-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .print-modal-card{animation:none} }
+.pm-icon{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--brand-soft);font-size:1.7rem;line-height:1;margin:0 auto 10px}
+.pm-title{font-size:1.14rem;color:var(--brand);margin:0 0 8px;letter-spacing:-.02em}
+.pm-desc{font-size:.98rem;line-height:1.75;color:#1b3449;margin:0 0 16px;font-weight:600}
+.pm-desc .pm-email{color:var(--brand);font-weight:800;word-break:break-all;-webkit-user-select:all;user-select:all}
+.btn-copy{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;padding:10px 14px;border:1.5px solid #9fc3d9;border-radius:13px;background:var(--brand-soft);color:var(--brand);font-size:.9rem;font-weight:800;letter-spacing:-.01em;transition:background .12s,border-color .12s,color .12s}
+.btn-copy:hover{background:#dcebf5}
+.btn-copy:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn-copy.copied{background:var(--ok);border-color:var(--ok);color:#fff}
+.pm-copy-status{min-height:1.45em;font-size:.8rem;font-weight:800;color:var(--ok);margin:7px 0 10px;line-height:1.45}
+.pm-copy-status.err{color:var(--err)}
+.btn-modal-ok{display:block;width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:1rem;font-weight:800;box-shadow:0 6px 16px rgba(22,80,111,.24);transition:transform .08s,box-shadow .12s}
+.btn-modal-ok:hover{box-shadow:0 8px 20px rgba(22,80,111,.3)}
+.btn-modal-ok:active{transform:translateY(1px)}
+.btn-modal-ok:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:380px){ .print-modal-card{padding:20px 14px 16px} }
+
 /* ===================== PRINT: A4 1장 ===================== */
 @page{ size:A4 portrait; margin:10mm; }
 @media print{
@@ -224,6 +248,8 @@ input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(43,127,174,.16
   #sheet{width:190mm !important;margin:0 !important}
   .sheet .pay-table tr{break-inside:avoid;page-break-inside:avoid}
   .sheet .pay-table{break-inside:auto}
+  /* 안내 팝업은 화면 전용 — 인쇄·PDF 출력물에는 절대 찍히지 않음 */
+  .print-modal, #printDoneModal{display:none !important}
 }
 </style>
 </head>
@@ -554,6 +580,19 @@ input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(43,127,174,.16
   <p>무전송 단일 HTML — 외부 서버·CDN·저장소를 사용하지 않습니다. 입력 내용은 이 창을 닫으면 사라집니다.</p>
 </footer>
 
+<!-- ══════════ PDF 저장 후 전달 안내 팝업 (화면 전용 · @media print 숨김) ══════════ -->
+<div class="print-modal no-print" id="printDoneModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-describedby="pmDesc" hidden>
+  <div class="print-modal-backdrop" id="pmBackdrop" aria-hidden="true"></div>
+  <div class="print-modal-card" id="pmCard" tabindex="-1">
+    <div class="pm-icon" aria-hidden="true">📄</div>
+    <h2 class="pm-title" id="pmTitle">PDF 저장 후 안내</h2>
+    <p class="pm-desc" id="pmDesc">생성된 PDF 파일은 오경옥 소장 카카오톡 또는 메일(<b class="pm-email">munin94@naver.com</b>)로 파일 첨부해서 보내 주세요.</p>
+    <button type="button" class="btn-copy" id="copyEmailBtn"><span aria-hidden="true">📋</span> munin94@naver.com 복사</button>
+    <p class="pm-copy-status" id="copyStatus" aria-live="polite"></p>
+    <button type="button" class="btn-modal-ok" id="modalCloseBtn">확인</button>
+  </div>
+</div>
+
 <script>
 (function(){
   'use strict';
@@ -871,7 +910,20 @@ input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(43,127,174,.16
     showErrorSummary(failures);
     if(failures.length) return;
     syncSignature();
+    closePrintDoneModal(false);
+    armPrintFollowup();
     window.print();
+    /* afterprint가 오지 않거나 인쇄 창이 비동기로 닫히는 브라우저(모바일 등) 대비:
+       window.print()가 돌아온 뒤 잠시 기다렸다가 아직 안내 팝업이 안 떴으면 표시.
+       팝업은 @media print에서 display:none이므로 인쇄 미리보기·출력물에는 찍히지 않음. */
+    printFallbackTimer = setTimeout(function(){
+      printFallbackTimer = null;
+      if(printFollowupPending){
+        printFollowupPending = false;
+        restorePrintTitle();
+        openPrintDoneModal();
+      }
+    }, 700);
   }
 
   /* ───────────── 이벤트 연결 ───────────── */
@@ -929,8 +981,125 @@ input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(43,127,174,.16
     $('#fName').focus();
   });
 
-  /* 인쇄 파일 이름(브라우저 ‘PDF로 저장’ 기본 이름) — 화면 제목은 인쇄 후 복원 */
+  /* ───────────── PDF 전달 안내 팝업 (인쇄 완료 후 화면 전용) ───────────── */
+  var DELIVERY_EMAIL = 'munin94@naver.com';
+  var COPY_LABEL = '📋 munin94@naver.com 복사';
+  var printDoneModal = $('#printDoneModal');
+  var pmBackdrop = $('#pmBackdrop');
+  var modalCloseBtn = $('#modalCloseBtn');
+  var copyEmailBtn = $('#copyEmailBtn');
+  var copyStatus = $('#copyStatus');
+  var printBtn = $('#printBtn');
+  var printFollowupPending = false;
+  var printFallbackTimer = null;
+  var copyResetTimer = null;
   var origTitle = document.title;
+
+  function restorePrintTitle(){ document.title = origTitle; }
+
+  function armPrintFollowup(){
+    printFollowupPending = true;
+    if(printFallbackTimer){ clearTimeout(printFallbackTimer); printFallbackTimer = null; }
+  }
+
+  function resetCopyButton(){
+    if(copyResetTimer){ clearTimeout(copyResetTimer); copyResetTimer = null; }
+    copyEmailBtn.textContent = COPY_LABEL;
+    copyEmailBtn.classList.remove('copied');
+  }
+
+  function openPrintDoneModal(){
+    if(!printDoneModal || !printDoneModal.hidden) return;
+    resetCopyButton();
+    copyStatus.textContent = '';
+    copyStatus.classList.remove('err');
+    printDoneModal.hidden = false;
+    document.body.classList.add('modal-open');
+    try{ modalCloseBtn.focus({preventScroll:true}); }catch(_e){ modalCloseBtn.focus(); }
+  }
+
+  function closePrintDoneModal(returnFocus){
+    if(!printDoneModal || printDoneModal.hidden) return;
+    printDoneModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    resetCopyButton();
+    copyStatus.textContent = '';
+    copyStatus.classList.remove('err');
+    if(returnFocus !== false){
+      try{ printBtn.focus({preventScroll:true}); }catch(_e){ printBtn.focus(); }
+    }
+  }
+
+  function setCopyFeedback(ok){
+    if(ok){
+      copyEmailBtn.textContent = '✓ 복사되었습니다';
+      copyEmailBtn.classList.add('copied');
+      copyStatus.classList.remove('err');
+      copyStatus.textContent = 'munin94@naver.com 주소가 클립보드에 복사되었습니다.';
+    } else {
+      copyEmailBtn.textContent = COPY_LABEL;
+      copyEmailBtn.classList.remove('copied');
+      copyStatus.classList.add('err');
+      copyStatus.textContent = '자동 복사가 되지 않으면 위 주소를 길게 눌러 직접 복사해 주세요.';
+    }
+    if(copyResetTimer) clearTimeout(copyResetTimer);
+    copyResetTimer = setTimeout(function(){
+      copyResetTimer = null;
+      copyEmailBtn.textContent = COPY_LABEL;
+      copyEmailBtn.classList.remove('copied');
+    }, 2600);
+  }
+
+  /* 클립보드 API를 못 쓰는 환경(구형 브라우저·비보안 컨텍스트)용 대체 복사 */
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.setAttribute('aria-hidden', 'true');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.width = '1px';
+    ta.style.height = '1px';
+    ta.style.opacity = '0';
+    ta.style.fontSize = '16px';
+    document.body.appendChild(ta);
+    var ok = false;
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    }catch(_e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyDeliveryEmail(){
+    var fallback = function(){ setCopyFeedback(legacyCopy(DELIVERY_EMAIL)); };
+    if(navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext !== false){
+      navigator.clipboard.writeText(DELIVERY_EMAIL).then(function(){ setCopyFeedback(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  modalCloseBtn.addEventListener('click', function(){ closePrintDoneModal(true); });
+  pmBackdrop.addEventListener('click', function(){ closePrintDoneModal(true); });
+  copyEmailBtn.addEventListener('click', copyDeliveryEmail);
+  printDoneModal.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' || e.key === 'Esc'){ e.preventDefault(); closePrintDoneModal(true); return; }
+    if(e.key !== 'Tab') return;
+    var focusables = [copyEmailBtn, modalCloseBtn];
+    var idx = focusables.indexOf(document.activeElement);
+    if(e.shiftKey){
+      if(idx <= 0){ e.preventDefault(); modalCloseBtn.focus(); }
+    } else {
+      if(idx === -1 || idx === focusables.length - 1){ e.preventDefault(); copyEmailBtn.focus(); }
+    }
+  });
+
+  /* 인쇄 파일 이름(브라우저 ‘PDF로 저장’ 기본 이름) — 화면 제목은 인쇄 후 복원 */
   window.addEventListener('beforeprint', function(){
     syncAll();
     syncSignature();
@@ -938,7 +1107,14 @@ input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(43,127,174,.16
     var d = ($('#fConsentDate').value || '').replace(/-/g, '');
     document.title = '지급확인서' + (nm ? '_' + nm : '') + (d ? '_' + d : '');
   });
-  window.addEventListener('afterprint', function(){ document.title = origTitle; });
+  window.addEventListener('afterprint', function(){
+    restorePrintTitle();
+    if(printFollowupPending){
+      printFollowupPending = false;
+      if(printFallbackTimer){ clearTimeout(printFallbackTimer); printFallbackTimer = null; }
+      openPrintDoneModal();
+    }
+  });
 
   /* ───────────── 초기화 ───────────── */
   if(!$('#fConsentDate').value) $('#fConsentDate').value = todayISO();
